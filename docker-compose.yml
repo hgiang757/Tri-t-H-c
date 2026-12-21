@@ -1,0 +1,25 @@
+services:
+  triet-hoc-master:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: triet-hoc-master
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4000}:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - JWT_SECRET=${JWT_SECRET:-change-this-secret-in-production-64-chars-minimum}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-7d}
+      - DATABASE_PATH=/app/data/philosophy_master.db
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@triethocmaster.vn}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-Admin@123456}
+      - ADMIN_NAME=${ADMIN_NAME:-Quản Trị Viên}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+    volumes:
+      - philosophy_master_data:/app/data
+
+volumes:
+  philosophy_master_data:

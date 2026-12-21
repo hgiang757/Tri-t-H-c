@@ -1,0 +1,540 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import request from 'supertest';
+import bcrypt from 'bcryptjs';
+import * as XLSX from 'xlsx';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { createApp } from './app.js';
+import { resetDbForTest, getDb } from './db/db.js';
+import { PHILOSOPHY_CURRICULUM } from './services/classifier.js';
+
+function seedTestCurriculum(db: DatabaseSync) {
+  const insCh = db.prepare('INSERT OR IGNORE INTO chapters (code, title, description, sort_order) VALUES (?, ?, ?, ?)');
+  const getCh = db.prepare('SELECT id FROM chapters WHERE code = ?');
+  const insTp = db.prepare('INSERT OR IGNORE INTO topics (chapter_id, name, description, sort_order) VALUES (?, ?, ?, ?)');
+  for (const ch of PHILOSOPHY_CURRICULUM) {
+    insCh.run(ch.code, ch.title, ch.description, ch.sort_order);
+    const chRow = getCh.get(ch.code) as { id: number };
+    ch.topics.forEach((tp, idx) => {
+      insTp.run(chRow.id, tp.name, tp.description, idx + 1);
+    });
+  }
+}
+
+describe('Triết Học Master — Full-Stack API & Core Logic Verification', () => {
+  const app = createApp();
+  let adminToken = '';
+  let studentToken = '';
+  let verifiedQuestionIds: number[] = [];
+  let unverifiedQuestionId = 0;
+
+  beforeAll(() => {
+    // Ensure GEMINI_API_KEY is unset during fallback testing
+    delete process.env.GEMINI_API_KEY;
+    const db = resetDbForTest(':memory:');
+    seedTestCurriculum(db);
+
+    // Seed an Admin account directly for RBAC testing
+    const hash = bcrypt.hashSync('AdminTest@123', 10);
+    db.prepare(
+      `INSERT INTO users (email, password_hash, full_name, role)
+       VALUES ('admin.test@triethoc.vn', ?, 'Quản Trị Kiểm Thử', 'admin')`
+    ).run(hash);
+  });
+
+  it('1. Health endpoint returns ok status', async () => {
+    const res = await request(app).get('/api/health');
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe('ok');
+    expect(res.body.app).toBe('Triết Học Master');
+  });
+
+  it('2. Auth: register student, reject duplicate email, login admin & student, update profile & password', async () => {
+    // Register student
+    const reg = await request(app).post('/api/auth/register').send({
+      email: 'student.test@triethoc.vn',
+      password: 'Password123',
+      full_name: 'Nguyễn Văn Sinh Viên',
+    });
+    expect(reg.status).toBe(201);
+    expect(reg.body.token).toBeTruthy();
+    expect(reg.body.user.role).toBe('student');
+    studentToken = reg.body.token;
+
+    // Duplicate email rejected
+    const dup = await request(app).post('/api/auth/register').send({
+      email: 'student.test@triethoc.vn',
+      password: 'Password123',
+      full_name: 'Trùng Email',
+    });
+    expect(dup.status).toBe(409);
+
+    // Login admin
+    const adminLogin = await request(app).post('/api/auth/login').send({
+      email: 'admin.test@triethoc.vn',
+      password: 'AdminTest@123',
+    });
+    expect(adminLogin.status).toBe(200);
+    expect(adminLogin.body.user.role).toBe('admin');
+    adminToken = adminLogin.body.token;
+
+    // Profile update
+    const prof = await request(app)
+      .patch('/api/auth/profile')
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({ full_name: 'Nguyễn Triết Học', theme: 'dark', daily_goal: 35 });
+    expect(prof.status).toBe(200);
+    expect(prof.body.user.full_name).toBe('Nguyễn Triết Học');
+    expect(prof.body.user.theme).toBe('dark');
+    expect(prof.body.user.daily_goal).toBe(35);
+
+    // Change password & verify login with new password
+    const chg = await request(app)
+      .post('/api/auth/change-password')
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({ current_password: 'Password123', new_password: 'NewPassword456' });
+    expect(chg.status).toBe(200);
+
+    const relogin = await request(app).post('/api/auth/login').send({
+      email: 'student.test@triethoc.vn',
+      password: 'NewPassword456',
+    });
+    expect(relogin.status).toBe(200);
+
+    // RBAC: student cannot access admin users list
+    const forbidden = await request(app)
+      .get('/api/auth/users')
+      .set('Authorization', `Bearer ${studentToken}`);
+    expect(forbidden.status).toBe(403);
+
+    const adminUsers = await request(app)
+      .get('/api/auth/users')
+      .set('Authorization', `Bearer ${adminToken}`);
+    expect(adminUsers.status).toBe(200);
+    expect(adminUsers.body.users.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('3. Question Importer: JSON, CSV, TXT, XLSX + Vietnamese preservation + duplicate detection + never guess missing answers', async () => {
+    // 3a. JSON import (3 official verified + 1 official WITHOUT answer key)
+    const jsonPayload = JSON.stringify([
+      {
+        source_number: 'Câu 1',
+        content: 'Vấn đề cơ bản của triết học là mối quan hệ giữa yếu tố nào?',
+        options: [
+          { key: 'A', text: 'Vật chất và ý thức' },
+          { key: 'B', text: 'Kinh tế và chính trị' },
+          { key: 'C', text: 'Tự nhiên và xã hội' },
+          { key: 'D', text: 'Lý luận và thực tiễn' },
+        ],
+        correct_answer: 'A',
+        explanation: 'Theo Ph. Ăngghen, vấn đề cơ bản lớn của mọi triết học là mối quan hệ giữa tư duy và tồn tại (ý thức và vật chất).',
+      },
+      {
+        source_number: 'Câu 2',
+        content: 'Theo triết học Mác - Lênin, nguồn gốc tự nhiên của ý thức bao gồm những yếu tố nào?',
+        options: [
+          { key: 'A', text: 'Bộ óc người và thế giới khách quan tác động lên bộ óc' },
+          { key: 'B', text: 'Lao động và ngôn ngữ' },
+          { key: 'C', text: 'Cảm giác và tri giác' },
+          { key: 'D', text: 'Thực tiễn và lý luận' },
+        ],
+        correct_answer: 'A',
+      },
+      {
+        source_number: 'Câu 3',
+        content: 'Cơ sở hạ tầng của một hình thái kinh tế - xã hội là gì?',
+        options: [
+          { key: 'A', text: 'Hệ thống đường sá, cầu cống, điện lực' },
+          { key: 'B', text: 'Toàn bộ những quan hệ sản xuất hợp thành cơ cấu kinh tế của xã hội' },
+          { key: 'C', text: 'Toàn bộ lực lượng sản xuất của xã hội' },
+          { key: 'D', text: 'Nhà nước và pháp luật' },
+        ],
+        correct_answer: 'B',
+      },
+      {
+        source_number: 'Câu 4 (Chưa có đáp án)',
+        content: 'Phạm trù nào dùng để chỉ mối liên hệ bản chất, tất nhiên, phổ biến và lặp đi lặp lại?',
+        options: [
+          { key: 'A', text: 'Quy luật' },
+          { key: 'B', text: 'Bản chất' },
+          { key: 'C', text: 'Hiện tượng' },
+          { key: 'D', text: 'Nguyên nhân' },
+        ],
+        correct_answer: null,
+      },
+    ]);
+
+    const impJson = await request(app)
+      .post('/api/questions/import')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .field('origin_type', 'official')
+      .attach('file', Buffer.from(jsonPayload, 'utf-8'), 'bo_de_chinh_thuc.json');
+
+    expect(impJson.status).toBe(201);
+    expect(impJson.body.summary.imported_count).toBe(4);
+    expect(impJson.body.summary.verified_count).toBe(3);
+    expect(impJson.body.summary.needs_verification_count).toBe(1);
+    expect(impJson.body.summary.duplicate_count).toBe(0);
+
+    // 3b. Re-importing exact same JSON detects 4 duplicates and imports 0
+    const impDup = await request(app)
+      .post('/api/questions/import')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .field('origin_type', 'official')
+      .attach('file', Buffer.from(jsonPayload, 'utf-8'), 'bo_de_trung.json');
+    expect(impDup.status).toBe(201);
+    expect(impDup.body.summary.imported_count).toBe(0);
+    expect(impDup.body.summary.duplicate_count).toBe(4);
+
+    // 3c. CSV import (sample origin_type clearly separated)
+    const csvContent = [
+      'content,A,B,C,D,correct_answer,explanation',
+      '"Quy luật lượng - chất chỉ ra điều gì của sự phát triển?","Cách thức của sự phát triển","Nguồn gốc của sự phát triển","Khuynh hướng của sự phát triển","Động lực của sự phát triển","A","Quy luật lượng - chất chỉ ra cách thức vận động, phát triển."',
+    ].join('\n');
+
+    const impCsv = await request(app)
+      .post('/api/questions/import')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .field('origin_type', 'sample')
+      .attach('file', Buffer.from(csvContent, 'utf-8'), 'sample_test.csv');
+    expect(impCsv.status).toBe(201);
+    expect(impCsv.body.summary.imported_count).toBe(1);
+    expect(impCsv.body.summary.verified_count).toBe(1);
+
+    // 3d. TXT import (1 verified with Đáp án: and 1 unkeyed -> must NOT guess)
+    const txtContent = `Câu 10: Triết học ra đời vào khoảng thời gian nào?
+A. Thế kỷ VIII - VI TCN
+B. Thế kỷ II - I TCN
+C. Thế kỷ V SCN
+D. Thế kỷ XV SCN
+Đáp án: A
+
+Câu 11: Trong phép biện chứng duy vật, phủ định biện chứng có đặc điểm gì?
+A. Tính khách quan và tính kế thừa
+B. Xóa bỏ hoàn toàn cái cũ
+C. Mang tính chủ quan
+D. Không liên quan đến cái cũ`;
+
+    const impTxt = await request(app)
+      .post('/api/questions/import')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .field('origin_type', 'official')
+      .attach('file', Buffer.from(txtContent, 'utf-8'), 'on_tap.txt');
+    expect(impTxt.status).toBe(201);
+    expect(impTxt.body.summary.imported_count).toBe(2);
+    expect(impTxt.body.summary.verified_count).toBe(1);
+    expect(impTxt.body.summary.needs_verification_count).toBe(1);
+
+    // 3e. XLSX import
+    const ws = XLSX.utils.json_to_sheet([
+      {
+        content: 'Nhân tố quyết định nhất trong lực lượng sản xuất là gì?',
+        A: 'Người lao động',
+        B: 'Công cụ lao động',
+        C: 'Đối tượng lao động',
+        D: 'Tư liệu sản xuất',
+        correct_answer: 'A',
+      },
+    ]);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Questions');
+    const xlsxBuf = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' }) as Buffer;
+
+    const impXlsx = await request(app)
+      .post('/api/questions/import')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .field('origin_type', 'official')
+      .attach('file', xlsxBuf, 'excel_triet.xlsx');
+    expect(impXlsx.status).toBe(201);
+    expect(impXlsx.body.summary.imported_count).toBe(1);
+    expect(impXlsx.body.summary.verified_count).toBe(1);
+
+    // Verify official vs sample separation & verification queue
+    const officialList = await request(app)
+      .get('/api/questions?origin=official&limit=50')
+      .set('Authorization', `Bearer ${adminToken}`);
+    expect(officialList.status).toBe(200);
+    expect(officialList.body.summary.total_official).toBe(7);
+    expect(officialList.body.summary.official_verified).toBe(5);
+    expect(officialList.body.summary.official_needs_verification).toBe(2);
+    expect(officialList.body.summary.total_sample).toBe(1);
+
+    verifiedQuestionIds = officialList.body.questions
+      .filter((q: any) => q.is_verified)
+      .map((q: any) => q.id);
+    const unverified = officialList.body.questions.find((q: any) => q.needs_verification);
+    expect(unverified).toBeTruthy();
+    expect(unverified.correct_answer).toBeNull();
+    unverifiedQuestionId = unverified.id;
+
+    // Admin validates invalid answer key rejection when editing
+    const badEdit = await request(app)
+      .put(`/api/questions/${unverifiedQuestionId}`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ correct_answer: 'Z' });
+    expect(badEdit.status).toBe(400);
+  });
+
+  it('4. Practice Mode & Review Mistakes Mode: auto-grading, block unverified grading, auto-remove after 2 consecutive correct answers', async () => {
+    // Unverified question cannot be auto-graded
+    const unvRes = await request(app)
+      .post('/api/practice/submit')
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({ question_id: unverifiedQuestionId, selected_answer: 'A' });
+    expect(unvRes.status).toBe(400);
+
+    const qId = verifiedQuestionIds[0];
+    // Look up actual correct answer via admin list
+    const qList = await request(app)
+      .get('/api/questions?origin=official&verified=true&limit=50')
+      .set('Authorization', `Bearer ${adminToken}`);
+    const targetQ = qList.body.questions.find((q: any) => q.id === qId);
+    const wrongAns = targetQ.correct_answer === 'A' ? 'B' : 'A';
+
+    // Submit WRONG answer -> becomes weak question
+    const wrongSub = await request(app)
+      .post('/api/practice/submit')
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({ question_id: qId, selected_answer: wrongAns, mode: 'practice', time_spent_seconds: 20 });
+    expect(wrongSub.status).toBe(200);
+    expect(wrongSub.body.is_correct).toBe(false);
+    expect(wrongSub.body.correct_answer).toBe(targetQ.correct_answer);
+    expect(wrongSub.body.is_weak).toBe(true);
+
+    // Check Review Mistakes list contains it with wrong_count = 1
+    const mistakes1 = await request(app)
+      .get('/api/practice/mistakes')
+      .set('Authorization', `Bearer ${studentToken}`);
+    expect(mistakes1.status).toBe(200);
+    expect(mistakes1.body.total_weak).toBe(1);
+    expect(mistakes1.body.mistakes[0].id).toBe(qId);
+    expect(mistakes1.body.mistakes[0].wrong_count).toBe(1);
+
+    // Submit 1st CORRECT answer -> consecutive_correct = 1, still weak
+    const corr1 = await request(app)
+      .post('/api/practice/submit')
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({ question_id: qId, selected_answer: targetQ.correct_answer, mode: 'review_mistakes' });
+    expect(corr1.status).toBe(200);
+    expect(corr1.body.is_correct).toBe(true);
+    expect(corr1.body.consecutive_correct).toBe(1);
+    expect(corr1.body.is_weak).toBe(true);
+    expect(corr1.body.graduated_from_weak).toBe(false);
+
+    // Submit 2nd consecutive CORRECT answer -> automatically graduated from weak list!
+    const corr2 = await request(app)
+      .post('/api/practice/submit')
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({ question_id: qId, selected_answer: targetQ.correct_answer, mode: 'review_mistakes' });
+    expect(corr2.status).toBe(200);
+    expect(corr2.body.is_correct).toBe(true);
+    expect(corr2.body.consecutive_correct).toBe(2);
+    expect(corr2.body.is_weak).toBe(false);
+    expect(corr2.body.graduated_from_weak).toBe(true);
+
+    const mistakes2 = await request(app)
+      .get('/api/practice/mistakes')
+      .set('Authorization', `Bearer ${studentToken}`);
+    expect(mistakes2.body.total_weak).toBe(0);
+    expect(mistakes2.body.graduated_count).toBe(1);
+
+    // Bookmark / Save question toggle
+    const saveRes = await request(app)
+      .post(`/api/questions/${qId}/save`)
+      .set('Authorization', `Bearer ${studentToken}`);
+    expect(saveRes.status).toBe(200);
+    expect(saveRes.body.is_saved).toBe(true);
+  });
+
+  it('5. Exam Simulation Mode: randomized generation, timer, option shuffling, flagging, auto-grading & review', async () => {
+    const startRes = await request(app)
+      .post('/api/exams/start')
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({
+        mode: 'simulation',
+        question_count: 5,
+        time_limit_minutes: 15,
+        origin: 'official',
+        shuffle_options: true,
+      });
+
+    expect(startRes.status).toBe(201);
+    expect(startRes.body.exam.total_questions).toBe(5);
+    expect(startRes.body.exam.time_limit_seconds).toBe(900);
+    expect(startRes.body.questions.length).toBe(5);
+
+    const examId = startRes.body.exam.id;
+    const answers: Record<string, string> = {};
+    for (const q of startRes.body.questions) {
+      answers[String(q.question_id)] = 'A';
+    }
+    const flagged = [startRes.body.questions[0].question_id];
+
+    const subRes = await request(app)
+      .post(`/api/exams/${examId}/submit`)
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({ answers, flagged, time_spent_seconds: 120 });
+
+    expect(subRes.status).toBe(200);
+    expect(subRes.body.result.total_questions).toBe(5);
+    expect(subRes.body.result.correct_count + subRes.body.result.wrong_count).toBe(5);
+    expect(subRes.body.result.percentage).toBeGreaterThanOrEqual(0);
+    expect(subRes.body.result.percentage).toBeLessThanOrEqual(100);
+    expect(subRes.body.review.length).toBe(5);
+    expect(subRes.body.review[0].is_flagged).toBe(true);
+    expect(subRes.body.review[0].explanation).toBeTruthy();
+
+    // Check exam history
+    const hist = await request(app)
+      .get('/api/exams/history')
+      .set('Authorization', `Bearer ${studentToken}`);
+    expect(hist.status).toBe(200);
+    expect(hist.body.exams.length).toBe(1);
+    expect(hist.body.exams[0].id).toBe(examId);
+  });
+
+  it('6. Flashcard Mode: create card & SM-2 spaced repetition review', async () => {
+    const createFc = await request(app)
+      .post('/api/flashcards')
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({
+        front: 'Phạm trù Vật chất theo định nghĩa của V.I. Lênin là gì?',
+        back: 'Là phạm trù triết học dùng để chỉ thực tại khách quan được đem lại cho con người trong cảm giác.',
+        hint: 'Chương 2 — Chủ nghĩa duy vật biện chứng',
+      });
+    expect(createFc.status).toBe(201);
+    const cardId = createFc.body.flashcard.id;
+
+    const listFc = await request(app)
+      .get('/api/flashcards')
+      .set('Authorization', `Bearer ${studentToken}`);
+    expect(listFc.status).toBe(200);
+    expect(listFc.body.total).toBeGreaterThanOrEqual(1);
+
+    // Rate "Tốt" (3) twice to confirm SM-2 interval increases 1 -> 3 days
+    const rev1 = await request(app)
+      .post(`/api/flashcards/${cardId}/review`)
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({ rating: 3 });
+    expect(rev1.status).toBe(200);
+    expect(rev1.body.repetitions).toBe(1);
+    expect(rev1.body.interval_days).toBe(1);
+
+    const rev2 = await request(app)
+      .post(`/api/flashcards/${cardId}/review`)
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({ rating: 4 });
+    expect(rev2.status).toBe(200);
+    expect(rev2.body.repetitions).toBe(2);
+    expect(rev2.body.interval_days).toBe(3);
+  });
+
+  it('7. AI Philosophy Tutor: works cleanly without GEMINI_API_KEY and distinguishes AI-generated vs official questions', async () => {
+    const statusRes = await request(app)
+      .get('/api/ai/status')
+      .set('Authorization', `Bearer ${studentToken}`);
+    expect(statusRes.status).toBe(200);
+    expect(statusRes.body.gemini_configured).toBe(false);
+    expect(statusRes.body.mode).toBe('local_knowledge');
+
+    // Ask about official concept -> finds grounded official sources
+    const chatRes = await request(app)
+      .post('/api/ai/chat')
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({
+        message: 'Giải thích vấn đề cơ bản của triết học về vật chất và ý thức',
+        action_type: 'chat',
+      });
+    expect(chatRes.status).toBe(200);
+    expect(chatRes.body.conversation_id).toBeTruthy();
+    expect(chatRes.body.message.provider).toBe('local_knowledge');
+    expect(chatRes.body.message.sources.length).toBeGreaterThan(0);
+    expect(chatRes.body.message.is_ai_generated_questions).toBe(false);
+
+    // Request supplementary practice questions -> explicitly flagged as AI-generated with disclaimer
+    const genRes = await request(app)
+      .post('/api/ai/chat')
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({
+        conversation_id: chatRes.body.conversation_id,
+        message: 'Tạo thêm câu hỏi luyện tập bổ trợ về vật chất và ý thức',
+        action_type: 'generate_practice',
+      });
+    expect(genRes.status).toBe(200);
+    expect(genRes.body.message.is_ai_generated_questions).toBe(true);
+    expect(genRes.body.message.disclaimer).toContain('KHÔNG thay thế đáp án chính thức');
+  });
+
+  it('8. Learning Analytics Dashboard: aggregates bank stats, accuracy, exams, streaks & recommendations', async () => {
+    const dash = await request(app)
+      .get('/api/analytics/dashboard')
+      .set('Authorization', `Bearer ${studentToken}`);
+    expect(dash.status).toBe(200);
+    expect(dash.body.bank.official_total).toBe(7);
+    expect(dash.body.bank.sample_total).toBe(1);
+    expect(dash.body.progress.total_attempts).toBeGreaterThanOrEqual(8);
+    expect(dash.body.exams.total_exams).toBe(1);
+    expect(dash.body.daily_activity.length).toBe(14);
+    expect(dash.body.chapters.length).toBe(3);
+    expect(Array.isArray(dash.body.recommendations)).toBe(true);
+  });
+
+  it('9. Database Persistence: file-backed SQLite preserves data across reconnects & seeded production DB integrity', () => {
+    const tmpFile = path.join(os.tmpdir(), `philosophy_master_persist_${Date.now()}.db`);
+    try {
+      const db1 = resetDbForTest(tmpFile);
+      seedTestCurriculum(db1);
+      db1.prepare("INSERT INTO users (email, password_hash, full_name, role) VALUES ('persist@test.vn', 'hash', 'Persist User', 'student')").run();
+      db1.close();
+
+      // Reopen directly to prove data persisted to disk
+      const db2 = new DatabaseSync(tmpFile);
+      const user = db2.prepare("SELECT email, full_name FROM users WHERE email = 'persist@test.vn'").get() as any;
+      expect(user).toBeTruthy();
+      expect(user.full_name).toBe('Persist User');
+      db2.close();
+    } finally {
+      for (const suffix of ['', '-wal', '-shm']) {
+        const p = tmpFile + suffix;
+        if (fs.existsSync(p)) fs.unlinkSync(p);
+      }
+    }
+
+    // Verify actual seeded production database contains all imported official PDFs without guessing missing answers
+    const prodDbPath = path.resolve(process.cwd(), 'data/philosophy_master.db');
+    if (fs.existsSync(prodDbPath)) {
+      const prodDb = new DatabaseSync(prodDbPath, { open: true });
+      const stats = prodDb
+        .prepare(
+          `SELECT
+             SUM(CASE WHEN origin_type = 'official' THEN 1 ELSE 0 END) as official_total,
+             SUM(CASE WHEN origin_type = 'official' AND is_verified = 1 THEN 1 ELSE 0 END) as official_verified,
+             SUM(CASE WHEN origin_type = 'official' AND needs_verification = 1 THEN 1 ELSE 0 END) as official_unverified,
+             SUM(CASE WHEN origin_type = 'sample' THEN 1 ELSE 0 END) as sample_total
+           FROM questions`
+        )
+        .get() as any;
+      expect(stats.official_total).toBeGreaterThanOrEqual(1300);
+      expect(stats.official_verified).toBeGreaterThanOrEqual(440);
+      expect(stats.official_unverified).toBeGreaterThanOrEqual(860);
+      expect(stats.sample_total).toBeGreaterThanOrEqual(5);
+
+      // Ensure ZERO unverified questions have a silently guessed correct_answer
+      const guessed = prodDb
+        .prepare('SELECT COUNT(*) as cnt FROM questions WHERE needs_verification = 1 AND correct_answer IS NOT NULL')
+        .get() as { cnt: number };
+      expect(guessed.cnt).toBe(0);
+      prodDb.close();
+    }
+  });
+
+  afterAll(() => {
+    try {
+      getDb().close();
+    } catch {
+      // ignore
+    }
+  });
+});

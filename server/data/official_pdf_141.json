@@ -1,0 +1,3462 @@
+[
+  {
+    "source_number": "Câu 1",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Triết học ra đời từ thực tiễn, do nhu cầu của thực tiễn, nó có các nguồn gốc:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Nguồn gốc nhận thức và nguồn gốc xã hội."
+      },
+      {
+        "key": "B",
+        "text": "Nguồn gốc nhận thức, nguồn gốc xã hội và nguồn gốc giai cấp."
+      },
+      {
+        "key": "C",
+        "text": "Nguồn gốc tự nhiên, nguồn gốc xã hội và nguồn gốc tư duy."
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 2",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Đối tượng nghiên cứu của triết học là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Những quy luật của thế giới khách quan"
+      },
+      {
+        "key": "B",
+        "text": "Những quy luật chung nhất của tự nhiên, xã hội và tư duy"
+      },
+      {
+        "key": "C",
+        "text": "Những vấn đề chung nhất của giới tự nhiên, của xã hội và con người, mối quan hệ của con người nói chung,của tư duy con người nói riêng với thế giới xung quanh."
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 3",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Triết học đóng vai trò là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Toàn bộ thế giới quan"
+      },
+      {
+        "key": "B",
+        "text": "Toàn bộ thế giới quan, nhân sinh quan và phương pháp luận"
+      },
+      {
+        "key": "C",
+        "text": "Hạt nhân lý luận của thế giới quan"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 4",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Vấn đề cơ bản của triết học là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Quan hệ giữa tư duy với tồn tại và khả năng nhận thức của con người"
+      },
+      {
+        "key": "B",
+        "text": "Quan hệ giữa vật chất với ý thức, tinh thần với tự nhiên và con người có khả năng nhận thức được thế giới không?"
+      },
+      {
+        "key": "C",
+        "text": "Quan hệ giữa vật chất với ý thức; tinh thần với tự nhiên; tư duy với tồn tại và con người có khả năng nhận thức được thế giới không?"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 5",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Vật chất có trước, ý thức có sau, vật chất quyết định ý thức, đây là quan điểm:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Duy vật"
+      },
+      {
+        "key": "B",
+        "text": "Duy tâm"
+      },
+      {
+        "key": "C",
+        "text": "Nhị nguyên"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 6",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ý thức có trước, vật chất có sau, ý thức quyết định vật chất, đây là quan điểm :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Duy vật"
+      },
+      {
+        "key": "B",
+        "text": "Duy tâm"
+      },
+      {
+        "key": "C",
+        "text": "Nhị nguyên"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 7",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Vật chất và ý thức tồn tại độc lập, chúng không nằm trong quan hệ sản sinh, cũng không nằm trong quan hệ quyết định nhau, đây là quan điểm:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Duy vật"
+      },
+      {
+        "key": "B",
+        "text": "Duy tâm"
+      },
+      {
+        "key": "C",
+        "text": "Nhị nguyên"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 8",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Chủ nghĩa duy vật chất phác trong khi thừa nhận tính thứ nhất của vật chất đã:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Đồng nhất vật chất với nguyên tử và khối lượng"
+      },
+      {
+        "key": "B",
+        "text": "Đồng nhất vật chất với một hoặc một số sự vật cụ thể, cảm tính"
+      },
+      {
+        "key": "C",
+        "text": "Đồng nhất vật chất với vật thể"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 9",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Khi cho rằng:” tồn tại là được tri giác”, đây là quan điểm:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Duy tâm chủ quan"
+      },
+      {
+        "key": "B",
+        "text": "Duy tâm khách quan"
+      },
+      {
+        "key": "C",
+        "text": "Nhị nguyên"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 10",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Khi thừa nhận trong những trường hợp cần thiết thì bên cạnh cái “ hoặc là…hoặc là…” còn có cả cái “ vừa là.. vừa là…” nữa; thừa nhận một chỉnh thể trong lúc vừa là nó vừa không phải là nó; thừa nhận cái khẳng định và cái phủ định vừa loại trừ nhau vừa gắn bó với nhau, đây là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Phương pháp siêu hình"
+      },
+      {
+        "key": "B",
+        "text": "Phương pháp biện chứng"
+      },
+      {
+        "key": "C",
+        "text": "Thuyết không thể biết"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 11",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Hệ thống triết học không chính thống ở Aán Độ cổ đại bao gồm 3 trường phái:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sàmkhya, Đạo Jaina, Đạo Phật"
+      },
+      {
+        "key": "B",
+        "text": "Lokàyata, Đạo Jaina, Đạo Phật"
+      },
+      {
+        "key": "C",
+        "text": "Vêdànta, Đạo Jaina, Đạo Phật"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 12",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Hệ thống triết học chính thống ở Aán Độ cổ đại bao gồm 6 trường phái :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sàmkhya, Vêdànta, Mimànsà, Yoga, Lokàyata và Vai’sêsika"
+      },
+      {
+        "key": "B",
+        "text": "Sàmkhya, Vêdànta, Đạo Jaina, Mimànsà, Yoga và Vai’sêsika"
+      },
+      {
+        "key": "C",
+        "text": "Sàmkhya, Vêdànta, Mimànsà, Yoga, Nyaya và Vai’sêsika"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 13",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Trường phái triết học cho rằng tồn tại tuyệt đối (Brahman) đồng nhất với “tôi” (Atman) là ý thức cá nhân thuần tuý, là trường phái:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sàmkhya"
+      },
+      {
+        "key": "B",
+        "text": "Vêdànta"
+      },
+      {
+        "key": "C",
+        "text": "Nyaya"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 14",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Thế giới được tạo ra bởi bốn yếu tố vật chất là đất, nước, lửa và không khí; đây là quan điểm của trường phái:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lokàyata"
+      },
+      {
+        "key": "B",
+        "text": "Nyaya"
+      },
+      {
+        "key": "C",
+        "text": "Sàmkhya"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 15",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Thế giới vật chất là thể thống nhất của ba yếu tố: Sattva (nhẹ, sáng, tươi vui) , Rajas (động, kích thích) , Tamas ( nặng, khó khăn ); đây là quan điểm của trường phái:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lokàyata"
+      },
+      {
+        "key": "B",
+        "text": "Sàmkhya"
+      },
+      {
+        "key": "C",
+        "text": "Mimànsà"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 16",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Nhân sinh quan Phật giáo thể hiện tập trung trong thuyết “tứ đế” bao gồm:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Khổ đế, Tập đế, Nhân đế, Đạo đế"
+      },
+      {
+        "key": "B",
+        "text": "Khổ đế, Tập đế, Nhân đế, Diệt đế"
+      },
+      {
+        "key": "C",
+        "text": "Khổ đế, Tập đế, Diệt đế, Đạo đế"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 17",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Bát chính đạo của Đạo Phật bao gồm:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Chính kiến, Chính tư, Chính ngữ, Chính nghiệp, Chính mệnh, Chính tinh tiến, Chính niệm, Chính đạo"
+      },
+      {
+        "key": "B",
+        "text": "Chính kiến, Chính tư, Chính ngữ, Chính nghiệp, Chính mệnh, Chính tinh tiến, Chính niệm, Chính định"
+      },
+      {
+        "key": "C",
+        "text": "Chính kiến, Chính tư, Chính ngữ, Chính nghiệp, Chính đạo, Chính tinh tiến, Chính niệm, Chính định"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 18",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông cho rằng bản tính con người không thiện cũng không ác, thiện hay ác là do hình thành về sau. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Khổng Tử"
+      },
+      {
+        "key": "B",
+        "text": "Mạnh Tử"
+      },
+      {
+        "key": "C",
+        "text": "Cao Tử"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 19",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông cho rằng bản tính con người thiện, ác lẫn lộn. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Mạnh Tử"
+      },
+      {
+        "key": "B",
+        "text": "Cao Tử"
+      },
+      {
+        "key": "C",
+        "text": "Dương Hùng"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 20",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ai là người đưa ra quan điểm: “ Dân vi quý, xã tắc thứ chi, quân vi khinh” (dân là trọng hơn cả, xã tắc đứng sau, vua còn nhẹ hơn)?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Khổng Tử"
+      },
+      {
+        "key": "B",
+        "text": "Tuân Tử"
+      },
+      {
+        "key": "C",
+        "text": "Mạnh Tử"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 21",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Tác giả của câu nói nổi tiếng: “ Lưới trời lồng lộng, thưa mà khó lọt “. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hàn Phi Tử"
+      },
+      {
+        "key": "B",
+        "text": "Trang Tử"
+      },
+      {
+        "key": "C",
+        "text": "Lão Tử"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 22",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông cho rằng sự giàu nghèo, sống chết, hoạ phúc, thành bại không phải do số mệnh quy định mà là do hành vi con người gây nên. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Khổng Tử"
+      },
+      {
+        "key": "B",
+        "text": "Hàn Phi Tử"
+      },
+      {
+        "key": "C",
+        "text": "Mặc Tử"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 23",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông cho rằng nguyên nhân và động lực căn bản của mọi sự biến đổi của lịch sử là do dân số và của cải ít hay nhiều. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Khổng Tử"
+      },
+      {
+        "key": "B",
+        "text": "Hàn Phi Tử"
+      },
+      {
+        "key": "C",
+        "text": "Mặc Tử"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 24",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông cho rằng trong tự nhiên không có ý chí tối cao, ý muốn chủ quan của con người không thể nào thay đổi được quy luật khách quan,vận mệnh của con người là do tự con người tự quyết định lấy. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Trang Tử"
+      },
+      {
+        "key": "B",
+        "text": "Hàn Phi Tử"
+      },
+      {
+        "key": "C",
+        "text": "Mặc Tử"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 25",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Người đưa ra học thuyết Kiêm ái _kêu gọi yêu thương tất cả mọi người như nhau, không phân biệt thân sơ, trên dưới, sang hèn. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Dương Chu"
+      },
+      {
+        "key": "B",
+        "text": "Hàn Phi Tử"
+      },
+      {
+        "key": "C",
+        "text": "Mặc Tử"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 26",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông cho rằng vũ trụ không phải do Chúa trời hay một lực lượng siêu nhiên thần bí nào tạo ra . Nó “ mãi mãi đã, đang và sẽ là ngọn lửa vĩnh viễn đang không ngừng bùng cháy và tàn lụi”. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Đêmôcrít"
+      },
+      {
+        "key": "B",
+        "text": "Platôn"
+      },
+      {
+        "key": "C",
+        "text": "Hêracơlít"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 27",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Luận điểm bất hủ:” Chúng ta không thể tắm hai lần trên cùng một dòng sông “ là của ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Aritxtốt"
+      },
+      {
+        "key": "B",
+        "text": "Đêmôcrít"
+      },
+      {
+        "key": "C",
+        "text": "Hêracơlít"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 28",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông cho rằng linh hồn luôn luôn vận động sinh ra nhiệt làm cho cơ thể hưng phấn và vận động, nơi cư trú của linh hồn là trái tim. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Aritxtốt"
+      },
+      {
+        "key": "B",
+        "text": "Đêmôcrít"
+      },
+      {
+        "key": "C",
+        "text": "Platôn"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 29",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông cho rằng thế giới ý niệm có trước thế giới các sự vật cảm biết, sinh ra thế giới cảm biết. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Đêmôcrít"
+      },
+      {
+        "key": "B",
+        "text": "Hêracơlít"
+      },
+      {
+        "key": "C",
+        "text": "Platôn"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 30",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Người đề xuất phương pháp nhận thức mới_phương pháp quy nạp khoa học. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Rơnê Đêcáctơ"
+      },
+      {
+        "key": "B",
+        "text": "Tômat Hốpxơ"
+      },
+      {
+        "key": "C",
+        "text": "Phranxi Bêcơn"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 31",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Tác giả của câu nói nổi tiếng: ”Tôi tư duy, vậy tôi tồn tại”. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Phranxi Bêcơn"
+      },
+      {
+        "key": "B",
+        "text": "Rơnê Đêcáctơ"
+      },
+      {
+        "key": "C",
+        "text": "Tômat Hốpxơ"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 32",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông là tác giả của thuyết “ Gió xoáy” một trong những học thuyết đầu tiên giải thích sự hình thành vũ tru ïvà các hành tinh trong thế giới. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "I.Cantơ"
+      },
+      {
+        "key": "B",
+        "text": "Rơnê Đêcáctơ"
+      },
+      {
+        "key": "C",
+        "text": "Phranxi Bêcơn"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 33",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Tác giả của câu nói nổi tiếng: ”Hãy cho tôi vật chất, tôi sẽ chỉ cho các anh thấy, thế giới phải ra đời từ vật chất như thế nào”. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "I.Cantơ"
+      },
+      {
+        "key": "B",
+        "text": "L. Phoiơbắc"
+      },
+      {
+        "key": "C",
+        "text": "Hêghen"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 34",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông quan niệm rằng: “ Chúng ta sẽ không thể là con người nếu không biết yêu; và một đứa trẻ chỉ trở thành người lớn khi nó biết yêu; tình yêu phụ nữ là tình yêu phổ quát, ai không yêu phụ nữ người đó không yêu con người. Tuy nhiên, trong “ biển trời” mênh mông của tình yêu thì tình yêu của người đàn ông dành cho người đàn bà là tình yêu đích thực”. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "I.Cantơ"
+      },
+      {
+        "key": "B",
+        "text": "L. Phoiơbắc"
+      },
+      {
+        "key": "C",
+        "text": "Hêghen"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 35",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Người đề ra thuyết mặt trời là trung tâm đã đánh đổ thuyết trái đất là trung tâm của Ptôlêmê. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bru nô"
+      },
+      {
+        "key": "B",
+        "text": "Côpécních"
+      },
+      {
+        "key": "C",
+        "text": "Galilê"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 36",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông tuyên bố : “ Tồn tại nghĩa là được cảm biết”. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bécơli"
+      },
+      {
+        "key": "B",
+        "text": "Đavít Hium"
+      },
+      {
+        "key": "C",
+        "text": "Lamettri"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 37",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Người tổ chức và biên tập cuốn : “ Bách khoa toàn thư Pháp thế kỷ XVIII”. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Điđrô"
+      },
+      {
+        "key": "B",
+        "text": "Hôn Bách"
+      },
+      {
+        "key": "C",
+        "text": "Lamettri"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 38",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ông nói rằng: “ Bản tính con người là tình yêu”. Ông là ai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "I.Cantơ"
+      },
+      {
+        "key": "B",
+        "text": "L. Phoiơbắc"
+      },
+      {
+        "key": "C",
+        "text": "Hêghen"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 39",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Triết học Mác ra đời một phần là kết quả kế thừa trực tiếp:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Thế giới quan duy vật của Hêghen và phép biện chứng của Phoiơbắc"
+      },
+      {
+        "key": "B",
+        "text": "Thế giới quan duy vật của Phoiơbắc và phép biện chứng của Hêghen"
+      },
+      {
+        "key": "C",
+        "text": "Thế giới quan duy vật và phép biện chứng của cả Hêghen và Phoiơbắc"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 40",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Lênin đã định nghĩa vật chất như sau :",
+    "options": [
+      {
+        "key": "A",
+        "text": "“Vật chất là một phạm trù triết học dùng để chỉ tồn tại khách quan….”"
+      },
+      {
+        "key": "B",
+        "text": "“Vật chất là một phạm trù triết học dùng để chỉ thực tại khách quan…”"
+      },
+      {
+        "key": "C",
+        "text": "“Vật chất là một phạm trù triết học dùng để chỉ tất cả những gì tồn tại bên ngoài, độc lập với ý thức…”"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 41",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Nói “ Cái bàn vật chất “ đúng hay sai?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Đúng"
+      },
+      {
+        "key": "B",
+        "text": "Sai"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 42",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Trong hình thức vận động xã hội bao hàm các hình thức vận động sau đây:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Vận động sinh học và vận động hoá học"
+      },
+      {
+        "key": "B",
+        "text": "Vận động vật lý và vận động cơ học"
+      },
+      {
+        "key": "C",
+        "text": "Cả bốn hình thức vận động trên"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 43",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Khi ta sống thì ý thức tồn tại , còn khi ta chết thì:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Ý thức mất đi"
+      },
+      {
+        "key": "B",
+        "text": "Ý thức vẫn tồn tại"
+      },
+      {
+        "key": "C",
+        "text": "Về cơ bản ý thức mất đi nhưng còn một bộ phận của ý thức được “vật chất hoá “ thành âm thanh, ngôn ngữ, hình ảnh…và nó vẫn tồn tại"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 44",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Trong các yếu tố cấu thành của ý thức như tri thức, tình cảm, niềm tin, lý trí, ý chí…yếu tố quan trọng nhất có tác dụng chi phối các yếu tố khác là :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Ý chí"
+      },
+      {
+        "key": "B",
+        "text": "Niềm tin"
+      },
+      {
+        "key": "C",
+        "text": "Tri thức"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 45",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo quan điểm của triết học Mác _ Lênin , bản chất của ý thức là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hình ảnh về thế giới khách quan"
+      },
+      {
+        "key": "B",
+        "text": "Hình ảnh chủ quan về thế giới khách quan"
+      },
+      {
+        "key": "C",
+        "text": "Hình ảnh chủ quan về thế giới khách quan là sự phản ánh tự giác, sáng tạo về thế giới khách quan"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 46",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo quan điểm của triết học Mác_ Lênin: Các sự vật, các hiện tượng và các quá trình khác nhau của thế giới có mối liên hệ qua lại , tác động, ảnh hưởng lẫn nhau hay chúng tồn tại biệt lập, tách rời nhau?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Các sự vật , hiện tượng tồn tại biệt lập , tách rời nhau, cái này tồn tại cạnh cái kia. Chúng không có sự phụ thuộc, không có sự ràng buộc và quy định lẫn nhau."
+      },
+      {
+        "key": "B",
+        "text": "Các sự vật , hiện tượng vừa tồn tại độc lập , vừa quy định, tác động qua lại chuyển hoá lẫn nhau"
+      },
+      {
+        "key": "C",
+        "text": "Các sự vật , hiện tượng vừa quy định vừa tác động qua lại chuyển hóa lẫn nhau"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 47",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo quan điểm của triết học Mác_ Lênin thì cơ sở quy định mối liên hệ của các sự vật , hiện tượng:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Do một lực lượng siêu nhiên nào đó"
+      },
+      {
+        "key": "B",
+        "text": "Do ý thức, cảm giác của con người"
+      },
+      {
+        "key": "C",
+        "text": "Tính thống nhất vật chất của thế giới"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 48",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quan điểm duy vật biện chứng khẳng định nguồn gốc của sự phát triển là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Do một lực lượng siêu nhiên"
+      },
+      {
+        "key": "B",
+        "text": "Do ý thức của con người"
+      },
+      {
+        "key": "C",
+        "text": "Do giải quyết các mâu thuẫn trong bản thân sự vật"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 49",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo quan điểm của triết học Mác_ Lênin, phát triển là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Quá trình vận động tiến lên từ thấp đến cao , từ đơn giản đến phức tạp , từ kém hoàn thiện đến hoàn thiện hơn của sự vật"
+      },
+      {
+        "key": "B",
+        "text": "Mọi sự biến đổi nói chung của sự vật"
+      },
+      {
+        "key": "C",
+        "text": "Mọi sự vận động , biến đổi của sự vật làm cho sự vật mới ra đời thay thế sự vật cũ"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 50",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quan điểm duy vật biện chứng cho rằng:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cái riêng chỉ tồn tại tạm thời, thoáng qua, không phải cái tồn tại vĩnh viễn. Chỉ có cái chung mới tồn tại vĩnh viễn, thật sự độc lập với ý thức con người"
+      },
+      {
+        "key": "B",
+        "text": "Chỉ có cái riêng mới tồn tại thực sự, còn cái chung là những tên gọi trống rỗng do tư tưởng con người bịa đặt ra , không phản ánh cái gì trong hiện thực cả"
+      },
+      {
+        "key": "C",
+        "text": "Cái riêng, cái chung và cái đơn nhất đều tồn tại khách quan, giữa chúng có mối liên hệ hữu cơ với nhau."
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 51",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo quan điểm của triết học Mác_ Lênin, nguyên nhân là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sự tác động lẫn nhau giữa các mặt trong cùng một sự vật"
+      },
+      {
+        "key": "B",
+        "text": "Sự tác động lẫn nhau giữa các sự vật"
+      },
+      {
+        "key": "C",
+        "text": "Sự tác động lẫn nhau giữa các mặt trong một sự vật hoặc giữa các sự vật với nhau, gây ra một biến đổi nhất định nào đó"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 52",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Triết học Mác_ Lênin cho rằng :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tất nhiên và ngẫu nhiên không có tính quy luật."
+      },
+      {
+        "key": "B",
+        "text": "Chỉ có tất nhiên có tính quy luật còn ngẫu nhiên không có tính quy luật."
+      },
+      {
+        "key": "C",
+        "text": "Cả tất nhiên và ngẫu nhiên đều có tính quy luật"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 53",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Việc trang trí bìa của một cuốn sách (màu sắc trình bày, khổ chữ, kiểu chữ…) là nội dung hay hình thức của cuốn sách?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Nội dung"
+      },
+      {
+        "key": "B",
+        "text": "Hình thức"
+      },
+      {
+        "key": "C",
+        "text": "Là nội dung hay hình thức phải tuỳ thuộc vào quan hệ xác định"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 54",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Bản chất và hiện tượng có thể chuyển hoá lẫn nhau khi thay đổi mối quan hệ?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Có"
+      },
+      {
+        "key": "B",
+        "text": "Không"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 55",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Khái niệm hiện thực dùng để chỉ:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Các sự vật, hiện tượng vật chất tồn tại độc lập với ý thức con người"
+      },
+      {
+        "key": "B",
+        "text": "Các sự vật, hiện tượng vật chất đang tồn tại một cách khách quan trong thực tế và cả những gì đang tồn tại một cách chủ quan trong ý thức con người"
+      },
+      {
+        "key": "C",
+        "text": "Hiện thực khách quan"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 56",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Khả năng là cái “ hiện chưa có” nhưng sẽ có, sẽ tới khi có điều kiện tương ứng.Vậy khả năng là cái :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Không tồn tại"
+      },
+      {
+        "key": "B",
+        "text": "Đã tồn tại"
+      },
+      {
+        "key": "C",
+        "text": "Các sự vật được nói trong khả năng chưa tồn tại, nhưng bản thân khả năng để xuất hiện sự vật đó thì tồn tại"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 57",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Khả năng được hình thành do:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Quy luật vận động nội tại của sự vật"
+      },
+      {
+        "key": "B",
+        "text": "Các tương tác ngẫu nhiên"
+      },
+      {
+        "key": "C",
+        "text": "Cả hai trường hợp trên"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 58",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quy luật là :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bản thân các sự vật, hiện tượng"
+      },
+      {
+        "key": "B",
+        "text": "Các thuộc tính của sự vật , hiện tượng"
+      },
+      {
+        "key": "C",
+        "text": "Mối liên hệ giữa các sự vật hay giữa các thuộc tính của sự vật biểu hiện trong sự vận động của nó."
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 59",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quy luật đóng vai trò là hạt nhân (cốt lõi) của phép biện chứng duy vật là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Quy luật chuyển hoá từ những thay đổi về lượng thành những thay đổi về chất và ngược lại"
+      },
+      {
+        "key": "B",
+        "text": "Quy luật thống nhất và đấu tranh của các mặt đối lập"
+      },
+      {
+        "key": "C",
+        "text": "Quy luật phủ định của phủ định"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 60",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Chất của sự vật là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bất kỳ thuộc tính nào của sự vật"
+      },
+      {
+        "key": "B",
+        "text": "Thuộc tính cơ bản của sự vật"
+      },
+      {
+        "key": "C",
+        "text": "Tổng hợp các thuộc tính cơ bản của sự vật"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 61",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quan niệm nào sau đây về độ là quan niệm đúng:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Độ là mối liên hệ giữa chất và lượng của sự vật"
+      },
+      {
+        "key": "B",
+        "text": "Độ là sự thống nhất giữa chất và lượng của sự vật"
+      },
+      {
+        "key": "C",
+        "text": "Độ là giới hạn thống nhất giữa chất và lượng của sự vật ,là giới hạn trong đó sự thay đổi về lượng của sự vật chưa làm thay đổi căn bản chất của sự vật ấy"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 62",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Mặt đối lập biện chứng là :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Các mặt có đặc điểm, thuộc tính, có khuynh hướng biến đổi trái ngược nhau"
+      },
+      {
+        "key": "B",
+        "text": "Các mặt đối lập nằm trong sự liên hệ, tác động qua lại lẫn nhau"
+      },
+      {
+        "key": "C",
+        "text": "Các mặt cùng tồn tại trong một sự vật, chúng có mối liên hệ hữu cơ,ràng buộc , làm tiền đề tồn tại cho nhau nhưng lại phát triển theo chiều hướng trái ngược nhau"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 63",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Mâu thuẫn nào trong số các mâu thuẫn sau đây là mâu thuẫn cơ bản :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Mâu thuẫn quy định bản chất của sự vật , tồn tại từ đầu đến cuối trong suốt quá trình tồn tại, phát triển của sự vật. Khi mâu thuẫn này được giải quyết thì làm thay đổi căn bản chất của sự vật"
+      },
+      {
+        "key": "B",
+        "text": "Mâu thuẫn chỉ đặc trưng cho một phương diện nào đó của sự vật"
+      },
+      {
+        "key": "C",
+        "text": "Mâu thuẫn nổi lên hàng đầu và chi phối các mâu thuẫn khác trong giai đoạn phát triển nhất định của sự vật"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 64",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Phủ định biện chứng là :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sự thay thế sự vật này bằng sự vật khác trong quá trình vận động và phát triển"
+      },
+      {
+        "key": "B",
+        "text": "Sự phủ định có tính khách quan và tính kế thừa"
+      },
+      {
+        "key": "C",
+        "text": "Sự phủ định có sự tác động của sự vật khác"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 65",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Thực tiễn là :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Toàn bộ những hoạt động của con người"
+      },
+      {
+        "key": "B",
+        "text": "Toàn bộ những hoạt động vật chất có tính xã hội và lịch sử nhằm cải tạo hiện thực khách quan"
+      },
+      {
+        "key": "C",
+        "text": "Toàn bộ hoạt động vật chất và hoạt động tinh thần của con người"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 66",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Vai trò của thực tiễn :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Là cơ sở, động lực và mục đích của nhận thức"
+      },
+      {
+        "key": "B",
+        "text": "Là tiêu chuẩn để kiểm tra chân lý"
+      },
+      {
+        "key": "C",
+        "text": "Cả hai điều trên"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 67",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Nhận thức lý tính bao gồm các hình thức:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cảm giác, tri giác, phán đoán"
+      },
+      {
+        "key": "B",
+        "text": "Khái niệm, phán đoán, suy lý"
+      },
+      {
+        "key": "C",
+        "text": "Tri giác, phán đoán, suy lý"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 68",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Chân lý bao gồm các tính chất:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tính khách quan và tính cụ thể"
+      },
+      {
+        "key": "B",
+        "text": "Tính tuyệt đối và tính tương đối"
+      },
+      {
+        "key": "C",
+        "text": "Cả hai điều trên"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 69",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Tư liệu sản xuất bao gồm:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Con người và công cụ lao động"
+      },
+      {
+        "key": "B",
+        "text": "Đối tượng lao động và tư liệu lao động"
+      },
+      {
+        "key": "C",
+        "text": "Con người lao động, công cụ lao động và đối tượng lao động"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 70",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Sản xuất vật chất là gì:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sản xuất xã hội, sản xuất tinh thần"
+      },
+      {
+        "key": "B",
+        "text": "Sản xuất vật chất và sản xuất tinh thần"
+      },
+      {
+        "key": "C",
+        "text": "Sản xuất của cải vật chất"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 71",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Trong 4 đặc trưng của giai cấp thì đặc trưng nào là đặc trưng bao trùm và chi phối các đặc trưng khác?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Khác nhau về quan hệ sở hữu tư liệu sản xuất của xã hội"
+      },
+      {
+        "key": "B",
+        "text": "Khác nhau về vai trò trong tổ chức quản lý sản xuất và quy mô thu nhập"
+      },
+      {
+        "key": "C",
+        "text": "Tập đoàn này có thể tước đoạt lao động của tập đoàn khác"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 72",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Cách hiểu nào sau đây về đấu tranh giai cấp là đúng :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Xung đột cá nhân"
+      },
+      {
+        "key": "B",
+        "text": "Xung đột của các nhóm nhỏ"
+      },
+      {
+        "key": "C",
+        "text": "Đấu tranh trên quy mô toàn xã hội"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 73",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Kiến trúc thượng tầng của xã hội bao gồm:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Toàn bộ quan hệ sản xuất của xã hội"
+      },
+      {
+        "key": "B",
+        "text": "Toàn bộ những tư tưởng xã hội các thiết chế xã hội tương ứng"
+      },
+      {
+        "key": "C",
+        "text": "Toàn bộ những quan điểm chính trị , pháp quyền , …và những thiết chế xã hội tương ứng như : nhà nước, giáo hội …. được hình thành trên cơ sở hạ tầng nhất định"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 74",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Trong ba chức năng cơ bản của nhà nước dưới đây, chức năng nào là cơ bản nhất?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Chức năng thống trị chính trị của giai cấp"
+      },
+      {
+        "key": "B",
+        "text": "Chức năng xã hội"
+      },
+      {
+        "key": "C",
+        "text": "Chức năng đối nội và chức năng đối ngoại"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 75",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Trong các hình thức nhà nước dưới đây, hình thức nào thuộc về kiểu nhà nước phong kiến?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Quân chủ lập hiến, cộng hòa đại nghị"
+      },
+      {
+        "key": "B",
+        "text": "Quân chủ phân quyền,quân chủ tập quyền"
+      },
+      {
+        "key": "C",
+        "text": "Chính thể quân chủ, chính thể cộng hoà"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 76",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Nguyên nhân sâu xa nhất của cách mạng xã hội là :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Nguyên nhân chính trị"
+      },
+      {
+        "key": "B",
+        "text": "Nguyên nhân kinh tế"
+      },
+      {
+        "key": "C",
+        "text": "Nguyên nhân tư tưởng"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 77",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Điều kiện khách quan của cách mạng xã hội là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Phương pháp cách mạng"
+      },
+      {
+        "key": "B",
+        "text": "Tình thế cách mạng"
+      },
+      {
+        "key": "C",
+        "text": "Thời cơ cách mạng"
+      },
+      {
+        "key": "D",
+        "text": "Cả b và c đều đúng"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 78",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Yếu tố nào sau đây là yếu tố quan trọng nhất trong tính độc lập tương đối của ý thức xã hội:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Ý thức xã hội thường lạc hậu so với tồn tại xã hội và có thể phản ánh vượt trước tồn tại xã hội"
+      },
+      {
+        "key": "B",
+        "text": "Ý thức xã hội tác động trở lại tồn tại xã hội"
+      },
+      {
+        "key": "C",
+        "text": "Ý thức xã hội có tính kế thừa trong sự phát triển của nó"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 79",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "C. Mác đã định nghĩa bản chất con người như sau:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Trong tính hiện thực của nó, bản chất con người là tổng hòa các quan hệ xã hội dựa trên nền tảng sinh học của nó"
+      },
+      {
+        "key": "B",
+        "text": "Bản chất con người không phải là một cái trừu tượng cố hữu của cá nhân riêng biệt. Trong tính hiện thực của nó, bản chất con người là tổng hoà những quan hệ xã hội"
+      },
+      {
+        "key": "C",
+        "text": "Bản chất con người là tổng hòa tất cả những quan hệ của xã hội"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 80",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo quan điểm của triết học Mác-Lênin, quần chúng nhân dân là :",
+    "options": [
+      {
+        "key": "A",
+        "text": "Những người lao động sản xuất ra của cải vật chất và các giá trị tinh thần"
+      },
+      {
+        "key": "B",
+        "text": "Những bộ phận dân cư chống lại giai cấp thống trị, áp bức và những giai cấp, tầng lớp xã hội thúc đẩy sự tiến bộ xã hội"
+      },
+      {
+        "key": "C",
+        "text": "Cả hai quan điểm trên"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 81",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Chủ nghĩa Mác-Lênin gồm:",
+    "options": [
+      {
+        "key": "A",
+        "text": "3 bộ phận cấu thành"
+      },
+      {
+        "key": "B",
+        "text": "4 bộ phận cấu thành"
+      },
+      {
+        "key": "C",
+        "text": "5 bộ phận cấu thành"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 82",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Chủ nghĩa Mác ra đời vào:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Đầu thế kỷ XIX"
+      },
+      {
+        "key": "B",
+        "text": "Giữa thế kỷ XIX"
+      },
+      {
+        "key": "C",
+        "text": "Cuối thế kỷ thứ XIX"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 83",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Sự ra đời của triết học Mác bị quyết định bởi:",
+    "options": [
+      {
+        "key": "A",
+        "text": "3 tiền đề"
+      },
+      {
+        "key": "B",
+        "text": "4 tiền đề"
+      },
+      {
+        "key": "C",
+        "text": "5 tiền đề"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 84",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Triết học Mác ra đời một phần là kết quả kế thừa trực tiếp:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Thế giới quan duy vật của Hê-ghen và phép biện chứng của Phơ-bách"
+      },
+      {
+        "key": "B",
+        "text": "Thế giới quan duy vật của Phơ-bách và phép biện chứng của Hê-ghen"
+      },
+      {
+        "key": "C",
+        "text": "Thế giới quan duy vật và phép biện chứng của cả Hê-ghen và Phơ-bách"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 85",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Triết học do C.Mác và Ph.Ăngghen thực hiện là bước ngoặt cách mạng trong sự phát",
+    "options": [
+      {
+        "key": "A",
+        "text": "triển của triết học. Biểu hiện vĩ đại nhất của bước ngoặt cách mạng đó là:"
+      },
+      {
+        "key": "A",
+        "text": "Việc thay đổi căn bản tính chất của triết học, thay đổi căn bản đối tượng của nó và mối quan hệ của nó đối với các khoa học khác"
+      },
+      {
+        "key": "B",
+        "text": "Việc gắn bó chặt chẽ giữa triết học với phong trào cách mạng của giai cấp vô sản và của quần chúng lao động."
+      },
+      {
+        "key": "C",
+        "text": "Việc sáng tạo ra chủ nghĩa duy vật lịch sử làm thay đổi hẳn quan niệm của con người về xã hội."
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 86",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo quan điểm của Triết học Mác-Lênin, vấn đề cơ bản của triết học là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Vật chất và ý thức"
+      },
+      {
+        "key": "B",
+        "text": "Mối quan hệ giữa vật chất và ý thức"
+      },
+      {
+        "key": "C",
+        "text": "Mối quan hệ giữa vật chất và ý thức và khả năng nhận thức của con người"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 87",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo quan điểm của triết học Mác-Lênin, có thể định nghĩa về vật chất như sau:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Vật chất là những chất tạo nên vũ trụ"
+      },
+      {
+        "key": "B",
+        "text": "Vật chất là tồn tại khách quan"
+      },
+      {
+        "key": "C",
+        "text": "Vật chất là thực tại khách quan"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 88",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo quan điểm của triết học Mác-Lênin, vận động là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Mọi sự thay đổi về vị trí"
+      },
+      {
+        "key": "B",
+        "text": "Mọi sự thay đổi về vật chất"
+      },
+      {
+        "key": "C",
+        "text": "Mọi sự thay đổi nói chung"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 89",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo Ph.Ăngghen, có thể chia vận động thành:",
+    "options": [
+      {
+        "key": "A",
+        "text": "4 hình thức vận động cơ bản"
+      },
+      {
+        "key": "B",
+        "text": "5 hình thức vận động cơ bản"
+      },
+      {
+        "key": "C",
+        "text": "6 hình thức vận động cơ bản"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 90",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Chọn quan điểm đúng nhất trong các quan điểm sau đây:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Vận động là phương thức tồn tại của vật chất"
+      },
+      {
+        "key": "B",
+        "text": "Không gian, thời gian là những phương thức tồn tại của vật chất"
+      },
+      {
+        "key": "C",
+        "text": "Vận động, không gian, thời gian là những phương thức tồn tại của vật chất"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 91",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Yếu tố cơ bản nhất, quan trọng nhất của ý thức là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tri thức"
+      },
+      {
+        "key": "B",
+        "text": "Tình cảm"
+      },
+      {
+        "key": "C",
+        "text": "Ý chí"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 92",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo quan điểm của Triết học Mác – Lênin, nội dung của mối quan hệ biện chứng giữa",
+    "options": [
+      {
+        "key": "A",
+        "text": "vật chất và ý thức là:"
+      },
+      {
+        "key": "A",
+        "text": "Vật chất có trước, ý thức có sau, vật chất quyết định ý thức"
+      },
+      {
+        "key": "B",
+        "text": "Vật chất có trước, ý thức có sau, vật chất quyết định ý thức nhưng trong những hoàn cảnh cụ thể ý thức có thể quyết định trở lại vật chất"
+      },
+      {
+        "key": "C",
+        "text": "Vật chất có trước, ý thức có sau, vật chất quyết định ý thức, ý thức có thể tác động trở lại vật chất thông qua hoạt động của con người"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 93",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Phép biện chứng ra đời từ thời cổ đại. Trong quá trình phát triển của nó, phép biện",
+    "options": [
+      {
+        "key": "A",
+        "text": "chứng đã thể hiện qua:"
+      },
+      {
+        "key": "A",
+        "text": "2 hình thức cơ bản"
+      },
+      {
+        "key": "B",
+        "text": "3 hình thức cơ bản"
+      },
+      {
+        "key": "C",
+        "text": "4 hình thức cơ bản"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 94",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Phép biện chứng duy vật có nội dung hết sức phong phú, phản ánh một cách khái quát",
+    "options": [
+      {
+        "key": "A",
+        "text": "nhất nội dung ấy là:"
+      },
+      {
+        "key": "A",
+        "text": "Nguyên lý về mối quan hệ phổ biến và nguyên lý về sự phát triển"
+      },
+      {
+        "key": "B",
+        "text": "Nguyên lý về mối liên hệ phổ biến, nguyên lý về sự phát triển và 3 quy luật cơ bản (Quy luật thống nhất và đấu tranh của các mặt đối lập; Quy luật từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại; Quy luật phủ định của phủ định)"
+      },
+      {
+        "key": "C",
+        "text": "Nguyên lý về mối quan hệ phổ biến, nguyên lý về sự phát triển, 3 quy luật cơ bản và 6 cặp phạm trù (Cái riêng và cái chung; Nguyên nhân và kết quả; Tất nhiên và ngẫu nhiên; Nội dung và hình thức; Bản chất và hiện tượng; Khả năng và hiện thực)"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 95",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quan điểm toàn diện, quan điểm lịch sử - cụ thể là những quan điểm được rút ra từ:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Mối quan hệ giữa vật chất và ý thức"
+      },
+      {
+        "key": "B",
+        "text": "Nguyên lý về mối liên hệ phổ biến"
+      },
+      {
+        "key": "C",
+        "text": "Nguyên lý về mối liên hệ phổ biến và nguyên lý về sự phát triển"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 96",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quy luật được coi là hạt nhân của phép biện chứng duy vật là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Quy luật thống nhất và đấu tranh của các mặt đối lập"
+      },
+      {
+        "key": "B",
+        "text": "Quy luật từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại"
+      },
+      {
+        "key": "C",
+        "text": "Quy luật phủ định của phủ định"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 97",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Cách thức của sự phát triển là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Đấu tranh của các mặt đối lập để giải quyết mâu thuẫn"
+      },
+      {
+        "key": "B",
+        "text": "Sự thay đổi về lượng dẫn đến sự thay đổi về chất và ngược lại"
+      },
+      {
+        "key": "C",
+        "text": "Quá trình phủ định cái cũ và sự ra đời của cái mới"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 98",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Loại mâu thuẫn đặc thù chỉ có trong lĩnh vực xã hội là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Mâu thuẫn chủ yếu và mâu thuẫn thứ yếu"
+      },
+      {
+        "key": "B",
+        "text": "Mâu thuẫn cơ bản và mâu thuẫn không cơ bản"
+      },
+      {
+        "key": "C",
+        "text": "Mâu thuẫn đối kháng và mâu thuẫn không đối kháng"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 99",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quan điểm ủng hộ cái mới, chống lại cái cũ, cái lỗi thời kìm hãm sự phát triển là quan",
+    "options": [
+      {
+        "key": "A",
+        "text": "điểm được rút ra trực tiếp từ:"
+      },
+      {
+        "key": "A",
+        "text": "Quy luật thống nhất và đấu tranh các mặt đối lập"
+      },
+      {
+        "key": "B",
+        "text": "Quy luật từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại"
+      },
+      {
+        "key": "C",
+        "text": "Quy luật phủ định của phủ định"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 100",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Tư tưởng nôn nóng, đốt cháy giai đoạn phản ánh trực tiếp việc:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Không vận dụng đúng quy luật thống nhất và đấu tranh của các mặt đối lập"
+      },
+      {
+        "key": "B",
+        "text": "Không vận dụng đúng quy luật từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại"
+      },
+      {
+        "key": "C",
+        "text": "Không vận dụng đúng quy luật phủ định của phủ định"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 101",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quan điểm phát huy tính năng động chủ quan biểu hiện trực tiếp từ sự vận dụng:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Nội dung mối quan hệ giữa vật chất và ý thức"
+      },
+      {
+        "key": "B",
+        "text": "Nội dung các nguyên lý của phép biện chứng duy vật"
+      },
+      {
+        "key": "C",
+        "text": "Nội dung các quy luật cơ bản của phép biện chứng duy vật"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 102",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Thực tiễn là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hoạt động vật chất"
+      },
+      {
+        "key": "B",
+        "text": "Hoạt động tinh thần"
+      },
+      {
+        "key": "C",
+        "text": "Một số hoạt động vật chất và một số hoạt động tinh thần"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 103",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Hình thức cơ bản nhất của thực tiễn là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hoạt động chính trị - xã hội"
+      },
+      {
+        "key": "B",
+        "text": "Hoạt động sản xuất ra của cải vật chất"
+      },
+      {
+        "key": "C",
+        "text": "Thực nghiệm khoa học"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 104",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Lý luận có nhiều chức năng trong đó chức năng quan trọng nhất của lý luận là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Giáo dục"
+      },
+      {
+        "key": "B",
+        "text": "Nhận định, đánh giá"
+      },
+      {
+        "key": "C",
+        "text": "Định hướng"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 105",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Cơ sở của nhận thức, động lực của nhận thức là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hoạt động lý luận"
+      },
+      {
+        "key": "B",
+        "text": "Hoạt động thực tiễn"
+      },
+      {
+        "key": "C",
+        "text": "Hoạt động nghiên cứu khoa học"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 106",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Chủ nghĩa kinh nghiệm, chủ nghĩa giáo điều là biểu hiện trực tiếp của việc:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Không tôn trọng quan điểm toàøn diện, quan điểm lịch sử - cụ thể"
+      },
+      {
+        "key": "B",
+        "text": "Không tôn trọng nguyên tắc khách quan"
+      },
+      {
+        "key": "C",
+        "text": "Không tôn trọng nguyên tắc thống nhất giữa lý luận với thực tiễn"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 107",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Phương thức sản xuất gồm:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lực lượng sản xuất và quan hệ sản xuất"
+      },
+      {
+        "key": "B",
+        "text": "Lực lượng sản xuất, quan hệ sản xuất và cơ sở hạ tầng"
+      },
+      {
+        "key": "C",
+        "text": "Lực lượng sản xuất, quan hệ sản xuất, cơ sở hạ tầng và kiến trúc thượng tầng"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 108",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Cơ sở của sự tiến bộ xã hội là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hoạt động của bộ máy nhà nước"
+      },
+      {
+        "key": "B",
+        "text": "Hoạt động sản xuất ra các giá trị tinh thần"
+      },
+      {
+        "key": "C",
+        "text": "Hoạt động sản xuất ra của cải vật chất"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 109",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Xét cho đến cùng, nhân tố quan trọng nhất quyết định sự thắng lợi của một trật tự xã",
+    "options": [
+      {
+        "key": "A",
+        "text": "hội mới là:"
+      },
+      {
+        "key": "A",
+        "text": "Luật pháp"
+      },
+      {
+        "key": "B",
+        "text": "Hệ thống chính trị"
+      },
+      {
+        "key": "C",
+        "text": "Năng suất lao động"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 110",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Yếu tố giữ vai trò quyết định trong lực lượng sản xuất là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Công cụ lao động"
+      },
+      {
+        "key": "B",
+        "text": "Người lao động"
+      },
+      {
+        "key": "C",
+        "text": "Khoa học - công nghệ"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 111",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quan hệ sản xuất là quan hệ giữa người với người trong quá trình sản xuất, nó là quan hệ:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tồn tại chủ quan, bị quy định bởi những người lãnh đạo các cơ sở sản xuất"
+      },
+      {
+        "key": "B",
+        "text": "Tồn tại chủ quan, bị quy định bởi chế độ chính trị xã hội"
+      },
+      {
+        "key": "C",
+        "text": "Tồn tại khách quan, độc lập với ý thức và không phụ thuộc vào ý thức của con người"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 112",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quan hệ giữ vai trò quyết định đối với những quan hệ khác trong quan hệ giữa người với",
+    "options": [
+      {
+        "key": "A",
+        "text": "người của quá trình sản xuất là:"
+      },
+      {
+        "key": "A",
+        "text": "Quan hệ phân phối sản phẩm lao động"
+      },
+      {
+        "key": "B",
+        "text": "Quan hệ sở hữu tư liệu sản xuất"
+      },
+      {
+        "key": "C",
+        "text": "Quan hệ tổ chức, quản lý và phân công lao động"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 113",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Cơ sở hạ tầng của một hình thái kinh tế - xã hội là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Toàn bộ những quan hệ sản xuất tạo thành cơ sở kinh tế của xã hội"
+      },
+      {
+        "key": "B",
+        "text": "Toàn bộ những điều kiện vật chất, những phương tiện vật chất tạo thành cơ sở vật chất - kỹ thuật của xã hội"
+      },
+      {
+        "key": "C",
+        "text": "Toàn bộ những điều kiện vật chất, những phương tiện vật chất và những con người sử dụng nó để tiến hành các hoạt động xã hội"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 114",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Sự phát triển của các hình thái kinh tế - xã hội:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Là quá trình lịch sử tự nhiên"
+      },
+      {
+        "key": "B",
+        "text": "Là quá trình lịch sử hướng theo ý chí của giai cấp cầm quyền"
+      },
+      {
+        "key": "C",
+        "text": "Là quá trình lịch sử hướng theo ý chí của đảng cầm quyền"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 115",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Nguyên nhân sâu xa của việc ra đời giai cấp thuộc:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lĩnh vực quyền lực chính trị"
+      },
+      {
+        "key": "B",
+        "text": "Lĩnh vực kinh tế"
+      },
+      {
+        "key": "C",
+        "text": "Lĩnh vực tôn giáo"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 116",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Đặc trưng quan trọng nhất của giai cấp là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sự khác nhau về vai trò trong tổ chức, quản lý quá trình sản xuất"
+      },
+      {
+        "key": "B",
+        "text": "Sự khác nhau về sở hữu tư liệu sản xuất"
+      },
+      {
+        "key": "C",
+        "text": "Sự khác nhau về quan hệ phân phối của cải xã hội"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 117",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Chọn quan điểm đúng nhất trong các quan điểm sau đây:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Đấu tranh giai cấp là động lực phát triển của xã hội"
+      },
+      {
+        "key": "B",
+        "text": "Đấu tranh giai cấp là một trong những động lực phát triển của xã hội"
+      },
+      {
+        "key": "C",
+        "text": "Đấu tranh giai cấp là một trong những động lực phát triển của xã hội có giai cấp"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 118",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Nguyên tắc thống nhất giữa lý luận với thực tiễn là nguyên tắc được rút ra trực tiếp từ:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Học thuyết về nhận thức"
+      },
+      {
+        "key": "B",
+        "text": "Học thuyết hình thái kinh tế - xã hội"
+      },
+      {
+        "key": "C",
+        "text": "Học thuyết về giai cấp và đấu tranh giai cấp"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 119",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Theo sự phát triển của xã hội, thứ tự sự phát triển của các hình thức cộng đồng trong",
+    "options": [
+      {
+        "key": "A",
+        "text": "lịch sử là:"
+      },
+      {
+        "key": "A",
+        "text": "Bộ lạc - Bộ tộc - Thị tộc - Dân tộc"
+      },
+      {
+        "key": "B",
+        "text": "Bộ tộc - Thị tộc - Bộ lạc - Dân tộc"
+      },
+      {
+        "key": "C",
+        "text": "Thị tộc - Bộ lạc - Bộ tộc - Dân tộc"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 120",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Sự phát triển của phong trào dân tộc trên thế giới có thể chia thành :",
+    "options": [
+      {
+        "key": "A",
+        "text": "3 thời kỳ"
+      },
+      {
+        "key": "B",
+        "text": "4 thời kỳ"
+      },
+      {
+        "key": "C",
+        "text": "5 thời kỳ"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 121",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Sự ra đời và tồn tại của nhà nước:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Là hiện tượng mang tính khách quan, bị quyết định bởi quá trình phát triển của xã hội"
+      },
+      {
+        "key": "B",
+        "text": "Là hiện tượng mang tính chủ quan, phụ thuộc vào nguyện vọng của giai cấp cầm quyền"
+      },
+      {
+        "key": "C",
+        "text": "Là hiện tượng mang tính chủ quan, phụ thuộc vào nguyện vọng của mỗi quốc gia, mỗi dân tộc"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 122",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Nhà nước có:",
+    "options": [
+      {
+        "key": "A",
+        "text": "2 đặc trưng"
+      },
+      {
+        "key": "B",
+        "text": "3 đặc trưng"
+      },
+      {
+        "key": "C",
+        "text": "4 đặc trưng"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 123",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Đặc trưng chủ yếu của cách mạng xã hội là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sự thay đổi chính quyền nhà nước từ tay giai cấp thống trị đã lỗi thời sang tay giai cấp cách mạng"
+      },
+      {
+        "key": "B",
+        "text": "Sự thay đổi về cơ cấu, tổ chức hoạt động sản xuất ra của cải vật chất trong xã hội"
+      },
+      {
+        "key": "C",
+        "text": "Sự thay đổi về hệ tư tưởng nói riêng và toàn bộ đời sống tinh thần của xã hội nói chung"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 124",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Tiêu chuẩn quan trọng nhất để đánh giá tiến bộ xã hội là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sự trong sạch và vững mạnh của bộ máy nhà nước"
+      },
+      {
+        "key": "B",
+        "text": "Sự phát triển của phương thức sản xuất"
+      },
+      {
+        "key": "C",
+        "text": "Trình độ học vấn, ý thức đạo đức, lối sống của nhân dân"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 125",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Động lực chủ yếu của tiến bộ xã hội là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sự phát triển của lực lượng sản xuất"
+      },
+      {
+        "key": "B",
+        "text": "Sự phát triển của hoạt động nghiên cứu khoa học, cải tiến kỹ thuật"
+      },
+      {
+        "key": "C",
+        "text": "Sự phát triển của các quan hệ quốc tế và hợp tác quốc tế"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 126",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Bản chất của con người được quyết định bởi:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Nỗ lực của mỗi cá nhân"
+      },
+      {
+        "key": "B",
+        "text": "Nền giáo dục của gia đình"
+      },
+      {
+        "key": "C",
+        "text": "Các quan hệ xã hội"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 127",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Nền tảng của mối quan hệ giữa cá nhân và xã hội là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Quan hệ luật pháp"
+      },
+      {
+        "key": "B",
+        "text": "Quan hệ đạo đức"
+      },
+      {
+        "key": "C",
+        "text": "Quan hệ lợi ích"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 128",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Hạt nhân cơ bản của quần chúng nhân dân là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Những người lao động sản xuất ra của cải vật chất"
+      },
+      {
+        "key": "B",
+        "text": "Những bộ phận dân cư chống lại giai cấp thống trị áp bức bóc lột, đối kháng với nhân dân"
+      },
+      {
+        "key": "C",
+        "text": "Những tầng lớp xã hội khác thúc đẩy sự tiến bộ xã hội"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 129",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Chủ thể của lịch sử, lực lượng sáng tạo ra lịch sử là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Vĩ nhân, lãnh tụ"
+      },
+      {
+        "key": "B",
+        "text": "Quần chúng nhân dân"
+      },
+      {
+        "key": "C",
+        "text": "Nhân dân lao động"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 130",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Vật chất là tất cả những gì:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tồn tại một cách cụ thể, có thể nhìn thấy"
+      },
+      {
+        "key": "B",
+        "text": "Tồn tại vô hình, thần bí ở bên ngoài thế giới khách quan"
+      },
+      {
+        "key": "C",
+        "text": "Tồn tại cảm tính và tồn tại không cảm tính"
+      },
+      {
+        "key": "D",
+        "text": "Tồn tại ở bên ngoài ý thức, được ý thức con người phản ánh."
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 131",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Vận động là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sự chuyển động của các vật thể trong không gian"
+      },
+      {
+        "key": "B",
+        "text": "Sự chuyển hóa từ trạng thái này sang trạng thái khác của sự vật hiện tượng"
+      },
+      {
+        "key": "C",
+        "text": "Sự thay đổi vị trí của các sự vật hiện tượng trong không gian, thời gian."
+      },
+      {
+        "key": "D",
+        "text": "Mọi sự biến đổi nói chung của các sự vật hiện tượng trong không gian và thời gian"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 132",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Thống nhất của hai mặt đối lập biện chứng là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sự bài trừ, gạt bỏ lẫn nhau giữa hai mặt đối lập biện chứng"
+      },
+      {
+        "key": "B",
+        "text": "Sự liên hệ, qui định, xâm nhập vào nhau tạo thành một chủ thể thống nhất."
+      },
+      {
+        "key": "C",
+        "text": "Hai mặt đối lập có tính chất, đặc điểm, khuynh hướng phát triển trái ngược nhau."
+      },
+      {
+        "key": "D",
+        "text": "Quá trình cái mới ra đời thay thế cái cũ."
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 133",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Đấu tranh của hai mặt đối lập biện chứng là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sự liên hệ, tác động, bài trừ, phủ định, chuyển hóa lẫn nhau làm cho sự vật luôn vận động, phát triển và biến đổi."
+      },
+      {
+        "key": "B",
+        "text": "Sự hỗ trợ lẫn nhau"
+      },
+      {
+        "key": "C",
+        "text": "Sự gắn bó lẫn nhau giữa hai mặt đối lập biện chứng."
+      },
+      {
+        "key": "D",
+        "text": "Sự tác động lẫn nhau giữa hai mặt đối lập biện chứng."
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 134",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Ví dụ nào dưới đây về chất là đúng:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Chất của cái nhà là xi măng, gạch, thép"
+      },
+      {
+        "key": "B",
+        "text": "Chất của xí nghiệp là công nhân, máy móc, sản phẩm."
+      },
+      {
+        "key": "C",
+        "text": "Chất là sự tốt, xấu của sự vật, là hiệu quả của hoạt động con người"
+      },
+      {
+        "key": "D",
+        "text": "Cả ba đều sai."
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 135",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Phủ định biện chứng là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sự vật mới ra đời thay thế sự vật cũ"
+      },
+      {
+        "key": "B",
+        "text": "Sự vật mới ra đời sau sự vật cũ"
+      },
+      {
+        "key": "C",
+        "text": "Sự phủ định khách quan và mang tính kế thừa những yếu tố tích cực của sự vật cũ"
+      },
+      {
+        "key": "D",
+        "text": "Sự phủ định có tác động của sự vật khác."
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 136",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Cái mới là cái:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Ra đời sau, phù hợp với qui luật"
+      },
+      {
+        "key": "B",
+        "text": "Ra đời từ cái cũ và kế thừa những yếu tố tích cực của cái cũ"
+      },
+      {
+        "key": "C",
+        "text": "Mở đường cho sự phát triển tiếp theo"
+      },
+      {
+        "key": "D",
+        "text": "Bao hàm cả ba điểm a, b, và c"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 137",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Cách viết nào sau đây là đúng:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hình thái kinh tế, xã hội"
+      },
+      {
+        "key": "B",
+        "text": "Hình thái kinh tế của xã hội"
+      },
+      {
+        "key": "C",
+        "text": "Hình thái xã hội"
+      },
+      {
+        "key": "D",
+        "text": "Hình thái kinh tế - xã hội"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 138",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Lực lượng sản xuất bao gồm:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Con người và tư liệu sản xuất"
+      },
+      {
+        "key": "B",
+        "text": "Con người lao động, tư liệu sản xuất và khoa học kỹ thuật"
+      },
+      {
+        "key": "C",
+        "text": "Con người lao động với kinh nghiệm, kỹ năng, tri thức lao động và tư liệu lao động."
+      },
+      {
+        "key": "D",
+        "text": "Con người lao động với kinh nghiệm, kỹ năng, tri thức lao động và tư liệu sản xuất"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 139",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Quan hệ sản xuất bao gồm:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tất cả các quan hệ giữa con người với con người trong xã hội"
+      },
+      {
+        "key": "B",
+        "text": "Tất cả các quan hệ giữa con người với con người trong quá trình sản xuất, lưu thông và tiêu dùng hàng hóa."
+      },
+      {
+        "key": "C",
+        "text": "Tất cả các quan hệ giữa con người với con người trong quá trình sản xuất."
+      },
+      {
+        "key": "D",
+        "text": "Tất cả các quan hệ giữa con người với tự nhiên trong quá trình sản xuất."
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 140",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Cơ sở hạ tầng của xã hội là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Đường xá, cầu cống, sân bay, bến cảng,…vv."
+      },
+      {
+        "key": "B",
+        "text": "Toàn bộ cơ sở vật chất của xã hội."
+      },
+      {
+        "key": "C",
+        "text": "Toàn bộ quan hệ sản xuất của xã hội hợp thành cơ sở kinh tế của xã hội."
+      },
+      {
+        "key": "D",
+        "text": "Toàn bộ quan hệ sản xuất và lực lượng sản xuất của xã hội."
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  },
+  {
+    "source_number": "Câu 141",
+    "source_file": "Trắc nghiệm Triết học Mác - Lênin (141 câu có đáp án).pdf",
+    "content": "Chân lý là:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Những ý kiến thuộc về số đông"
+      },
+      {
+        "key": "B",
+        "text": "Những lý luận có lợi cho con người"
+      },
+      {
+        "key": "C",
+        "text": "Sự phù hợp giữa nhận thức với hiện thực khách quan và được thực tiễn kiểm nghiệm."
+      },
+      {
+        "key": "D",
+        "text": "Những cái mọi người đều thừa nhận."
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "",
+    "question_type": "single_choice",
+    "needs_verification": false,
+    "is_verified": true
+  }
+]

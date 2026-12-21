@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: triet-hoc-master
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /app/data/philosophy_master.db
+      - key: ADMIN_EMAIL
+        value: admin@triethocmaster.vn
+      - key: ADMIN_PASSWORD
+        value: Admin@123456
+      - key: GEMINI_API_KEY
+        value: ""
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+    # Lưu ý: Nếu nâng cấp gói Render Starter ($7/tháng), bỏ dấu # ở dưới để lưu vĩnh viễn DB khi redeploy:
+    # disk:
+    #   name: triet-hoc-master-db
+    #   mountPath: /app/data
+    #   sizeGB: 1
