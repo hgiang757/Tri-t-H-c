@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { getDb } from '../db/db.js';
 import { requireAuth } from '../middleware/auth.js';
 import { awardBadge, recordStudyActivity } from '../services/gamification.js';
+import { generateDetailedExplanation, formatExplanationText } from '../services/explanationEngine.js';
 
 const router = Router();
 
@@ -213,9 +214,18 @@ router.post('/submit', requireAuth, (req, res) => {
   const correctOpt = options.find((o) => o.key === q.correct_answer);
   const selectedOpt = options.find((o) => o.key === normSelected);
 
-  const detailedExplanation =
-    q.explanation ||
-    `Đáp án chính thức là ${q.correct_answer}${correctOpt ? `. "${correctOpt.text}"` : ''} (Nguồn: ${q.source_number} — ${q.source_file}).`;
+  const explanationDetail = generateDetailedExplanation({
+    content: q.content,
+    options,
+    correctAnswer: q.correct_answer,
+    selectedAnswer: normSelected,
+    isCorrect,
+    topicName: q.topic_name,
+    chapterTitle: q.chapter_title,
+    sourceNumber: q.source_number,
+    sourceFile: q.source_file,
+    storedExplanation: q.explanation,
+  });
 
   res.json({
     is_correct: isCorrect,
@@ -223,7 +233,8 @@ router.post('/submit', requireAuth, (req, res) => {
     correct_answer: q.correct_answer,
     correct_option_text: correctOpt?.text ?? '',
     selected_option_text: selectedOpt?.text ?? '',
-    explanation: detailedExplanation,
+    explanation: formatExplanationText(explanationDetail),
+    explanation_detail: explanationDetail,
     xp_earned: baseXp,
     consecutive_correct: nextConsec,
     is_weak: nextIsWeak,

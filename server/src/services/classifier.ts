@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { generateDetailedExplanation, formatExplanationText } from './explanationEngine.js';
 
 export interface ChapterDefinition {
   code: string;
@@ -296,7 +297,12 @@ export function buildReferenceExplanation(
   sourceFile: string
 ): string {
   if (!correctAnswer) return '';
-  const correctOpt = options.find((o) => o.key === correctAnswer);
-  if (!correctOpt) return '';
-  return `Theo đáp án chuẩn trong tài liệu gốc (${sourceFile}), phương án đúng là ${correctOpt.key}. "${correctOpt.text}". Kiến thức thuộc chủ đề: ${topicName}.`;
+  const detail = generateDetailedExplanation({
+    content,
+    options,
+    correctAnswer,
+    topicName,
+    sourceFile,
+  });
+  return formatExplanationText(detail);
 }

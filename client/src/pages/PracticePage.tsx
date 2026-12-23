@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import ExplanationCard from '../components/ExplanationCard';
 
 export const PracticePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -509,7 +510,11 @@ export const PracticePage: React.FC = () => {
                   Hỏi Trợ lý AI giải thích sâu hơn
                 </button>
               </div>
-              <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">{feedback.explanation}</p>
+              <ExplanationCard
+                detail={feedback.explanation_detail}
+                fallbackText={feedback.explanation}
+                isCorrect={feedback.is_correct}
+              />
               {feedback.graduated_from_weak && (
                 <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                   🎉 Tuyệt vời! Câu hỏi này đã được tự động gỡ khỏi danh sách Câu sai/Câu yếu sau 2 lần trả lời đúng liên tiếp.

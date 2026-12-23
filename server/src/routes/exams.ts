@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { getDb } from '../db/db.js';
 import { requireAuth } from '../middleware/auth.js';
 import { awardBadge, recordStudyActivity } from '../services/gamification.js';
+import { generateDetailedExplanation, formatExplanationText } from '../services/explanationEngine.js';
 
 const router = Router();
 
@@ -19,34 +20,6 @@ interface ExamQuestionPayload {
   question_id: number;
   order: number;
   shuffled_options: Array<{ display_key: string; original_key: string; text: string }>;
-}
-
-function buildExamExplanation(
-  rawExplanation: string | null | undefined,
-  correctOpt: { display_key: string; original_key: string; text: string } | undefined,
-  fallbackCorrect: string | null | undefined,
-  sourceNumber: string,
-  sourceFile: string
-): string {
-  const displayKey = correctOpt?.display_key ?? fallbackCorrect ?? '';
-  const origKey = correctOpt?.original_key ?? fallbackCorrect ?? '';
-  const optText = correctOpt?.text ?? '';
-
-  if (rawExplanation && rawExplanation.trim()) {
-    // If options were shuffled to a different letter, rewrite the displayed key cleanly so there's zero confusion
-    if (correctOpt && displayKey !== origKey) {
-      const updated = rawExplanation.replace(
-        /(phương án đúng là|đáp án đúng là|đáp án chính thức là)\s+[A-F]\./i,
-        `$1 ${displayKey}. (đã xáo trộn từ phương án gốc ${origKey}).`
-      );
-      if (updated !== rawExplanation) return updated;
-      return `Đáp án đúng trên đề thi là ${displayKey}. "${optText}" (gốc: ${origKey}). ${rawExplanation}`;
-    }
-    return rawExplanation;
-  }
-
-  const shuffleNote = correctOpt && displayKey !== origKey ? ` (đã xáo trộn từ đáp án gốc ${origKey})` : '';
-  return `Đáp án chính thức là ${displayKey}. "${optText}"${shuffleNote} (${sourceNumber} — ${sourceFile}).`;
 }
 
 // Create a randomized Exam Simulation or Random Challenge session
@@ -290,6 +263,22 @@ router.post('/:id/submit', requireAuth, (req, res) => {
       );
     }
 
+    const displayOptions = item.shuffled_options.map((o) => ({ key: o.display_key, text: o.text }));
+    const displayCorrectKey = correctOpt?.display_key ?? q.correct_answer;
+    const explanationDetail = generateDetailedExplanation({
+      content: q.content,
+      options: displayOptions,
+      correctAnswer: displayCorrectKey,
+      selectedAnswer: selectedDisplayKey,
+      isCorrect,
+      topicName: q.topic_name,
+      chapterTitle: q.chapter_title,
+      sourceNumber: q.source_number,
+      sourceFile: q.source_file,
+      storedExplanation: q.explanation,
+      originalCorrectKey: correctOpt?.original_key ?? q.correct_answer,
+    });
+
     reviewItems.push({
       order: item.order,
       question_id: item.question_id,
@@ -298,12 +287,13 @@ router.post('/:id/submit', requireAuth, (req, res) => {
       chapter_title: q.chapter_title,
       topic_name: q.topic_name,
       content: q.content,
-      options: item.shuffled_options.map((o) => ({ key: o.display_key, text: o.text })),
+      options: displayOptions,
       selected_answer: selectedDisplayKey,
-      correct_answer: correctOpt?.display_key ?? q.correct_answer,
+      correct_answer: displayCorrectKey,
       is_correct: isCorrect,
       is_flagged: flaggedSet.has(item.question_id),
-      explanation: buildExamExplanation(q.explanation, correctOpt, q.correct_answer, q.source_number, q.source_file),
+      explanation: formatExplanationText(explanationDetail),
+      explanation_detail: explanationDetail,
     });
   }
 
@@ -410,6 +400,22 @@ router.get('/:id', requireAuth, (req, res) => {
     const q = getQ.get(item.question_id) as any;
     const ans = ansMap.get(item.question_id);
     const correctOpt = item.shuffled_options.find((o) => o.original_key === String(q?.correct_answer).toUpperCase());
+    const displayOptions = item.shuffled_options.map((o) => ({ key: o.display_key, text: o.text }));
+    const displayCorrectKey = correctOpt?.display_key ?? q?.correct_answer ?? '';
+    const explanationDetail = generateDetailedExplanation({
+      content: q?.content ?? '',
+      options: displayOptions,
+      correctAnswer: displayCorrectKey,
+      selectedAnswer: ans?.selected_answer ?? null,
+      isCorrect: Boolean(ans?.is_correct),
+      topicName: q?.topic_name ?? null,
+      chapterTitle: q?.chapter_title ?? null,
+      sourceNumber: q?.source_number ?? '',
+      sourceFile: q?.source_file ?? '',
+      storedExplanation: q?.explanation ?? '',
+      originalCorrectKey: correctOpt?.original_key ?? q?.correct_answer ?? null,
+    });
+
     return {
       order: item.order,
       question_id: item.question_id,
@@ -418,12 +424,13 @@ router.get('/:id', requireAuth, (req, res) => {
       chapter_title: q?.chapter_title ?? null,
       topic_name: q?.topic_name ?? null,
       content: q?.content ?? '',
-      options: item.shuffled_options.map((o) => ({ key: o.display_key, text: o.text })),
+      options: displayOptions,
       selected_answer: ans?.selected_answer ?? null,
-      correct_answer: correctOpt?.display_key ?? q?.correct_answer ?? null,
+      correct_answer: displayCorrectKey || null,
       is_correct: Boolean(ans?.is_correct),
       is_flagged: Boolean(ans?.is_flagged),
-      explanation: buildExamExplanation(q?.explanation, correctOpt, q?.correct_answer, q?.source_number ?? '', q?.source_file ?? ''),
+      explanation: formatExplanationText(explanationDetail),
+      explanation_detail: explanationDetail,
     };
   });
 

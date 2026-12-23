@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import ExplanationCard from '../components/ExplanationCard';
 
 export const ExamPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -583,8 +584,13 @@ export const ExamPage: React.FC = () => {
               })}
             </div>
 
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-4 py-2.5 text-xs text-slate-600 dark:text-slate-300">
-              <strong>Giải thích:</strong> {item.explanation}
+            <div className="rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 p-3.5">
+              <ExplanationCard
+                detail={item.explanation_detail}
+                fallbackText={item.explanation}
+                isCorrect={item.is_correct}
+                compact
+              />
             </div>
           </div>
         ))}

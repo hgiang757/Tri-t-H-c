@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { RotateCcw, CheckCircle2, XCircle, ShieldCheck, AlertCircle, Sparkles, ArrowRight } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import ExplanationCard from '../components/ExplanationCard';
 import { useAuth } from '../context/AuthContext';
 
 export const ReviewMistakesPage: React.FC = () => {
@@ -213,7 +214,12 @@ export const ReviewMistakesPage: React.FC = () => {
                   <Sparkles className="h-3.5 w-3.5" /> Nhờ AI giải thích
                 </button>
               </div>
-              <p className="text-xs text-slate-700 dark:text-slate-300">{feedback.explanation}</p>
+              <ExplanationCard
+                detail={feedback.explanation_detail}
+                fallbackText={feedback.explanation}
+                isCorrect={feedback.is_correct}
+                compact
+              />
             </div>
           )}
 
