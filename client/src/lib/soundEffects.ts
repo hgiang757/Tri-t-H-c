@@ -1,6 +1,6 @@
 /**
- * Crisp "Ting Ting" Crystal Bell Sound Effects Synthesizer (Web Audio API)
- * for Triết Học Master — zero external audio files needed.
+ * Facebook Messenger-inspired "Ting Ting" & Tactile Pop Sound Effects (Web Audio API)
+ * Zero external audio files — instant, glossy, pleasant playback.
  */
 
 const SOUND_STORAGE_KEY = 'pm_sound_enabled';
@@ -32,143 +32,158 @@ export function setSoundEnabled(enabled: boolean): void {
   localStorage.setItem(SOUND_STORAGE_KEY, enabled ? 'true' : 'false');
 }
 
-function playTone(
+/**
+ * Glossy Facebook Messenger-style bubbly "pop-ting" note with fast pitch bend & warm overtone.
+ */
+function playMessengerNote(
   ctx: AudioContext,
   opts: {
-    freqStart: number;
-    freqEnd?: number;
-    type?: OscillatorType;
+    freqFrom: number;
+    freqTo: number;
     startTime: number;
     duration: number;
-    peakGain: number;
-    attack?: number;
+    volume: number;
+    glideTime?: number;
   }
 ) {
+  const { freqFrom, freqTo, startTime, duration, volume, glideTime = 0.028 } = opts;
+
+  // Main glossy sine body
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
-  osc.type = opts.type || 'sine';
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(freqFrom, startTime);
+  osc.frequency.exponentialRampToValueAtTime(freqTo, startTime + glideTime);
 
-  osc.frequency.setValueAtTime(opts.freqStart, opts.startTime);
-  if (opts.freqEnd && opts.freqEnd !== opts.freqStart) {
-    osc.frequency.exponentialRampToValueAtTime(opts.freqEnd, opts.startTime + opts.duration);
-  }
-
-  const attack = opts.attack ?? 0.005;
-  gain.gain.setValueAtTime(0.0001, opts.startTime);
-  gain.gain.linearRampToValueAtTime(opts.peakGain, opts.startTime + attack);
-  gain.gain.exponentialRampToValueAtTime(0.0001, opts.startTime + opts.duration);
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.linearRampToValueAtTime(volume, startTime + 0.007);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
   osc.connect(gain);
   gain.connect(ctx.destination);
+  osc.start(startTime);
+  osc.stop(startTime + duration + 0.02);
 
-  osc.start(opts.startTime);
-  osc.stop(opts.startTime + opts.duration + 0.02);
+  // Bright glass overtone (2x frequency) for the signature Messenger "ting" sheen
+  const overtone = ctx.createOscillator();
+  const overGain = ctx.createGain();
+  overtone.type = 'sine';
+  overtone.frequency.setValueAtTime(freqFrom * 2, startTime);
+  overtone.frequency.exponentialRampToValueAtTime(freqTo * 2, startTime + glideTime);
+
+  overGain.gain.setValueAtTime(0.0001, startTime);
+  overGain.gain.linearRampToValueAtTime(volume * 0.28, startTime + 0.005);
+  overGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.55);
+
+  overtone.connect(overGain);
+  overGain.connect(ctx.destination);
+  overtone.start(startTime);
+  overtone.stop(startTime + duration * 0.6 + 0.02);
 }
 
 /**
- * Crystal bell "Ting" helper with metallic shimmer harmonics.
- */
-function playTingBell(ctx: AudioContext, freq: number, startTime: number, duration: number, volume = 0.14) {
-  // Fundamental clear bell tone
-  playTone(ctx, {
-    freqStart: freq,
-    type: 'sine',
-    startTime,
-    duration,
-    peakGain: volume,
-    attack: 0.004,
-  });
-  // Bright 2nd harmonic (bell sparkle)
-  playTone(ctx, {
-    freqStart: freq * 2,
-    type: 'sine',
-    startTime,
-    duration: duration * 0.65,
-    peakGain: volume * 0.35,
-    attack: 0.003,
-  });
-  // Delicate 3rd bell shimmer (slight inharmonic metallic ring)
-  playTone(ctx, {
-    freqStart: freq * 2.98,
-    type: 'sine',
-    startTime,
-    duration: duration * 0.35,
-    peakGain: volume * 0.14,
-    attack: 0.002,
-  });
-}
-
-/**
- * Crisp single "Ting!" when selecting an answer choice (A, B, C, D).
+ * Facebook Messenger bubbly "pop!" when selecting an answer choice (A/B/C/D).
  */
 export function playSelectSound(): void {
   if (!isSoundEnabled()) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  playTingBell(ctx, 1174.66, now, 0.18, 0.1); // D6 light crystal "ting!"
+  playMessengerNote(ctx, {
+    freqFrom: 520,
+    freqTo: 784, // G5 bubbly pop-ting
+    startTime: now,
+    duration: 0.11,
+    volume: 0.13,
+    glideTime: 0.024,
+  });
 }
 
 /**
- * Bright, joyful "Ting Ting!" double bell chime when answering CORRECTLY.
+ * Iconic Facebook Messenger "Ting-Ting!" double upward chime when answering CORRECTLY.
  */
 export function playCorrectSound(): void {
   if (!isSoundEnabled()) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  // Classic bright "Ting - Ting!" (E6 -> A6 / B6 bell pair)
-  playTingBell(ctx, 1318.51, now, 0.24, 0.14);        // E6 — "Ting"
-  playTingBell(ctx, 1760.0, now + 0.11, 0.42, 0.16);  // A6 — "Ting!"
+  // Note 1: "Ting" (E5 -> G#5/A5 bouncy attack)
+  playMessengerNote(ctx, {
+    freqFrom: 680,
+    freqTo: 880, // A5
+    startTime: now,
+    duration: 0.16,
+    volume: 0.16,
+    glideTime: 0.02,
+  });
+  // Note 2: "Ting!" (higher bright bounce -> D6/E6)
+  playMessengerNote(ctx, {
+    freqFrom: 980,
+    freqTo: 1318.51, // E6
+    startTime: now + 0.085,
+    duration: 0.28,
+    volume: 0.17,
+    glideTime: 0.022,
+  });
 }
 
 /**
- * Soft muted double-note when answering INCORRECTLY (distinct from "ting ting", never harsh).
+ * Distinct, calm downward "bụp-bụp" when answering INCORRECTLY (clear contrast vs Messenger Ting-Ting).
  */
 export function playWrongSound(): void {
   if (!isSoundEnabled()) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  playTone(ctx, {
-    freqStart: 311.13, // Eb4
-    freqEnd: 293.66,   // D4
-    type: 'triangle',
-    startTime: now,
-    duration: 0.13,
-    peakGain: 0.095,
-  });
-  playTone(ctx, {
-    freqStart: 246.94, // B3
-    freqEnd: 220.0,    // A3
-    type: 'triangle',
-    startTime: now + 0.12,
-    duration: 0.2,
-    peakGain: 0.09,
-  });
+
+  const playSoftThud = (from: number, to: number, start: number, dur: number, vol: number) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(from, start);
+    osc.frequency.exponentialRampToValueAtTime(to, start + dur * 0.6);
+
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.linearRampToValueAtTime(vol, start + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + dur + 0.02);
+  };
+
+  playSoftThud(340, 260, now, 0.13, 0.12);
+  playSoftThud(260, 195, now + 0.11, 0.2, 0.12);
 }
 
 /**
- * Sparkling celebratory "Ting Ting Ting!" when completing an exam or mastering a weak question.
+ * Joyful triple Messenger "Ting-Ting-Ting!" when finishing an exam or graduating a weak question.
  */
 export function playCelebrateSound(): void {
   if (!isSoundEnabled()) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  playTingBell(ctx, 1046.5, now, 0.22, 0.13);          // C6
-  playTingBell(ctx, 1318.51, now + 0.1, 0.24, 0.14);   // E6
-  playTingBell(ctx, 1567.98, now + 0.2, 0.28, 0.15);   // G6
-  playTingBell(ctx, 2093.0, now + 0.31, 0.5, 0.15);    // C7
+  playMessengerNote(ctx, { freqFrom: 660, freqTo: 880, startTime: now, duration: 0.15, volume: 0.14 });
+  playMessengerNote(ctx, { freqFrom: 880, freqTo: 1174.66, startTime: now + 0.085, duration: 0.18, volume: 0.15 });
+  playMessengerNote(ctx, { freqFrom: 1174.66, freqTo: 1567.98, startTime: now + 0.17, duration: 0.36, volume: 0.17 });
 }
 
 /**
- * Subtle crisp tap when flipping a flashcard.
+ * Light bubbly tap when flipping a flashcard.
  */
 export function playFlipSound(): void {
   if (!isSoundEnabled()) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  playTingBell(ctx, 987.77, now, 0.12, 0.07); // B5 soft ting
+  playMessengerNote(ctx, {
+    freqFrom: 460,
+    freqTo: 660,
+    startTime: now,
+    duration: 0.09,
+    volume: 0.09,
+    glideTime: 0.02,
+  });
 }

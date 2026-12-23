@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { RotateCcw, CheckCircle2, XCircle, ShieldCheck, AlertCircle, Sparkles, ArrowRight } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import ExplanationCard from '../components/ExplanationCard';
+import { ConfettiBurst } from '../components/ConfettiBurst';
 import { playSelectSound, playCorrectSound, playWrongSound, playCelebrateSound } from '../lib/soundEffects';
 import { useAuth } from '../context/AuthContext';
 
@@ -175,16 +176,17 @@ export const ReviewMistakesPage: React.FC = () => {
                     playSelectSound();
                     setSelected(o.key);
                   }}
-                  className={`w-full flex items-start gap-3 rounded-xl border p-3.5 text-left transition cursor-pointer ${
+                  className={`relative w-full flex items-start gap-3 rounded-xl border p-3.5 text-left transition-all duration-200 cursor-pointer ${
                     isCorr
-                      ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40'
+                      ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 ring-2 ring-emerald-500/60 animate-correct-burst'
                       : isWrong
-                        ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/40'
+                        ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 ring-2 ring-rose-500/60 animate-wrong-shake'
                         : isSel
-                          ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-500/15'
-                          : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                          ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-500/15 ring-2 ring-indigo-600/20 animate-answer-pop'
+                          : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 active:scale-[0.985]'
                   }`}
                 >
+                  {isCorr && feedback?.is_correct && <ConfettiBurst xp={feedback.xp_earned} />}
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">
                     {o.key}
                   </span>

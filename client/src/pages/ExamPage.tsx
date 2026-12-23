@@ -393,10 +393,10 @@ export const ExamPage: React.FC = () => {
                       playSelectSound();
                       setAnswers((prev) => ({ ...prev, [String(q.question_id)]: opt.key }));
                     }}
-                    className={`w-full flex items-start gap-3.5 rounded-xl border p-4 text-left transition cursor-pointer ${
+                    className={`w-full flex items-start gap-3.5 rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? 'border-indigo-600 bg-indigo-50/80 dark:bg-indigo-500/15 ring-2 ring-indigo-600/20'
-                        : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                        ? 'border-indigo-600 bg-indigo-50/80 dark:bg-indigo-500/15 ring-2 ring-indigo-600/25 animate-answer-pop'
+                        : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 active:scale-[0.985]'
                     }`}
                   >
                     <span

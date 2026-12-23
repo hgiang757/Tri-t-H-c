@@ -19,6 +19,7 @@ import {
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import ExplanationCard from '../components/ExplanationCard';
+import { ConfettiBurst } from '../components/ConfettiBurst';
 import { playSelectSound, playCorrectSound, playWrongSound, playCelebrateSound } from '../lib/soundEffects';
 
 export const PracticePage: React.FC = () => {
@@ -436,17 +437,20 @@ export const PracticePage: React.FC = () => {
               const isWrongChoice = feedback && isSelected && !feedback.is_correct;
 
               let styleClass =
-                'border-slate-200 dark:border-slate-700/80 hover:border-indigo-400 dark:hover:border-indigo-500 bg-white dark:bg-slate-900';
+                'border-slate-200 dark:border-slate-700/80 hover:border-indigo-400 dark:hover:border-indigo-500 bg-white dark:bg-slate-900 active:scale-[0.985]';
               if (feedback) {
                 if (isCorrectChoice) {
-                  styleClass = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 ring-1 ring-emerald-500';
+                  styleClass =
+                    'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 ring-2 ring-emerald-500/60 shadow-md shadow-emerald-500/15 animate-correct-burst';
                 } else if (isWrongChoice) {
-                  styleClass = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 ring-1 ring-rose-500';
+                  styleClass =
+                    'border-rose-500 bg-rose-50 dark:bg-rose-950/40 ring-2 ring-rose-500/60 shadow-md shadow-rose-500/15 animate-wrong-shake';
                 } else {
-                  styleClass = 'border-slate-200 dark:border-slate-800 opacity-65';
+                  styleClass = 'border-slate-200 dark:border-slate-800 opacity-55';
                 }
               } else if (isSelected) {
-                styleClass = 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-500/15 ring-2 ring-indigo-600/20';
+                styleClass =
+                  'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-500/15 ring-2 ring-indigo-600/25 animate-answer-pop';
               }
 
               return (
@@ -458,8 +462,9 @@ export const PracticePage: React.FC = () => {
                     playSelectSound();
                     setSelected(opt.key);
                   }}
-                  className={`w-full flex items-start gap-3.5 rounded-xl border p-4 text-left transition cursor-pointer disabled:cursor-default ${styleClass}`}
+                  className={`relative w-full flex items-start gap-3.5 rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer disabled:cursor-default ${styleClass}`}
                 >
+                  {isCorrectChoice && feedback?.is_correct && <ConfettiBurst xp={feedback.xp_earned} />}
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
                       isCorrectChoice
@@ -486,7 +491,7 @@ export const PracticePage: React.FC = () => {
           {/* Feedback & Detailed Explanation */}
           {feedback && (
             <div
-              className={`rounded-2xl border p-4 sm:p-5 space-y-2.5 ${
+              className={`animate-feedback-in rounded-2xl border p-4 sm:p-5 space-y-2.5 ${
                 feedback.is_correct
                   ? 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800'
                   : 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800'

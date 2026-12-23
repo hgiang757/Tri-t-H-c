@@ -59,3 +59,76 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(148, 163, 184, 0.6);
 }
+
+/* Interactive Quiz Answer Effects */
+@keyframes answerPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.975); }
+  75% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+@keyframes correctBurst {
+  0% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  45% { transform: scale(1.022); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-8px); }
+  30% { transform: translateX(7px); }
+  45% { transform: translateX(-5px); }
+  60% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes feedbackSlideIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes confettiFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.5) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
+  }
+}
+
+@keyframes xpFloatUp {
+  0% { opacity: 0; transform: translateY(8px) scale(0.8); }
+  20% { opacity: 1; transform: translateY(-4px) scale(1.08); }
+  80% { opacity: 1; transform: translateY(-22px) scale(1); }
+  100% { opacity: 0; transform: translateY(-34px) scale(0.95); }
+}
+
+.animate-answer-pop {
+  animation: answerPop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-correct-burst {
+  animation: correctBurst 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-wrong-shake {
+  animation: wrongShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-feedback-in {
+  animation: feedbackSlideIn 0.28s ease-out forwards;
+}
+
+.animate-confetti-fly {
+  animation: confettiFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-xp-float {
+  animation: xpFloatUp 1.15s ease-out forwards;
+}
