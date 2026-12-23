@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { apiRequest, getStoredToken, setStoredToken } from '../lib/api';
+import { clearAllUserPageCaches } from '../lib/pageCache';
 
 export interface UserProfile {
   id: number;
@@ -109,11 +110,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = async () => {
+    const prevUserId = user?.id;
     try {
       await apiRequest('/auth/logout', { method: 'POST' });
     } catch {
       // ignore
     }
+    clearAllUserPageCaches(prevUserId);
     setStoredToken(null);
     setUser(null);
     setBadges([]);

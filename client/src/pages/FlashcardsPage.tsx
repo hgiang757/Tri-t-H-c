@@ -3,19 +3,23 @@ import { Layers, RotateCw, Plus, CheckCircle2, Brain, Sparkles, X } from 'lucide
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { playFlipSound, playSelectSound } from '../lib/soundEffects';
+import { loadPageCache, savePageCache } from '../lib/pageCache';
 
 export const FlashcardsPage: React.FC = () => {
-  const { refreshUser } = useAuth();
-  const [cards, setCards] = useState<any[]>([]);
+  const { user, refreshUser } = useAuth();
+  const cached = loadPageCache<any>('flashcards', user?.id);
+
+  const [cards, setCards] = useState<any[]>(cached?.cards || []);
   const [chapters, setChapters] = useState<any[]>([]);
-  const [chapterId, setChapterId] = useState('');
-  const [origin, setOrigin] = useState<'all' | 'concept' | 'official'>('all');
-  const [dueOnly, setDueOnly] = useState(false);
-  const [dueCount, setDueCount] = useState(0);
-  const [idx, setIdx] = useState(0);
-  const [flipped, setFlipped] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [reviewedInSession, setReviewedInSession] = useState(0);
+  const [chapterId, setChapterId] = useState<string>(cached?.chapterId || '');
+  const [origin, setOrigin] = useState<'all' | 'concept' | 'official'>(cached?.origin || 'all');
+  const [dueOnly, setDueOnly] = useState<boolean>(Boolean(cached?.dueOnly));
+  const [dueCount, setDueCount] = useState<number>(cached?.dueCount || 0);
+  const [idx, setIdx] = useState<number>(cached?.idx || 0);
+  const [flipped, setFlipped] = useState<boolean>(Boolean(cached?.flipped));
+  const [loading, setLoading] = useState<boolean>(!(cached?.cards?.length > 0));
+  const [reviewedInSession, setReviewedInSession] = useState<number>(cached?.reviewedInSession || 0);
+  const skipInitialFetchRef = React.useRef<boolean>(Boolean(cached?.cards?.length > 0));
 
   // New card modal
   const [showCreate, setShowCreate] = useState(false);
@@ -46,8 +50,26 @@ export const FlashcardsPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (skipInitialFetchRef.current) {
+      skipInitialFetchRef.current = false;
+      return;
+    }
     loadCards();
   }, [chapterId, origin, dueOnly]);
+
+  useEffect(() => {
+    if (loading) return;
+    savePageCache('flashcards', user?.id, {
+      cards,
+      chapterId,
+      origin,
+      dueOnly,
+      dueCount,
+      idx,
+      flipped,
+      reviewedInSession,
+    });
+  }, [user?.id, loading, cards, chapterId, origin, dueOnly, dueCount, idx, flipped, reviewedInSession]);
 
   const card = cards[idx];
 

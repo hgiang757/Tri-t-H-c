@@ -18,38 +18,86 @@ import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import ExplanationCard from '../components/ExplanationCard';
 import { playSelectSound, playCelebrateSound } from '../lib/soundEffects';
+import { loadPageCache, savePageCache } from '../lib/pageCache';
 
 export const ExamPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { refreshUser } = useAuth();
+  const { user, refreshUser } = useAuth();
+
+  const cached = loadPageCache<any>('exam', user?.id);
+  const restoredRemainingSec =
+    cached?.stage === 'running' && typeof cached.endsAt === 'number'
+      ? Math.max(0, Math.round((cached.endsAt - Date.now()) / 1000))
+      : cached?.remainingSec || 0;
 
   const [chapters, setChapters] = useState<any[]>([]);
   const [history, setHistory] = useState<any[]>([]);
 
   // Config state
-  const [questionCount, setQuestionCount] = useState(20);
-  const [timeMinutes, setTimeMinutes] = useState(20);
-  const [chapterId, setChapterId] = useState(searchParams.get('chapter_id') || '');
-  const [difficulty, setDifficulty] = useState<'all' | 'easy' | 'medium' | 'hard'>('all');
-  const [origin, setOrigin] = useState<'official' | 'sample' | 'all'>('official');
-  const [shuffleOptions, setShuffleOptions] = useState(true);
+  const [questionCount, setQuestionCount] = useState<number>(cached?.questionCount ?? 20);
+  const [timeMinutes, setTimeMinutes] = useState<number>(cached?.timeMinutes ?? 20);
+  const [chapterId, setChapterId] = useState<string>(searchParams.get('chapter_id') || cached?.chapterId || '');
+  const [difficulty, setDifficulty] = useState<'all' | 'easy' | 'medium' | 'hard'>(cached?.difficulty || 'all');
+  const [origin, setOrigin] = useState<'official' | 'sample' | 'all'>(cached?.origin || 'official');
+  const [shuffleOptions, setShuffleOptions] = useState<boolean>(cached?.shuffleOptions ?? true);
 
-  // Active exam state
-  const [stage, setStage] = useState<'setup' | 'running' | 'result'>('setup');
-  const [examMeta, setExamMeta] = useState<any>(null);
-  const [questions, setQuestions] = useState<any[]>([]);
-  const [currentIdx, setCurrentIdx] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [flagged, setFlagged] = useState<Set<number>>(new Set());
-  const [remainingSec, setRemainingSec] = useState(0);
+  // Active exam state (automatically restored across page switches & refreshes)
+  const [stage, setStage] = useState<'setup' | 'running' | 'result'>(cached?.stage || 'setup');
+  const [examMeta, setExamMeta] = useState<any>(cached?.examMeta || null);
+  const [questions, setQuestions] = useState<any[]>(cached?.questions || []);
+  const [currentIdx, setCurrentIdx] = useState<number>(cached?.currentIdx || 0);
+  const [answers, setAnswers] = useState<Record<string, string>>(cached?.answers || {});
+  const [flagged, setFlagged] = useState<Set<number>>(new Set(Array.isArray(cached?.flagged) ? cached.flagged : []));
+  const [remainingSec, setRemainingSec] = useState<number>(restoredRemainingSec);
   const [starting, setStarting] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   // Result state
-  const [result, setResult] = useState<any>(null);
-  const [review, setReview] = useState<any[]>([]);
-  const [reviewFilter, setReviewFilter] = useState<'all' | 'correct' | 'wrong' | 'flagged'>('all');
+  const [result, setResult] = useState<any>(cached?.result || null);
+  const [review, setReview] = useState<any[]>(cached?.review || []);
+  const [reviewFilter, setReviewFilter] = useState<'all' | 'correct' | 'wrong' | 'flagged'>(cached?.reviewFilter || 'all');
+
+  // Persist Exam state into cache buffer continuously
+  useEffect(() => {
+    savePageCache('exam', user?.id, {
+      questionCount,
+      timeMinutes,
+      chapterId,
+      difficulty,
+      origin,
+      shuffleOptions,
+      stage,
+      examMeta,
+      questions,
+      currentIdx,
+      answers,
+      flagged: Array.from(flagged),
+      remainingSec,
+      endsAt: stage === 'running' ? Date.now() + remainingSec * 1000 : null,
+      result,
+      review,
+      reviewFilter,
+    });
+  }, [
+    user?.id,
+    questionCount,
+    timeMinutes,
+    chapterId,
+    difficulty,
+    origin,
+    shuffleOptions,
+    stage,
+    examMeta,
+    questions,
+    currentIdx,
+    answers,
+    flagged,
+    remainingSec,
+    result,
+    review,
+    reviewFilter,
+  ]);
 
   const loadMeta = () => {
     apiRequest<{ chapters: any[] }>('/questions/chapters').then((d) => setChapters(d.chapters || [])).catch(() => {});

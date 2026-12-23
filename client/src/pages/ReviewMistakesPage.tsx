@@ -6,16 +6,19 @@ import ExplanationCard from '../components/ExplanationCard';
 import { ConfettiBurst } from '../components/ConfettiBurst';
 import { playSelectSound, playCorrectSound, playWrongSound, playCelebrateSound } from '../lib/soundEffects';
 import { useAuth } from '../context/AuthContext';
+import { loadPageCache, savePageCache } from '../lib/pageCache';
 
 export const ReviewMistakesPage: React.FC = () => {
-  const { refreshUser } = useAuth();
+  const { user, refreshUser } = useAuth();
   const navigate = useNavigate();
-  const [mistakes, setMistakes] = useState<any[]>([]);
-  const [graduatedCount, setGraduatedCount] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [activeIdx, setActiveIdx] = useState<number | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState<any>(null);
+  const cached = loadPageCache<any>('review_mistakes', user?.id);
+
+  const [mistakes, setMistakes] = useState<any[]>(cached?.mistakes || []);
+  const [graduatedCount, setGraduatedCount] = useState<number>(cached?.graduatedCount || 0);
+  const [loading, setLoading] = useState<boolean>(!(cached?.mistakes?.length > 0));
+  const [activeIdx, setActiveIdx] = useState<number | null>(cached?.activeIdx ?? null);
+  const [selected, setSelected] = useState<string | null>(cached?.selected ?? null);
+  const [feedback, setFeedback] = useState<any>(cached?.feedback ?? null);
 
   const loadMistakes = async () => {
     setLoading(true);
@@ -31,6 +34,16 @@ export const ReviewMistakesPage: React.FC = () => {
   useEffect(() => {
     loadMistakes();
   }, []);
+
+  useEffect(() => {
+    savePageCache('review_mistakes', user?.id, {
+      mistakes,
+      graduatedCount,
+      activeIdx,
+      selected,
+      feedback,
+    });
+  }, [user?.id, mistakes, graduatedCount, activeIdx, selected, feedback]);
 
   const currentQ = activeIdx !== null ? mistakes[activeIdx] : null;
 

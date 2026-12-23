@@ -15,6 +15,8 @@ import {
   Info,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { useAuth } from '../context/AuthContext';
+import { loadPageCache, savePageCache } from '../lib/pageCache';
 
 function renderInlineMarkdown(text: string): React.ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
@@ -130,13 +132,24 @@ const QUICK_PROMPTS = [
 
 export const AiTutorPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { user } = useAuth();
+  const cached = loadPageCache<any>('ai_tutor', user?.id);
+
   const [status, setStatus] = useState<any>(null);
   const [conversations, setConversations] = useState<any[]>([]);
-  const [activeConvId, setActiveConvId] = useState<number | null>(null);
-  const [messages, setMessages] = useState<any[]>([]);
-  const [input, setInput] = useState('');
+  const [activeConvId, setActiveConvId] = useState<number | null>(cached?.activeConvId ?? null);
+  const [messages, setMessages] = useState<any[]>(cached?.messages || []);
+  const [input, setInput] = useState<string>(cached?.input || '');
   const [sending, setSending] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    savePageCache('ai_tutor', user?.id, {
+      activeConvId,
+      messages,
+      input,
+    });
+  }, [user?.id, activeConvId, messages, input]);
 
   useEffect(() => {
     apiRequest('/ai/status').then(setStatus).catch(() => {});

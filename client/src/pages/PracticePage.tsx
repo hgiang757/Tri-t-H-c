@@ -21,43 +21,60 @@ import { useAuth } from '../context/AuthContext';
 import ExplanationCard from '../components/ExplanationCard';
 import { ConfettiBurst } from '../components/ConfettiBurst';
 import { playSelectSound, playCorrectSound, playWrongSound, playCelebrateSound } from '../lib/soundEffects';
+import { loadPageCache, savePageCache } from '../lib/pageCache';
 
 export const PracticePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { refreshUser } = useAuth();
+  const { user, refreshUser } = useAuth();
 
-  const initialMode = searchParams.get('mode') === 'challenge' ? 'challenge' : 'practice';
+  const hasExplicitUrlFilter = Boolean(
+    searchParams.get('chapter_id') ||
+      searchParams.get('topic_id') ||
+      searchParams.get('difficulty') ||
+      searchParams.get('saved') ||
+      searchParams.get('origin') ||
+      searchParams.get('mode')
+  );
+
+  const cached = !hasExplicitUrlFilter ? loadPageCache<any>('practice', user?.id) : null;
+
+  const initialMode = searchParams.get('mode') === 'challenge' ? 'challenge' : cached?.mode || 'practice';
   const [mode, setMode] = useState<'practice' | 'challenge'>(initialMode);
   const [chapters, setChapters] = useState<any[]>([]);
 
   // Filters
-  const [chapterId, setChapterId] = useState(searchParams.get('chapter_id') || '');
-  const [topicId, setTopicId] = useState(searchParams.get('topic_id') || '');
-  const [difficulty, setDifficulty] = useState(searchParams.get('difficulty') || '');
-  const [origin, setOrigin] = useState(searchParams.get('origin') || 'official');
-  const [savedOnly, setSavedOnly] = useState(searchParams.get('saved') === 'true');
-  const [keyword, setKeyword] = useState('');
-  const [randomOrder, setRandomOrder] = useState(searchParams.get('random') !== 'false');
+  const [chapterId, setChapterId] = useState(searchParams.get('chapter_id') || cached?.chapterId || '');
+  const [topicId, setTopicId] = useState(searchParams.get('topic_id') || cached?.topicId || '');
+  const [difficulty, setDifficulty] = useState(searchParams.get('difficulty') || cached?.difficulty || '');
+  const [origin, setOrigin] = useState(searchParams.get('origin') || cached?.origin || 'official');
+  const [savedOnly, setSavedOnly] = useState(
+    searchParams.get('saved') ? searchParams.get('saved') === 'true' : Boolean(cached?.savedOnly)
+  );
+  const [keyword, setKeyword] = useState(cached?.keyword || '');
+  const [randomOrder] = useState(
+    searchParams.get('random') ? searchParams.get('random') !== 'false' : cached?.randomOrder ?? true
+  );
 
-  // Session state
-  const [questions, setQuestions] = useState<any[]>([]);
-  const [index, setIndex] = useState(0);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  // Session state (restored from cache buffer when navigating back)
+  const [questions, setQuestions] = useState<any[]>(cached?.questions || []);
+  const [index, setIndex] = useState<number>(cached?.index || 0);
+  const [selected, setSelected] = useState<string | null>(cached?.selected ?? null);
+  const [feedback, setFeedback] = useState<any>(cached?.feedback ?? null);
+  const [loading, setLoading] = useState<boolean>(!(cached?.questions?.length > 0));
   const [submitting, setSubmitting] = useState(false);
 
   // Challenge gamification state
-  const [combo, setCombo] = useState(0);
-  const [sessionXp, setSessionXp] = useState(0);
-  const [sessionCorrect, setSessionCorrect] = useState(0);
-  const [sessionAnswered, setSessionAnswered] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(25);
+  const [combo, setCombo] = useState<number>(cached?.combo || 0);
+  const [sessionXp, setSessionXp] = useState<number>(cached?.sessionXp || 0);
+  const [sessionCorrect, setSessionCorrect] = useState<number>(cached?.sessionCorrect || 0);
+  const [sessionAnswered, setSessionAnswered] = useState<number>(cached?.sessionAnswered || 0);
+  const [timeLeft, setTimeLeft] = useState<number>(cached?.timeLeft ?? 25);
   const [badgeToast, setBadgeToast] = useState<any>(null);
   const [showHistory, setShowHistory] = useState(false);
   const [history, setHistory] = useState<any[]>([]);
   const questionStartRef = useRef<number>(Date.now());
+  const skipInitialFetchRef = useRef<boolean>(Boolean(cached?.questions?.length > 0));
 
   useEffect(() => {
     apiRequest<{ chapters: any[] }>('/questions/chapters').then((d) => setChapters(d.chapters || [])).catch(() => {});
@@ -95,8 +112,56 @@ export const PracticePage: React.FC = () => {
   }, [mode, randomOrder, origin, chapterId, topicId, difficulty, savedOnly, keyword]);
 
   useEffect(() => {
+    if (skipInitialFetchRef.current) {
+      skipInitialFetchRef.current = false;
+      return;
+    }
     loadQuestions();
   }, [loadQuestions]);
+
+  // Continuously save Practice state into cache buffer so switching pages never loses progress
+  useEffect(() => {
+    if (loading) return;
+    savePageCache('practice', user?.id, {
+      mode,
+      chapterId,
+      topicId,
+      difficulty,
+      origin,
+      savedOnly,
+      keyword,
+      randomOrder,
+      questions,
+      index,
+      selected,
+      feedback,
+      combo,
+      sessionXp,
+      sessionCorrect,
+      sessionAnswered,
+      timeLeft,
+    });
+  }, [
+    user?.id,
+    loading,
+    mode,
+    chapterId,
+    topicId,
+    difficulty,
+    origin,
+    savedOnly,
+    keyword,
+    randomOrder,
+    questions,
+    index,
+    selected,
+    feedback,
+    combo,
+    sessionXp,
+    sessionCorrect,
+    sessionAnswered,
+    timeLeft,
+  ]);
 
   // Countdown timer for Random Challenge mode
   useEffect(() => {
