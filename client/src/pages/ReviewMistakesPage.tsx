@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { RotateCcw, CheckCircle2, XCircle, ShieldCheck, AlertCircle, Sparkles, ArrowRight } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import ExplanationCard from '../components/ExplanationCard';
+import { playSelectSound, playCorrectSound, playWrongSound, playCelebrateSound } from '../lib/soundEffects';
 import { useAuth } from '../context/AuthContext';
 
 export const ReviewMistakesPage: React.FC = () => {
@@ -44,6 +45,12 @@ export const ReviewMistakesPage: React.FC = () => {
       },
     });
     setFeedback(res);
+    if (res.is_correct) {
+      if (res.graduated_from_weak) playCelebrateSound();
+      else playCorrectSound();
+    } else {
+      playWrongSound();
+    }
     refreshUser();
   };
 
@@ -164,7 +171,10 @@ export const ReviewMistakesPage: React.FC = () => {
                 <button
                   key={o.key}
                   disabled={Boolean(feedback)}
-                  onClick={() => setSelected(o.key)}
+                  onClick={() => {
+                    playSelectSound();
+                    setSelected(o.key);
+                  }}
                   className={`w-full flex items-start gap-3 rounded-xl border p-3.5 text-left transition cursor-pointer ${
                     isCorr
                       ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40'

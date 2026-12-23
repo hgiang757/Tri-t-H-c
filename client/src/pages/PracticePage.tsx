@@ -19,6 +19,7 @@ import {
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import ExplanationCard from '../components/ExplanationCard';
+import { playSelectSound, playCorrectSound, playWrongSound, playCelebrateSound } from '../lib/soundEffects';
 
 export const PracticePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -136,8 +137,14 @@ export const PracticePage: React.FC = () => {
       if (res.is_correct) {
         setSessionCorrect((c) => c + 1);
         setCombo((c) => c + 1);
+        if (res.graduated_from_weak || res.unlocked_badges?.length > 0) {
+          playCelebrateSound();
+        } else {
+          playCorrectSound();
+        }
       } else {
         setCombo(0);
+        playWrongSound();
       }
       if (res.unlocked_badges?.length > 0) {
         setBadgeToast(res.unlocked_badges[0]);
@@ -447,7 +454,10 @@ export const PracticePage: React.FC = () => {
                   key={opt.key}
                   type="button"
                   disabled={Boolean(feedback)}
-                  onClick={() => setSelected(opt.key)}
+                  onClick={() => {
+                    playSelectSound();
+                    setSelected(opt.key);
+                  }}
                   className={`w-full flex items-start gap-3.5 rounded-xl border p-4 text-left transition cursor-pointer disabled:cursor-default ${styleClass}`}
                 >
                   <span

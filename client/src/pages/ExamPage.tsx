@@ -17,6 +17,7 @@ import {
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import ExplanationCard from '../components/ExplanationCard';
+import { playSelectSound, playCelebrateSound } from '../lib/soundEffects';
 
 export const ExamPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -81,6 +82,7 @@ export const ExamPage: React.FC = () => {
       setResult(data.result);
       setReview(data.review || []);
       setStage('result');
+      playCelebrateSound();
       refreshUser();
       loadMeta();
     } catch (err: any) {
@@ -387,7 +389,10 @@ export const ExamPage: React.FC = () => {
                   <button
                     key={opt.key}
                     type="button"
-                    onClick={() => setAnswers((prev) => ({ ...prev, [String(q.question_id)]: opt.key }))}
+                    onClick={() => {
+                      playSelectSound();
+                      setAnswers((prev) => ({ ...prev, [String(q.question_id)]: opt.key }));
+                    }}
                     className={`w-full flex items-start gap-3.5 rounded-xl border p-4 text-left transition cursor-pointer ${
                       isSelected
                         ? 'border-indigo-600 bg-indigo-50/80 dark:bg-indigo-500/15 ring-2 ring-indigo-600/20'

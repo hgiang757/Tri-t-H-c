@@ -19,8 +19,11 @@ import {
   X,
   GraduationCap,
   Zap,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { isSoundEnabled, setSoundEnabled, playSelectSound } from '../lib/soundEffects';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Tổng quan', icon: LayoutDashboard, end: true },
@@ -38,6 +41,14 @@ const NAV_ITEMS = [
 export const Layout: React.FC = () => {
   const { user, theme, toggleTheme, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
+
+  const handleToggleSound = () => {
+    const next = !soundOn;
+    setSoundEnabled(next);
+    setSoundOn(next);
+    if (next) playSelectSound();
+  };
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -161,19 +172,27 @@ export const Layout: React.FC = () => {
         <div className="grid grid-cols-2 gap-1.5">
           <button
             onClick={toggleTheme}
-            className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer"
           >
             {theme === 'dark' ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-indigo-600" />}
-            {theme === 'dark' ? 'Giao diện sáng' : 'Giao diện tối'}
+            {theme === 'dark' ? 'Sáng' : 'Tối'}
           </button>
           <button
-            onClick={handleLogout}
-            className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+            onClick={handleToggleSound}
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer"
+            title={soundOn ? 'Tắt âm thanh hiệu ứng' : 'Bật âm thanh hiệu ứng'}
           >
-            <LogOut className="h-3.5 w-3.5" />
-            Đăng xuất
+            {soundOn ? <Volume2 className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" /> : <VolumeX className="h-3.5 w-3.5 text-slate-400" />}
+            {soundOn ? 'Âm thanh' : 'Đã tắt tiếng'}
           </button>
         </div>
+        <button
+          onClick={handleLogout}
+          className="w-full flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer"
+        >
+          <LogOut className="h-3.5 w-3.5" />
+          Đăng xuất
+        </button>
       </div>
     </div>
   );

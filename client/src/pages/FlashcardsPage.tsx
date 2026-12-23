@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Layers, RotateCw, Plus, CheckCircle2, Brain, Sparkles, X } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import { playFlipSound, playSelectSound } from '../lib/soundEffects';
 
 export const FlashcardsPage: React.FC = () => {
   const { refreshUser } = useAuth();
@@ -52,6 +53,7 @@ export const FlashcardsPage: React.FC = () => {
 
   const handleRate = async (rating: 1 | 2 | 3 | 4) => {
     if (!card) return;
+    playSelectSound();
     await apiRequest(`/flashcards/${card.id}/review`, {
       method: 'POST',
       body: { rating },
@@ -173,7 +175,10 @@ export const FlashcardsPage: React.FC = () => {
       ) : (
         <div className="max-w-3xl mx-auto space-y-5">
           <div
-            onClick={() => setFlipped((f) => !f)}
+            onClick={() => {
+              playFlipSound();
+              setFlipped((f) => !f);
+            }}
             className="perspective-1000 cursor-pointer select-none"
           >
             <div
