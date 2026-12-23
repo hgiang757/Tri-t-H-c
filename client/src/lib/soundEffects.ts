@@ -1,6 +1,6 @@
 /**
- * Pleasant, soft Web Audio API Sound Effects Synthesizer for Triết Học Master.
- * Uses warm sine/triangle harmonics with smooth envelopes (zero external MP3 files needed).
+ * Crisp "Ting Ting" Crystal Bell Sound Effects Synthesizer (Web Audio API)
+ * for Triết Học Master — zero external audio files needed.
  */
 
 const SOUND_STORAGE_KEY = 'pm_sound_enabled';
@@ -41,6 +41,7 @@ function playTone(
     startTime: number;
     duration: number;
     peakGain: number;
+    attack?: number;
   }
 ) {
   const osc = ctx.createOscillator();
@@ -52,79 +53,77 @@ function playTone(
     osc.frequency.exponentialRampToValueAtTime(opts.freqEnd, opts.startTime + opts.duration);
   }
 
-  // Soft click-free attack & smooth exponential release
+  const attack = opts.attack ?? 0.005;
   gain.gain.setValueAtTime(0.0001, opts.startTime);
-  gain.gain.linearRampToValueAtTime(opts.peakGain, opts.startTime + Math.min(0.012, opts.duration * 0.25));
+  gain.gain.linearRampToValueAtTime(opts.peakGain, opts.startTime + attack);
   gain.gain.exponentialRampToValueAtTime(0.0001, opts.startTime + opts.duration);
 
   osc.connect(gain);
   gain.connect(ctx.destination);
 
   osc.start(opts.startTime);
-  osc.stop(opts.startTime + opts.duration + 0.01);
+  osc.stop(opts.startTime + opts.duration + 0.02);
 }
 
 /**
- * Soft, pleasant tactile "pop" when clicking an answer choice (A, B, C, D).
+ * Crystal bell "Ting" helper with metallic shimmer harmonics.
+ */
+function playTingBell(ctx: AudioContext, freq: number, startTime: number, duration: number, volume = 0.14) {
+  // Fundamental clear bell tone
+  playTone(ctx, {
+    freqStart: freq,
+    type: 'sine',
+    startTime,
+    duration,
+    peakGain: volume,
+    attack: 0.004,
+  });
+  // Bright 2nd harmonic (bell sparkle)
+  playTone(ctx, {
+    freqStart: freq * 2,
+    type: 'sine',
+    startTime,
+    duration: duration * 0.65,
+    peakGain: volume * 0.35,
+    attack: 0.003,
+  });
+  // Delicate 3rd bell shimmer (slight inharmonic metallic ring)
+  playTone(ctx, {
+    freqStart: freq * 2.98,
+    type: 'sine',
+    startTime,
+    duration: duration * 0.35,
+    peakGain: volume * 0.14,
+    attack: 0.002,
+  });
+}
+
+/**
+ * Crisp single "Ting!" when selecting an answer choice (A, B, C, D).
  */
 export function playSelectSound(): void {
   if (!isSoundEnabled()) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  // Gentle marimba-like droplet pop
-  playTone(ctx, {
-    freqStart: 480,
-    freqEnd: 640,
-    type: 'sine',
-    startTime: now,
-    duration: 0.055,
-    peakGain: 0.085,
-  });
-  playTone(ctx, {
-    freqStart: 960,
-    freqEnd: 1200,
-    type: 'triangle',
-    startTime: now,
-    duration: 0.035,
-    peakGain: 0.025,
-  });
+  playTingBell(ctx, 1174.66, now, 0.18, 0.1); // D6 light crystal "ting!"
 }
 
 /**
- * Bright, warm major-chord chime when answering CORRECTLY (C5 -> E5 -> G5).
+ * Bright, joyful "Ting Ting!" double bell chime when answering CORRECTLY.
  */
 export function playCorrectSound(): void {
   if (!isSoundEnabled()) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  const notes = [
-    { freq: 523.25, delay: 0, dur: 0.16, gain: 0.11 },      // C5
-    { freq: 659.25, delay: 0.075, dur: 0.18, gain: 0.11 },  // E5
-    { freq: 783.99, delay: 0.15, dur: 0.26, gain: 0.12 },   // G5
-  ];
-  for (const n of notes) {
-    playTone(ctx, {
-      freqStart: n.freq,
-      type: 'sine',
-      startTime: now + n.delay,
-      duration: n.dur,
-      peakGain: n.gain,
-    });
-    // Subtle warm harmonic overtone
-    playTone(ctx, {
-      freqStart: n.freq * 2,
-      type: 'triangle',
-      startTime: now + n.delay,
-      duration: n.dur * 0.7,
-      peakGain: n.gain * 0.18,
-    });
-  }
+  // Classic bright "Ting - Ting!" (E6 -> A6 / B6 bell pair)
+  playTingBell(ctx, 1318.51, now, 0.24, 0.14);        // E6 — "Ting"
+  playTingBell(ctx, 1760.0, now + 0.11, 0.42, 0.16);  // A6 — "Ting!"
 }
 
 /**
- * Calm, soft muted double-note when answering INCORRECTLY (never harsh or jarring).
+ * Soft muted double-note when answering INCORRECTLY (distinct from "ting ting", never harsh).
  */
 export function playWrongSound(): void {
   if (!isSoundEnabled()) return;
@@ -150,39 +149,26 @@ export function playWrongSound(): void {
 }
 
 /**
- * Celebratory warm chime when completing an exam or mastering a weak question.
+ * Sparkling celebratory "Ting Ting Ting!" when completing an exam or mastering a weak question.
  */
 export function playCelebrateSound(): void {
   if (!isSoundEnabled()) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
-  notes.forEach((freq, i) => {
-    playTone(ctx, {
-      freqStart: freq,
-      type: 'sine',
-      startTime: now + i * 0.085,
-      duration: i === notes.length - 1 ? 0.38 : 0.18,
-      peakGain: 0.1,
-    });
-  });
+  playTingBell(ctx, 1046.5, now, 0.22, 0.13);          // C6
+  playTingBell(ctx, 1318.51, now + 0.1, 0.24, 0.14);   // E6
+  playTingBell(ctx, 1567.98, now + 0.2, 0.28, 0.15);   // G6
+  playTingBell(ctx, 2093.0, now + 0.31, 0.5, 0.15);    // C7
 }
 
 /**
- * Gentle soft tap when flipping a flashcard.
+ * Subtle crisp tap when flipping a flashcard.
  */
 export function playFlipSound(): void {
   if (!isSoundEnabled()) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
-  playTone(ctx, {
-    freqStart: 380,
-    freqEnd: 560,
-    type: 'sine',
-    startTime: now,
-    duration: 0.06,
-    peakGain: 0.06,
-  });
+  playTingBell(ctx, 987.77, now, 0.12, 0.07); // B5 soft ting
 }
