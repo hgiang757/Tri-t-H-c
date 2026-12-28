@@ -9,6 +9,8 @@ server/.env
 server/data/*.db
 server/data/*.db-wal
 server/data/*.db-shm
+server/data/master_accounts_vault.json
+server/data/*.lock
 *.log
 *.tsbuildinfo
 .DS_Store

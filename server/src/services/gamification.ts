@@ -1,4 +1,5 @@
 import { getDb } from '../db/db.js';
+import { syncUserToVault } from '../services/accountVault.js';
 
 export interface EarnedBadge {
   badge_code: string;
@@ -180,6 +181,12 @@ export function recordStudyActivity(
   if (totals.c >= 20) tryUnlock('sharp_mind_20');
   if (totals.q >= 100) tryUnlock('century_100');
   if (totals.f >= 10) tryUnlock('flashcard_10');
+
+  try {
+    syncUserToVault(userId);
+  } catch (err) {
+    console.warn('⚠️ Không thể đồng bộ XP/Streak vào Master Vault:', err);
+  }
 
   return unlocked;
 }

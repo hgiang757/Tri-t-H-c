@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 import {
   GraduationCap,
   BookOpen,
@@ -13,12 +13,34 @@ import {
   X,
   KeyRound,
   Zap,
+  Cloud,
+  AlertTriangle,
+  Users,
 } from 'lucide-react';
+import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { formatRelativeLoginTime, type RememberedAccount } from '../lib/rememberedAccounts';
 
+interface PendingTakeover {
+  type: 'password' | 'quick';
+  email: string;
+  password?: string;
+  rememberToken?: string;
+  activeDevice?: { device_label?: string; last_seen_at?: string | null; in_exam?: boolean };
+}
+
 export const AuthPage: React.FC = () => {
-  const { login, register, quickLogin, forgetRememberedAccount, rememberedAccounts, theme, toggleTheme } = useAuth();
+  const {
+    login,
+    register,
+    quickLogin,
+    forgetRememberedAccount,
+    rememberedAccounts,
+    sessionNotice,
+    clearSessionNotice,
+    theme,
+    toggleTheme,
+  } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [fullName, setFullName] = useState('');
@@ -27,20 +49,41 @@ export const AuthPage: React.FC = () => {
   const [rememberAccount, setRememberAccount] = useState(true);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [pendingTakeover, setPendingTakeover] = useState<PendingTakeover | null>(null);
+  const [vaultStatus, setVaultStatus] = useState<{
+    vault_revision: number;
+    total_accounts: number;
+    cloud_sync_enabled: boolean;
+  } | null>(null);
   const passwordInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    apiRequest('/auth/vault-status')
+      .then((d) => setVaultStatus(d))
+      .catch(() => {});
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setPendingTakeover(null);
     setSubmitting(true);
     try {
       if (mode === 'login') {
-        await login(email, password, rememberAccount);
+        await login(email, password, rememberAccount, false);
       } else {
         await register(fullName, email, password, rememberAccount);
       }
       navigate('/');
     } catch (err: any) {
+      if (mode === 'login' && err?.code === 'DEVICE_IN_USE') {
+        setPendingTakeover({
+          type: 'password',
+          email,
+          password,
+          activeDevice: err.details?.active_device,
+        });
+      }
       setError(err?.message || 'Có lỗi xảy ra. Vui lòng thử lại.');
     } finally {
       setSubmitting(false);
@@ -49,18 +92,28 @@ export const AuthPage: React.FC = () => {
 
   const handleSelectSavedAccount = async (acc: RememberedAccount) => {
     setError('');
+    setPendingTakeover(null);
     if (acc.remember_token) {
       setSubmitting(true);
       try {
-        await quickLogin(acc.email, acc.remember_token);
+        await quickLogin(acc.email, acc.remember_token, false);
         navigate('/');
         return;
       } catch (err: any) {
+        if (err?.code === 'DEVICE_IN_USE') {
+          setPendingTakeover({
+            type: 'quick',
+            email: acc.email,
+            rememberToken: acc.remember_token,
+            activeDevice: err.details?.active_device,
+          });
+        } else {
+          setMode('login');
+          setEmail(acc.email);
+          setPassword('');
+          setTimeout(() => passwordInputRef.current?.focus(), 50);
+        }
         setError(err?.message || 'Phiên ghi nhớ đã hết hạn. Vui lòng nhập mật khẩu.');
-        setMode('login');
-        setEmail(acc.email);
-        setPassword('');
-        setTimeout(() => passwordInputRef.current?.focus(), 50);
       } finally {
         setSubmitting(false);
       }
@@ -69,6 +122,25 @@ export const AuthPage: React.FC = () => {
       setEmail(acc.email);
       setPassword('');
       setTimeout(() => passwordInputRef.current?.focus(), 50);
+    }
+  };
+
+  const handleForceTakeover = async () => {
+    if (!pendingTakeover) return;
+    setError('');
+    setSubmitting(true);
+    try {
+      if (pendingTakeover.type === 'password' && pendingTakeover.password !== undefined) {
+        await login(pendingTakeover.email, pendingTakeover.password, rememberAccount, true);
+      } else if (pendingTakeover.type === 'quick' && pendingTakeover.rememberToken) {
+        await quickLogin(pendingTakeover.email, pendingTakeover.rememberToken, true);
+      }
+      setPendingTakeover(null);
+      navigate('/');
+    } catch (err: any) {
+      setError(err?.message || 'Không thể tiếp quản phiên từ thiết bị cũ.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -164,6 +236,36 @@ export const AuthPage: React.FC = () => {
       {/* Right Auth Form */}
       <div className="flex-1 flex items-center justify-center p-6 sm:p-10 overflow-y-auto">
         <div className="w-full max-w-md space-y-6">
+          {/* Session Conflict / Kicked Notice */}
+          {sessionNotice && (
+            <div className="rounded-2xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
+              <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+              <div className="flex-1 leading-relaxed">{sessionNotice}</div>
+              <button
+                type="button"
+                onClick={clearSessionNotice}
+                className="text-amber-500 hover:text-amber-700 cursor-pointer shrink-0"
+                aria-label="Đóng thông báo"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+
+          {/* Master Server Account Vault Indicator */}
+          {vaultStatus && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 dark:bg-emerald-950/30 px-3.5 py-2 text-[11px] text-emerald-800 dark:text-emerald-200">
+              <span className="inline-flex items-center gap-1.5 font-semibold">
+                <Cloud className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                Bộ nhớ máy chủ chính • {vaultStatus.total_accounts} tài khoản
+                {vaultStatus.cloud_sync_enabled ? ' (Cloud Sync bật)' : ''}
+              </span>
+              <span className="inline-flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-300">
+                <ShieldCheck className="h-3.5 w-3.5" /> Chống đa thiết bị
+              </span>
+            </div>
+          )}
+
           {/* Remembered Accounts Shelf */}
           {rememberedAccounts.length > 0 && (
             <div className="rounded-2xl border border-indigo-200/80 dark:border-indigo-800/60 bg-indigo-50/60 dark:bg-indigo-950/25 p-4 space-y-3">
@@ -291,8 +393,30 @@ export const AuthPage: React.FC = () => {
           </div>
 
           {error && (
-            <div className="rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
-              {error}
+            <div className="rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 px-4 py-3 text-sm text-rose-700 dark:text-rose-300 space-y-3">
+              <div>{error}</div>
+              {pendingTakeover && (
+                <div className="pt-2 border-t border-rose-200/80 dark:border-rose-800/80 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={handleForceTakeover}
+                    className="rounded-lg bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 text-xs font-bold cursor-pointer disabled:opacity-60"
+                  >
+                    Khóa máy cũ ({pendingTakeover.activeDevice?.device_label || 'Thiết bị khác'}) & Đăng nhập máy này
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPendingTakeover(null);
+                      setError('');
+                    }}
+                    className="rounded-lg border border-rose-300 dark:border-rose-700 px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                  >
+                    Hủy
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
@@ -315,14 +439,14 @@ export const AuthPage: React.FC = () => {
 
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                Địa chỉ Email
+                {mode === 'login' ? 'Email hoặc Tên đăng nhập' : 'Địa chỉ Email'}
               </label>
               <input
-                type="email"
+                type={mode === 'login' ? 'text' : 'email'}
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="sinhvien@triethocmaster.vn"
+                placeholder={mode === 'login' ? 'sinhvien@triethocmaster.vn hoặc tên đăng nhập' : 'sinhvien@triethocmaster.vn'}
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
               />
             </div>
@@ -393,6 +517,14 @@ export const AuthPage: React.FC = () => {
                 </div>
               </button>
             </div>
+
+            <Link
+              to="/admin-users"
+              className="mt-2 flex items-center justify-center gap-2 rounded-xl border border-violet-200 dark:border-violet-800/80 bg-violet-50/70 dark:bg-violet-950/30 hover:bg-violet-100/80 dark:hover:bg-violet-900/40 px-3.5 py-2.5 text-xs font-bold text-violet-700 dark:text-violet-300 transition"
+            >
+              <Users className="h-4 w-4" />
+              Mở Giao diện Quản lý Người dùng riêng
+            </Link>
           </div>
         </div>
       </div>

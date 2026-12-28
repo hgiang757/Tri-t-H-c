@@ -21,6 +21,7 @@ import {
   Zap,
   Volume2,
   VolumeX,
+  Users,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { isSoundEnabled, setSoundEnabled, playSelectSound } from '../lib/soundEffects';
@@ -148,6 +149,26 @@ export const Layout: React.FC = () => {
             </NavLink>
           );
         })}
+
+        {user?.role === 'admin' && (
+          <NavLink
+            to="/admin-users"
+            onClick={() => setMobileOpen(false)}
+            className={({ isActive }) =>
+              `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
+                isActive
+                  ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/25'
+                  : 'text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/40'
+              }`
+            }
+          >
+            <Users className="h-[18px] w-[18px] shrink-0" />
+            <span className="truncate">Quản lý người dùng</span>
+            <span className="ml-auto rounded-full bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-violet-600 dark:text-violet-300">
+              Riêng
+            </span>
+          </NavLink>
+        )}
       </nav>
 
       {/* Footer User & Theme Controls */}

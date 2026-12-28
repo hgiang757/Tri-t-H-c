@@ -13,6 +13,7 @@ import { AiTutorPage } from './pages/AiTutorPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { QuestionBankPage } from './pages/QuestionBankPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { UserManagementPortalPage } from './pages/UserManagementPortalPage';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, loading } = useAuth();
@@ -33,6 +34,7 @@ export const App: React.FC = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/auth" element={<AuthPage />} />
+          <Route path="/admin-users" element={<UserManagementPortalPage />} />
           <Route
             path="/"
             element={

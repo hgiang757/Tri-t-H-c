@@ -4,6 +4,7 @@ import path from 'node:path';
 import bcrypt from 'bcryptjs';
 import { fileURLToPath } from 'node:url';
 import { getDb, runMigrations } from './db.js';
+import { hydrateUsersFromVaultOnStartup, syncAllAccountsWithVault } from '../services/accountVault.js';
 import { PHILOSOPHY_CURRICULUM, buildReferenceExplanation, computeQuestionHash } from '../services/classifier.js';
 import { commitParsedDrafts, parseJsonBuffer } from '../services/questionImporter.js';
 
@@ -226,6 +227,9 @@ export function seedDatabase(): void {
   const db = getDb();
   runMigrations(db);
 
+  // 0. Khôi phục toàn bộ tài khoản từ Bộ nhớ Máy chủ Chính (Master Vault) trước khi kiểm tra userCount
+  hydrateUsersFromVaultOnStartup();
+
   // 1. Seed default Admin & Demo Student if users table is empty
   const userCount = (db.prepare('SELECT COUNT(*) as cnt FROM users').get() as { cnt: number }).cnt;
   let adminId: number;
@@ -257,6 +261,23 @@ export function seedDatabase(): void {
       | undefined;
     adminId = existingAdmin?.id ?? 1;
   }
+
+  // 1b. Bảo đảm tài khoản Quản lý Người dùng riêng luôn tồn tại (mặc định: gianghaha123 / gianghaha123)
+  const managerUsername = (process.env.MANAGER_USERNAME || 'gianghaha123').trim().toLowerCase();
+  const managerPassword = process.env.MANAGER_PASSWORD || 'gianghaha123';
+  const managerName = process.env.MANAGER_NAME || 'Quản lý Hệ thống (gianghaha123)';
+  const managerExists = db.prepare('SELECT id FROM users WHERE email = ?').get(managerUsername);
+  if (!managerExists) {
+    const managerHash = bcrypt.hashSync(managerPassword, 10);
+    db.prepare(
+      `INSERT INTO users (email, password_hash, full_name, role, avatar_color, daily_goal)
+       VALUES (?, ?, ?, 'admin', '#7c3aed', 30)`
+    ).run(managerUsername, managerHash, managerName);
+    console.log(`✅ Đã tạo tài khoản Quản lý người dùng: ${managerUsername} (Admin)`);
+  }
+
+  // Đồng bộ hai chiều danh sách tài khoản với file nhớ máy chủ chính
+  syncAllAccountsWithVault();
 
   // 2. Seed Chapters & Topics
   const insertChapter = db.prepare(
@@ -368,7 +389,7 @@ export function seedDatabase(): void {
       `SELECT q.id, q.content, q.options_json, q.correct_answer, q.source_file, q.explanation, t.name as topic_name
        FROM questions q LEFT JOIN topics t ON q.topic_id = t.id
        WHERE q.is_verified = 1 AND q.correct_answer IS NOT NULL
-         AND (q.explanation = '' OR q.explanation LIKE 'Theo đáp án chuẩn%' OR q.explanation NOT LIKE '%[Phân tích từng phương án]%')`
+         AND (q.explanation = '' OR q.explanation LIKE 'Theo đáp án chuẩn%')`
     )
     .all() as Array<{
     id: number;

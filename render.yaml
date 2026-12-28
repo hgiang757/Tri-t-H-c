@@ -12,8 +12,12 @@ services:
         value: 4000
       - key: JWT_SECRET
         generateValue: true
+      - key: VAULT_SECRET
+        generateValue: true
       - key: DATABASE_PATH
         value: /app/data/philosophy_master.db
+      - key: MASTER_ACCOUNTS_PATH
+        value: /app/data/master_accounts_vault.json
       - key: ADMIN_EMAIL
         value: admin@triethocmaster.vn
       - key: ADMIN_PASSWORD
@@ -22,6 +26,11 @@ services:
         value: ""
       - key: GEMINI_MODEL
         value: gemini-2.5-flash
+      # Tùy chọn Cloud Sync miễn phí trên Render Free (dán trực tiếp trong Render Environment Variables):
+      - key: CLOUD_SYNC_GIST_ID
+        sync: false
+      - key: CLOUD_SYNC_GITHUB_TOKEN
+        sync: false
     # Lưu ý: Nếu nâng cấp gói Render Starter ($7/tháng), bỏ dấu # ở dưới để lưu vĩnh viễn DB khi redeploy:
     # disk:
     #   name: triet-hoc-master-db

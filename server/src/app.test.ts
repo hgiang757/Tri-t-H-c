@@ -9,6 +9,11 @@ import { DatabaseSync } from 'node:sqlite';
 import { createApp } from './app.js';
 import { resetDbForTest, getDb } from './db/db.js';
 import { PHILOSOPHY_CURRICULUM } from './services/classifier.js';
+import {
+  resetVaultForTest,
+  getMasterVaultPath,
+  hydrateUsersFromVaultOnStartup,
+} from './services/accountVault.js';
 
 function seedTestCurriculum(db: DatabaseSync) {
   const insCh = db.prepare('INSERT OR IGNORE INTO chapters (code, title, description, sort_order) VALUES (?, ?, ?, ?)');
@@ -33,6 +38,7 @@ describe('Triết Học Master — Full-Stack API & Core Logic Verification', ()
   beforeAll(() => {
     // Ensure GEMINI_API_KEY is unset during fallback testing
     delete process.env.GEMINI_API_KEY;
+    resetVaultForTest();
     const db = resetDbForTest(':memory:');
     seedTestCurriculum(db);
 
@@ -560,8 +566,8 @@ D. Không liên quan đến cái cũ`;
         )
         .get() as any;
       expect(stats.official_total).toBeGreaterThanOrEqual(1300);
-      expect(stats.official_verified).toBeGreaterThanOrEqual(440);
-      expect(stats.official_unverified).toBeGreaterThanOrEqual(860);
+      expect(stats.official_verified).toBeGreaterThanOrEqual(1000);
+      expect(stats.official_unverified).toBe(stats.official_total - stats.official_verified);
       expect(stats.sample_total).toBeGreaterThanOrEqual(5);
 
       // Ensure ZERO unverified questions have a silently guessed correct_answer
@@ -597,7 +603,248 @@ D. Không liên quan đến cái cũ`;
     expect(detailCh2.user_choice_analysis).toContain('Bước nhảy');
   });
 
+  it('11. Master Server Account Vault persists accounts across DB deletion/reset and restores on login', async () => {
+    const freshDb = resetDbForTest(':memory:');
+    seedTestCurriculum(freshDb);
+    resetVaultForTest();
+
+    const regRes = await request(app)
+      .post('/api/auth/register')
+      .set('X-Device-Id', 'dev-laptop-alpha')
+      .send({
+        email: 'vault.user@triethoc.vn',
+        password: 'VaultPassword123',
+        full_name: 'Trần Đám Mây',
+      });
+    expect(regRes.status).toBe(201);
+
+    const vaultPath = getMasterVaultPath();
+    expect(fs.existsSync(vaultPath)).toBe(true);
+    const vaultRaw = fs.readFileSync(vaultPath, 'utf8');
+    expect(vaultRaw).toContain('vault.user@triethoc.vn');
+
+    const statusRes = await request(app).get('/api/auth/vault-status');
+    expect(statusRes.status).toBe(200);
+    expect(statusRes.body.hmac_valid).toBe(true);
+    expect(statusRes.body.total_accounts).toBeGreaterThanOrEqual(1);
+
+    // Simulate another server node / ephemeral restart where local SQLite lost the user record
+    const db = getDb();
+    db.prepare("DELETE FROM users WHERE email = 'vault.user@triethoc.vn'").run();
+    const gone = db.prepare("SELECT id FROM users WHERE email = 'vault.user@triethoc.vn'").get();
+    expect(gone).toBeUndefined();
+
+    // Login from another device hydrates automatically from Master Vault
+    const loginRes = await request(app)
+      .post('/api/auth/login')
+      .set('X-Device-Id', 'dev-phone-beta')
+      .send({
+        email: 'vault.user@triethoc.vn',
+        password: 'VaultPassword123',
+        force_takeover: true,
+      });
+    expect(loginRes.status).toBe(200);
+    expect(loginRes.body.user.email).toBe('vault.user@triethoc.vn');
+    expect(loginRes.body.user.full_name).toBe('Trần Đám Mây');
+
+    // Direct startup hydration test
+    db.prepare("DELETE FROM users WHERE email = 'vault.user@triethoc.vn'").run();
+    hydrateUsersFromVaultOnStartup();
+    const restored = db.prepare("SELECT email, full_name FROM users WHERE email = 'vault.user@triethoc.vn'").get() as any;
+    expect(restored?.full_name).toBe('Trần Đám Mây');
+  });
+
+  it('12. Anti-Multi-Device Protection blocks cloned tokens, rejects concurrent logins without takeover, and kicks old session', async () => {
+    const devA = 'dev-browser-one-111';
+    const devB = 'dev-browser-two-222';
+    const devC = 'dev-browser-three-333';
+
+    const reg = await request(app)
+      .post('/api/auth/register')
+      .set('X-Device-Id', devA)
+      .send({
+        email: 'single.device@triethoc.vn',
+        password: 'DeviceLock123',
+        full_name: 'Phạm Đơn Thiết Bị',
+      });
+    expect(reg.status).toBe(201);
+    const tokenA = reg.body.token;
+
+    // Cloned tokenA used from Device B -> immediately blocked with DEVICE_MISMATCH
+    const clonedOnB = await request(app)
+      .get('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenA}`)
+      .set('X-Device-Id', devB);
+    expect(clonedOnB.status).toBe(401);
+    expect(clonedOnB.body.code).toBe('DEVICE_MISMATCH');
+
+    // Cloned tokenA stripped of X-Device-Id -> immediately blocked
+    const strippedHeader = await request(app)
+      .get('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenA}`);
+    expect(strippedHeader.status).toBe(401);
+    expect(strippedHeader.body.code).toBe('DEVICE_MISMATCH');
+
+    // Device B login attempt while Device A is active without force_takeover -> blocked 409 DEVICE_IN_USE
+    const blockedB = await request(app)
+      .post('/api/auth/login')
+      .set('X-Device-Id', devB)
+      .send({
+        email: 'single.device@triethoc.vn',
+        password: 'DeviceLock123',
+      });
+    expect(blockedB.status).toBe(409);
+    expect(blockedB.body.code).toBe('DEVICE_IN_USE');
+    expect(blockedB.body.active_device?.device_label).toBeTruthy();
+
+    // Device B login WITH force_takeover -> succeeds and kicks Device A
+    const takeoverB = await request(app)
+      .post('/api/auth/login')
+      .set('X-Device-Id', devB)
+      .send({
+        email: 'single.device@triethoc.vn',
+        password: 'DeviceLock123',
+        force_takeover: true,
+      });
+    expect(takeoverB.status).toBe(200);
+    expect(takeoverB.body.session_took_over).toBe(true);
+    const tokenB = takeoverB.body.token;
+
+    // Device B works
+    const okB = await request(app)
+      .get('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenB}`)
+      .set('X-Device-Id', devB);
+    expect(okB.status).toBe(200);
+
+    // Device A old token is now kicked with SESSION_CONFLICT_KICKED
+    const kickedA = await request(app)
+      .get('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenA}`)
+      .set('X-Device-Id', devA);
+    expect(kickedA.status).toBe(401);
+    expect(kickedA.body.code).toBe('SESSION_CONFLICT_KICKED');
+
+    // Revoke other sessions upgrades token on Device B and invalidates old tokenB
+    const revokeRes = await request(app)
+      .post('/api/auth/revoke-other-sessions')
+      .set('Authorization', `Bearer ${tokenB}`)
+      .set('X-Device-Id', devB);
+    expect(revokeRes.status).toBe(200);
+    const refreshedTokenB = revokeRes.body.token;
+
+    const staleB = await request(app)
+      .get('/api/auth/me')
+      .set('Authorization', `Bearer ${tokenB}`)
+      .set('X-Device-Id', devB);
+    expect(staleB.status).toBe(401);
+
+    const validRefreshedB = await request(app)
+      .get('/api/auth/me')
+      .set('Authorization', `Bearer ${refreshedTokenB}`)
+      .set('X-Device-Id', devB);
+    expect(validRefreshedB.status).toBe(200);
+
+    // Logout on Device B releases lock cleanly so Device C logs in without conflict
+    const logoutRes = await request(app)
+      .post('/api/auth/logout')
+      .set('Authorization', `Bearer ${refreshedTokenB}`)
+      .set('X-Device-Id', devB);
+    expect(logoutRes.status).toBe(200);
+
+    const cleanC = await request(app)
+      .post('/api/auth/login')
+      .set('X-Device-Id', devC)
+      .send({
+        email: 'single.device@triethoc.vn',
+        password: 'DeviceLock123',
+      });
+    expect(cleanC.status).toBe(200);
+  });
+
+  it('13. Dedicated Manager Account (gianghaha123) login & User Management CRUD (create, edit, reset password, delete from DB & Vault)', async () => {
+    const db = getDb();
+    const mgrHash = bcrypt.hashSync('gianghaha123', 10);
+    db.prepare(
+      `INSERT OR IGNORE INTO users (email, password_hash, full_name, role, avatar_color, daily_goal)
+       VALUES ('gianghaha123', ?, 'Quản lý Hệ thống (gianghaha123)', 'admin', '#7c3aed', 30)`
+    ).run(mgrHash);
+
+    const mgrLogin = await request(app)
+      .post('/api/auth/login')
+      .set('X-Device-Id', 'dev-mgr-portal-1')
+      .send({
+        email: 'gianghaha123',
+        password: 'gianghaha123',
+      });
+    expect(mgrLogin.status).toBe(200);
+    expect(mgrLogin.body.user.role).toBe('admin');
+    const mgrToken = mgrLogin.body.token;
+
+    // Create new user (with username without @)
+    const createRes = await request(app)
+      .post('/api/auth/users')
+      .set('Authorization', `Bearer ${mgrToken}`)
+      .set('X-Device-Id', 'dev-mgr-portal-1')
+      .send({
+        email: 'hocvien_moi',
+        full_name: 'Học Viên Mới',
+        password: 'UserPass123',
+        role: 'student',
+        daily_goal: 25,
+      });
+    expect(createRes.status).toBe(201);
+    const createdId = createRes.body.user.id;
+    expect(createRes.body.user.email).toBe('hocvien_moi');
+
+    // Edit user
+    const editRes = await request(app)
+      .patch(`/api/auth/users/${createdId}`)
+      .set('Authorization', `Bearer ${mgrToken}`)
+      .set('X-Device-Id', 'dev-mgr-portal-1')
+      .send({ full_name: 'Học Viên Đã Sửa', role: 'admin', daily_goal: 40 });
+    expect(editRes.status).toBe(200);
+    expect(editRes.body.user.full_name).toBe('Học Viên Đã Sửa');
+    expect(editRes.body.user.role).toBe('admin');
+
+    // Reset password and verify login with new password
+    const resetRes = await request(app)
+      .post(`/api/auth/users/${createdId}/reset-password`)
+      .set('Authorization', `Bearer ${mgrToken}`)
+      .set('X-Device-Id', 'dev-mgr-portal-1')
+      .send({ new_password: 'ResetPass456', revoke_sessions: true });
+    expect(resetRes.status).toBe(200);
+
+    const newUserLogin = await request(app)
+      .post('/api/auth/login')
+      .set('X-Device-Id', 'dev-user-fresh-1')
+      .send({ email: 'hocvien_moi', password: 'ResetPass456' });
+    expect(newUserLogin.status).toBe(200);
+
+    // Delete user & confirm removed from both SQLite and Master Vault (no zombie restore)
+    const delRes = await request(app)
+      .delete(`/api/auth/users/${createdId}`)
+      .set('Authorization', `Bearer ${mgrToken}`)
+      .set('X-Device-Id', 'dev-mgr-portal-1');
+    expect(delRes.status).toBe(200);
+
+    const vaultContent = fs.readFileSync(getMasterVaultPath(), 'utf8');
+    expect(vaultContent).not.toContain('hocvien_moi');
+
+    hydrateUsersFromVaultOnStartup();
+    const shouldBeGone = db.prepare("SELECT id FROM users WHERE email = 'hocvien_moi'").get();
+    expect(shouldBeGone).toBeUndefined();
+  });
+
   afterAll(() => {
+    const testVault = getMasterVaultPath();
+    try {
+      if (fs.existsSync(testVault)) fs.unlinkSync(testVault);
+      if (fs.existsSync(`${testVault}.lock`)) fs.unlinkSync(`${testVault}.lock`);
+    } catch {
+      // ignore
+    }
+    resetVaultForTest(null);
     try {
       getDb().close();
     } catch {

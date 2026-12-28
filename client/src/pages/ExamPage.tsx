@@ -35,15 +35,21 @@ export const ExamPage: React.FC = () => {
   const [history, setHistory] = useState<any[]>([]);
 
   // Config state
-  const [questionCount, setQuestionCount] = useState<number>(cached?.questionCount ?? 20);
-  const [timeMinutes, setTimeMinutes] = useState<number>(cached?.timeMinutes ?? 20);
+  const [questionCount, setQuestionCount] = useState<number>(
+    [20, 30, 50].includes(cached?.questionCount) ? cached.questionCount : 20
+  );
+  const [timeMinutes, setTimeMinutes] = useState<number>(cached?.timeMinutes ?? 15);
   const [chapterId, setChapterId] = useState<string>(searchParams.get('chapter_id') || cached?.chapterId || '');
   const [difficulty, setDifficulty] = useState<'all' | 'easy' | 'medium' | 'hard'>(cached?.difficulty || 'all');
   const [origin, setOrigin] = useState<'official' | 'sample' | 'all'>(cached?.origin || 'official');
   const [shuffleOptions, setShuffleOptions] = useState<boolean>(cached?.shuffleOptions ?? true);
 
   // Active exam state (automatically restored across page switches & refreshes)
-  const [stage, setStage] = useState<'setup' | 'running' | 'result'>(cached?.stage || 'setup');
+  const [stage, setStage] = useState<'setup' | 'running' | 'result'>(
+    cached?.stage === 'running' && (!Array.isArray(cached?.questions) || cached.questions.length === 0)
+      ? 'setup'
+      : cached?.stage || 'setup'
+  );
   const [examMeta, setExamMeta] = useState<any>(cached?.examMeta || null);
   const [questions, setQuestions] = useState<any[]>(cached?.questions || []);
   const [currentIdx, setCurrentIdx] = useState<number>(cached?.currentIdx || 0);
@@ -215,22 +221,22 @@ export const ExamPage: React.FC = () => {
                 <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
                   Số lượng câu hỏi
                 </label>
-                <div className="grid grid-cols-6 gap-1.5">
-                  {[5, 10, 20, 30, 40, 60].map((n) => (
+                <div className="grid grid-cols-3 gap-2">
+                  {[20, 30, 50].map((n) => (
                     <button
                       key={n}
                       type="button"
                       onClick={() => {
                         setQuestionCount(n);
-                        setTimeMinutes(Math.max(5, Math.round(n * 0.75)));
+                        setTimeMinutes(Math.max(15, Math.round(n * 0.75)));
                       }}
-                      className={`rounded-xl py-2 text-xs font-bold border transition cursor-pointer ${
+                      className={`rounded-xl py-2.5 text-xs font-bold border transition cursor-pointer ${
                         questionCount === n
-                          ? 'bg-indigo-600 text-white border-indigo-600'
+                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
                           : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-indigo-400'
                       }`}
                     >
-                      {n} câu
+                      Bộ {n} câu
                     </button>
                   ))}
                 </div>
