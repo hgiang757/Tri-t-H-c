@@ -56,12 +56,17 @@ export const Layout: React.FC = () => {
     navigate('/auth');
   };
 
-  const initials = (user?.full_name || 'U')
-    .split(' ')
-    .slice(-2)
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase();
+  const initials = (
+    (user?.full_name || 'U')
+      .replace(/\([^)]*\)/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(-2)
+      .map((w) => w[0])
+      .join('')
+      .toUpperCase() || 'U'
+  );
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800">

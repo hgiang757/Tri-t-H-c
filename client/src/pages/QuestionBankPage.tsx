@@ -14,9 +14,11 @@ import {
   ChevronLeft,
   ChevronRight,
   ShieldAlert,
+  BookOpen,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import ExplanationCard from '../components/ExplanationCard';
 
 export const QuestionBankPage: React.FC = () => {
   const { user } = useAuth();
@@ -51,6 +53,7 @@ export const QuestionBankPage: React.FC = () => {
   // Add/Edit Modal state
   const [editingQ, setEditingQ] = useState<any | null>(null);
   const [isCreateModal, setIsCreateModal] = useState(false);
+  const [expandedExplanations, setExpandedExplanations] = useState<Record<number, boolean>>({});
 
   const loadQuestions = useCallback(async () => {
     setLoading(true);
@@ -497,6 +500,32 @@ export const QuestionBankPage: React.FC = () => {
                           <strong>{o.key}.</strong> {o.text}
                         </div>
                       ))}
+                    </div>
+                  )}
+
+                  {q.is_verified && (q.explanation_detail || q.explanation) && (
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedExplanations((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
+                        }
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" />
+                        {expandedExplanations[q.id] ? 'Thu gọn giải thích giáo trình' : 'Xem giải thích chuẩn Giáo trình'}
+                      </button>
+
+                      {expandedExplanations[q.id] && (
+                        <div className="mt-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/70 p-3.5">
+                          <ExplanationCard
+                            detail={q.explanation_detail}
+                            fallbackText={q.explanation}
+                            isCorrect
+                            compact
+                          />
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

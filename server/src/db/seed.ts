@@ -4,7 +4,7 @@ import path from 'node:path';
 import bcrypt from 'bcryptjs';
 import { fileURLToPath } from 'node:url';
 import { getDb, runMigrations } from './db.js';
-import { PHILOSOPHY_CURRICULUM } from '../services/classifier.js';
+import { PHILOSOPHY_CURRICULUM, buildReferenceExplanation, computeQuestionHash } from '../services/classifier.js';
 import { commitParsedDrafts, parseJsonBuffer } from '../services/questionImporter.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -360,6 +360,46 @@ export function seedDatabase(): void {
       );
     }
     console.log(`🃏 Đã khởi tạo ${CORE_CONCEPT_FLASHCARDS.length + verifiedQs.length} thẻ ghi nhớ (Flashcards).`);
+  }
+
+  // 6. Upgrade any old boilerplate or stale explanations in verified questions cleanly
+  const staleRows = db
+    .prepare(
+      `SELECT q.id, q.content, q.options_json, q.correct_answer, q.source_file, q.explanation, t.name as topic_name
+       FROM questions q LEFT JOIN topics t ON q.topic_id = t.id
+       WHERE q.is_verified = 1 AND q.correct_answer IS NOT NULL
+         AND (q.explanation = '' OR q.explanation LIKE 'Theo đáp án chuẩn%' OR q.explanation NOT LIKE '%[Phân tích từng phương án]%')`
+    )
+    .all() as Array<{
+    id: number;
+    content: string;
+    options_json: string;
+    correct_answer: string;
+    source_file: string;
+    explanation: string;
+    topic_name: string | null;
+  }>;
+
+  if (staleRows.length > 0) {
+    const updExp = db.prepare('UPDATE questions SET explanation = ?, options_json = ?, content = ?, content_hash = ? WHERE id = ?');
+    for (const r of staleRows) {
+      let opts = JSON.parse(r.options_json || '[]') as Array<{ key: string; text: string }>;
+      let content = r.content;
+      if (opts.length >= 2 && opts[0].key === 'A' && opts[1].key === 'A') {
+        const tail = opts.shift()!.text;
+        content = `${content} ${tail}`.replace(/\s+/g, ' ').trim();
+      }
+      const richExp = buildReferenceExplanation(
+        content,
+        opts,
+        r.correct_answer,
+        r.topic_name || 'Triết học Mác - Lênin',
+        r.source_file
+      );
+      const hash = computeQuestionHash(content, opts);
+      updExp.run(richExp, JSON.stringify(opts), content, hash, r.id);
+    }
+    console.log(`📝 Đã cập nhật giải thích chuẩn Giáo trình cho ${staleRows.length} câu hỏi đã xác minh.`);
   }
 }
 

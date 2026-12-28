@@ -5,6 +5,7 @@ import { getDb } from '../db/db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { parseUploadedFile, commitParsedDrafts } from '../services/questionImporter.js';
 import { computeQuestionHash } from '../services/classifier.js';
+import { generateDetailedExplanation } from '../services/explanationEngine.js';
 
 const router = Router();
 const upload = multer({
@@ -19,6 +20,21 @@ function formatQuestionRow(r: any) {
   } catch {
     options = [];
   }
+  const isVerified = Boolean(r.is_verified);
+  const explanationDetail =
+    isVerified && r.correct_answer
+      ? generateDetailedExplanation({
+          content: r.content,
+          options,
+          correctAnswer: r.correct_answer,
+          topicName: r.topic_name ?? null,
+          chapterTitle: r.chapter_title ?? null,
+          sourceNumber: r.source_number,
+          sourceFile: r.source_file,
+          storedExplanation: r.explanation,
+        })
+      : null;
+
   return {
     id: r.id,
     source_number: r.source_number,
@@ -34,8 +50,9 @@ function formatQuestionRow(r: any) {
     options,
     correct_answer: r.correct_answer,
     explanation: r.explanation,
+    explanation_detail: explanationDetail,
     needs_verification: Boolean(r.needs_verification),
-    is_verified: Boolean(r.is_verified),
+    is_verified: isVerified,
     is_saved: Boolean(r.is_saved),
     wrong_count: r.wrong_count ?? 0,
     attempts_count: r.attempts_count ?? 0,

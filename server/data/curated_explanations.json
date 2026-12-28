@@ -1,0 +1,689 @@
+[
+  {
+    "match": "ra đời vào những năm nào của thế kỷ xix",
+    "unit_id": "ch1_ra_doi_mac_lenin",
+    "why_correct": "Chủ nghĩa Mác nói chung và Triết học Mác nói riêng ra đời vào những năm 40 của thế kỷ XIX (từ 1844–1848, đỉnh cao là tác phẩm Tuyên ngôn của Đảng Cộng sản năm 1848) trong bối cảnh chủ nghĩa tư bản Tây Âu phát triển mạnh và giai cấp công nhân bước lên vũ đài lịch sử.",
+    "option_keywords": {
+      "40 của thế kỷ": "Đúng: Đánh dấu từ Bản thảo kinh tế - triết học 1844, Hệ tư tưởng Đức 1845 đến Tuyên ngôn của Đảng Cộng sản 2/1848.",
+      "20 của thế kỷ": "Sai: Thập niên 1820 là giai đoạn C.Mác và Ph.Ăngghen mới sinh (1818 và 1820), chưa hình thành học thuyết.",
+      "60 của thế kỷ": "Sai: Những năm 1860 là giai đoạn C.Mác hoàn thiện Bộ Tư bản (tập I xuất bản 1867), học thuyết đã ra đời trước đó.",
+      "90 của thế kỷ": "Sai: Cuối thế kỷ XIX là giai đoạn V.I.Lênin bảo vệ và phát triển chủ nghĩa Mác trong thời đại mới."
+    },
+    "exam_tip": "Triết học Mác ra đời vào những năm 40 (giữa) thế kỷ XIX — mốc son là tháng 2/1848."
+  },
+  {
+    "match": "phức hợp những cảm giác",
+    "unit_id": "ch1_cndt_nhi_nguyen",
+    "why_correct": "Quan niệm coi mọi sự vật hiện tượng chỉ là 'phức hợp những cảm giác' của chủ thể nhận thức (gắn với G.Béccơli, E.Makhơ) tuyệt đối hóa ý thức cá nhân con người → lập trường Chủ nghĩa duy tâm chủ quan.",
+    "option_keywords": {
+      "duy tâm chủ quan": "Đúng: Thừa nhận tính thứ nhất của cảm giác, ý thức cá nhân con người và phủ nhận tồn tại khách quan độc lập với cảm giác.",
+      "duy tâm khách quan": "Sai: Duy tâm khách quan coi bản nguyên là thực thể tinh thần khách quan bên ngoài con người ('Ý niệm tuyệt đối', 'Thượng đế'), không quy về cảm giác cá nhân.",
+      "duy vật": "Sai: Chủ nghĩa duy vật khẳng định vật chất tồn tại khách quan độc lập với cảm giác con người.",
+      "nhị nguyên": "Sai: Nhị nguyên luận cho rằng vật chất và ý thức tồn tại song song độc lập."
+    }
+  },
+  {
+    "match": "tồn tại nghĩa là được cảm biết|tồn tại là được tri giác|tồn tại tức là được cảm giác",
+    "unit_id": "ch1_cndt_nhi_nguyen",
+    "why_correct": "Luận điểm 'Tồn tại nghĩa là được cảm biết / được tri giác' (Esse est percipi) là tuyên ngôn nổi tiếng của Giám mục G. Béccơli (Berkeley), đại diện điển hình cho Chủ nghĩa duy tâm chủ quan.",
+    "option_keywords": {
+      "bécơli|béccơli|duy tâm chủ quan": "Đúng: G. Béccơli đồng nhất sự tồn tại của sự vật với việc nó được cảm giác, tri giác bởi chủ thể.",
+      "hium": "Sai: Đ. Hium thiên về hoài nghi luận và thuyết bất khả tri.",
+      "đêcáctơ": "Sai: R. Đêcáctơ theo nhị nguyên luận ('Tôi tư duy vậy tôi tồn tại').",
+      "cantơ": "Sai: I. Cantơ theo nhị nguyên và bất khả tri ('vật tự nó')."
+    }
+  },
+  {
+    "match": "không thể tắm hai lần trên cùng một dòng sông",
+    "unit_id": "ch1_hy_lap_co_dai",
+    "why_correct": "Câu nói bất hủ 'Không thể tắm hai lần trên cùng một dòng sông' là của Hêraclít (Hêracơlít) — nhà triết học Hy Lạp cổ đại, người được coi là thủy tổ của phép biện chứng nhờ nhận thấy mọi sự vật luôn vận động, trôi chảy không ngừng.",
+    "option_keywords": {
+      "hêraclít|hêracơlít|hê-ra-clít": "Đúng: Hêraclít khẳng định bản nguyên thế giới là lửa và vạn vật luôn vận động, biến đổi không ngừng.",
+      "đêmôcrít": "Sai: Đêmôcrít nổi tiếng với thuyết Nguyên tử (đỉnh cao duy vật chất phác cổ đại).",
+      "platôn": "Sai: Platôn là đại diện chủ nghĩa duy tâm khách quan ('Thế giới ý niệm').",
+      "talét": "Sai: Talét cho rằng bản nguyên đầu tiên của thế giới là Nước."
+    }
+  },
+  {
+    "match": "thủy tổ” của phép biện chứng|thủy tổ của phép biện chứng",
+    "unit_id": "ch1_hy_lap_co_dai",
+    "why_correct": "Hêraclít (Heraclitus) được C.Mác và Ph.Ăngghen đánh giá là 'thủy tổ' / cha đẻ của phép biện chứng tự phát cổ đại vì tư tưởng sâu sắc về sự vận động và đấu tranh của các mặt đối lập.",
+    "option_keywords": {
+      "hêraclít": "Đúng: Nhà triết học Hy Lạp cổ đại với tư tưởng biện chứng tự phát kiệt xuất.",
+      "hêghen": "Sai: Hêghen là người hoàn thiện phép biện chứng duy tâm ở Đức thế kỷ XIX, không phải thủy tổ thời cổ đại.",
+      "đêmôcrít": "Sai: Đêmôcrít tiêu biểu cho thuyết Nguyên tử về cấu tạo vật chất."
+    }
+  },
+  {
+    "match": "ngọn lửa vĩnh viễn",
+    "unit_id": "ch1_hy_lap_co_dai",
+    "why_correct": "Theo Hêraclít (Hêracơlít), vũ trụ không do thần linh tạo ra mà là 'ngọn lửa vĩnh viễn đang không ngừng bùng cháy và tàn lụi' theo quy luật (Logos) khách quan.",
+    "option_keywords": {
+      "hêracơlít|hêraclít": "Đúng: Hêraclít lấy Lửa làm bản nguyên vật chất và biểu tượng cho sự vận động không ngừng.",
+      "talét": "Sai: Talét cho rằng bản nguyên vũ trụ là Nước.",
+      "anaximen": "Sai: Anaximen cho rằng bản nguyên vũ trụ là Không khí."
+    }
+  },
+  {
+    "match": "linh hồn luôn luôn vận động sinh ra nhiệt|cư trú của linh hồn là trái tim",
+    "unit_id": "ch1_hy_lap_co_dai",
+    "why_correct": "Đêmôcrít giải thích hiện tượng tâm lý - linh hồn trên lập trường duy vật chất phác: linh hồn cũng cấu tạo từ các nguyên tử hình cầu, trơn nhẵn, luôn vận động sinh nhiệt và tập trung nhiều nhất ở trái tim.",
+    "option_keywords": {
+      "đêmôcrít": "Đúng: Đêmôcrít giải thích linh hồn bằng các nguyên tử lửa nhỏ mịn luôn vận động.",
+      "platôn": "Sai: Platôn coi linh hồn là thực thể tinh thần bất tử tách rời thể xác."
+    }
+  },
+  {
+    "match": "thế giới ý niệm có trước thế giới các sự vật cảm biết",
+    "unit_id": "ch1_hy_lap_co_dai",
+    "why_correct": "Platôn là đại diện tiêu biểu cho Chủ nghĩa duy tâm khách quan Hy Lạp cổ đại: ông cho rằng 'Thế giới ý niệm' bất biến có trước và sinh ra thế giới sự vật cảm biết chỉ là 'cái bóng' của ý niệm.",
+    "option_keywords": {
+      "platôn": "Đúng: Người sáng lập đường lối duy tâm khách quan ('Ý niệm' có trước vật chất).",
+      "arixtốt": "Sai: Arixtốt phê phán thuyết Ý niệm tách rời của Platôn.",
+      "đêmôcrít": "Sai: Đêmôcrít là đại diện đường lối duy vật (Nguyên tử)."
+    }
+  },
+  {
+    "match": "lokàyata|bốn yếu tố vật chất là đất, nước, lửa",
+    "unit_id": "ch1_an_do_co_dai",
+    "why_correct": "Lokayata (Charvaka) thuộc hệ thống không chính thống ở Ấn Độ cổ đại, mang lập trường duy vật vô thần triệt để khi cho rằng thế giới chỉ được tạo thành từ 4 yếu tố vật chất: đất, nước, lửa và không khí.",
+    "option_keywords": {
+      "lokàyata|lokayata": "Đúng: Trường phái duy vật nổi tiếng nhất Ấn Độ cổ đại, phủ nhận thần linh và kinh Vêđa.",
+      "vêdànta|vedanta": "Sai: Vêdànta thuộc hệ thống chính thống và theo chủ nghĩa duy tâm khách quan (Brahman).",
+      "sàmkhya|samkhya": "Sai: Sàmkhya cho rằng thế giới vật chất (Prakriti) thống nhất của 3 thuộc tính Sattva, Rajas, Tamas."
+    }
+  },
+  {
+    "match": "không chính thống ở aán độ|không chính thống ở ấn độ",
+    "unit_id": "ch1_an_do_co_dai",
+    "why_correct": "Ở Ấn Độ cổ đại, 3 trường phái không thừa nhận uy quyền kinh Vêđa (hệ thống không chính thống / Nastika) gồm: Lokàyata (duy vật), Đạo Jaina và Đạo Phật.",
+    "option_keywords": {
+      "lokàyata, đạo jaina, đạo phật": "Đúng: Đây đúng là 3 trường phái không chính thống nổi bật nhất Ấn Độ cổ đại.",
+      "sàmkhya": "Sai: Sàmkhya, Yoga, Vêdànta, Nyaya, Vaisêsika, Mimànsà là 6 trường phái chính thống (Astika)."
+    }
+  },
+  {
+    "match": "chính thống ở aán độ|chính thống ở ấn độ",
+    "unit_id": "ch1_an_do_co_dai",
+    "why_correct": "Hệ thống triết học chính thống (Astika — thừa nhận kinh Vêđa) ở Ấn Độ cổ đại gồm đủ 6 trường phái (Lục phái): Sàmkhya, Vêdànta, Mimànsà, Yoga, Nyaya và Vai'sêsika.",
+    "option_keywords": {
+      "sàmkhya, vêdànta": "Đúng: Đủ 6 trường phái chính thống truyền thống Ấn Độ cổ đại.",
+      "đạo phật|jaina|lokàyata": "Sai: Phật giáo, Jaina và Lokàyata thuộc hệ thống KHÔNG chính thống."
+    }
+  },
+  {
+    "match": "brahman.*atman|tồn tại tuyệt đối \\(brahman\\)",
+    "unit_id": "ch1_an_do_co_dai",
+    "why_correct": "Trường phái Vêdànta (trên cơ sở kinh Upanishad) chủ trương nhất nguyên duy tâm: Brahman (linh hồn vũ trụ tối cao) và Atman (tinh thần cá nhân thuần túy) vốn là một.",
+    "option_keywords": {
+      "vêdànta": "Đúng: Chủ trương 'Atman là Brahman', mang lập trường duy tâm khách quan.",
+      "lokàyata": "Sai: Lokàyata phủ nhận Brahman và linh hồn bất tử."
+    }
+  },
+  {
+    "match": "sattva.*rajas.*tamas",
+    "unit_id": "ch1_an_do_co_dai",
+    "why_correct": "Theo trường phái Sàmkhya (Số luận) của Ấn Độ cổ đại, vật chất đầu tiên (Prakriti) là thể thống nhất của 3 đức tính (Guna): Sattva (nhẹ, sáng), Rajas (động, kích thích) và Tamas (nặng, trì trệ).",
+    "option_keywords": {
+      "sàmkhya": "Đúng: Học thuyết về 3 Guna (Sattva - Rajas - Tamas) là đặc trưng nhận diện của phái Sàmkhya.",
+      "lokàyata": "Sai: Lokàyata chia vật chất thành 4 đại (đất, nước, lửa, khí)."
+    }
+  },
+  {
+    "match": "tứ đế|khổ đế, tập đế",
+    "unit_id": "ch1_an_do_co_dai",
+    "why_correct": "Nhân sinh quan cốt lõi của Phật giáo thể hiện qua Tứ diệu đế: Khổ đế (bản chất cuộc đời là khổ), Tập đế (nguyên nhân gây khổ là tham-sân-si/vô minh), Diệt đế (diệt khổ để đạt Niết bàn), Đạo đế (con đường Bát chính đạo diệt khổ).",
+    "exam_tip": "Nhớ đúng thứ tự 4 chân lý Phật giáo: Khổ (bệnh) → Tập (nguyên nhân bệnh) → Diệt (khỏi bệnh) → Đạo (phương thuốc)."
+  },
+  {
+    "match": "bát chính đạo",
+    "unit_id": "ch1_an_do_co_dai",
+    "why_correct": "Bát chính đạo là 8 con đường tu tập chân chính thuộc Đạo đế trong Phật giáo: Chính kiến, Chính tư duy, Chính ngữ, Chính nghiệp, Chính mệnh, Chính tinh tiến, Chính niệm, Chính định.",
+    "exam_tip": "Bát chính đạo bắt đầu bằng Chính kiến (nhận thức đúng), kết thúc bằng Chính định."
+  },
+  {
+    "match": "bản tính con người là thiện|dân vi quý|dĩ dân vi bản",
+    "unit_id": "ch1_trung_hoa_co_dai",
+    "why_correct": "Mạnh Tử (đại diện tiêu biểu Nho gia sau Khổng Tử) nổi tiếng với thuyết Tính thiện ('nhân chi sơ tính bản thiện') và tư tưởng trọng dân tiến bộ ('Dân vi quý, xã tắc thứ chi, quân vi khinh' — dĩ dân vi bản).",
+    "option_keywords": {
+      "mạnh tử": "Đúng: Mạnh Tử đề cao tính thiện bẩm sinh và đặt dân lên trên xã tắc và vua.",
+      "tuân tử": "Sai: Tuân Tử chủ trương ngược lại — 'nhân chi sơ tính bản ác'.",
+      "khổng tử": "Sai: Khổng Tử là người sáng lập Nho gia, nhấn mạnh Nhân - Lễ - Chính danh, chưa khẳng định dứt khoát tính thiện/ác như Mạnh Tử."
+    }
+  },
+  {
+    "match": "bản tính con người là ác|tính bản ác",
+    "unit_id": "ch1_trung_hoa_co_dai",
+    "why_correct": "Tuân Tử (Nho gia khuynh hướng duy vật) cho rằng 'Nhân chi sơ tính bản ác' — con người sinh ra có lòng tham ham muốn, còn điều thiện là do học tập, rèn luyện và giáo hóa bằng lễ nghĩa mà thành.",
+    "option_keywords": {
+      "tuân tử": "Đúng: Tuân Tử chủ trương 'tính bản ác', cần dùng lễ nghi và pháp luật uốn nắn con người.",
+      "mạnh tử": "Sai: Mạnh Tử chủ trương 'tính bản thiện'."
+    }
+  },
+  {
+    "match": "không thiện cũng không ác",
+    "unit_id": "ch1_trung_hoa_co_dai",
+    "why_correct": "Cao Tử (người tranh luận với Mạnh Tử thời Chiến Quốc) cho rằng bản tính con người như dòng nước không phân biệt đông tây — vốn không thiện cũng không ác, thiện hay ác hình thành về sau do môi trường giáo dục.",
+    "option_keywords": {
+      "cao tử": "Đúng: Chủ trương tính người 'vô thiện vô bất thiện'.",
+      "dương hùng": "Sai: Dương Hùng cho rằng tính người 'thiện ác hỗn hợp' (lẫn lộn).",
+      "mạnh tử": "Sai: Mạnh Tử chủ trương tính thiện."
+    }
+  },
+  {
+    "match": "thiện, ác lẫn lộn|thiện ác lẫn lộn",
+    "unit_id": "ch1_trung_hoa_co_dai",
+    "why_correct": "Dương Hùng (thời Tây Hán) cho rằng trong mỗi con người có cả mầm mống thiện và ác lẫn lộn ('thiện ác hỗn'), tu dưỡng thiện thì thành người thiện, theo ác thì thành người ác.",
+    "option_keywords": {
+      "dương hùng": "Đúng: Quan niệm tính người thiện - ác lẫn lộn.",
+      "cao tử": "Sai: Cao Tử cho rằng vốn không thiện cũng không ác."
+    }
+  },
+  {
+    "match": "lưới trời lồng lộng",
+    "unit_id": "ch1_trung_hoa_co_dai",
+    "why_correct": "Câu nói 'Lưới trời lồng lộng, thưa mà khó lọt' trích từ Đạo Đức Kinh của Lão Tử (người sáng lập Đạo gia), diễn tả tính tất yếu khách quan của Đạo — quy luật tự nhiên chi phối vạn vật.",
+    "option_keywords": {
+      "lão tử": "Đúng: Tư tưởng trong Đạo Đức Kinh của Lão Tử.",
+      "khổng tử": "Sai: Khổng Tử là người sáng lập Nho gia."
+    }
+  },
+  {
+    "match": "kiêm ái|giàu nghèo, sống chết, hoạ phúc.*hành vi con người",
+    "unit_id": "ch1_trung_hoa_co_dai",
+    "why_correct": "Mặc Tử (người sáng lập Mặc gia) phản đối thuyết Thiên mệnh của Nho gia, đề xuất học thuyết 'Kiêm ái' (yêu thương bình đẳng mọi người không phân biệt sang hèn) và khẳng định thành bại là do nỗ lực hành vi con người.",
+    "option_keywords": {
+      "mặc tử": "Đúng: Đại diện của tầng lớp tiểu thủ công nghiệp bình dân, chủ trương Kiêm ái và Phi công (chống chiến tranh xâm lược).",
+      "khổng tử|mạnh tử": "Sai: Nho gia đề cao 'ái hữu sai đẳng' (yêu thương có thứ bậc thân sơ) và tin vào Thiên mệnh."
+    }
+  },
+  {
+    "match": "dân số và của cải ít hay nhiều|trong tự nhiên không có ý chí tối cao.*tự con người tự quyết định",
+    "unit_id": "ch1_trung_hoa_co_dai",
+    "why_correct": "Hàn Phi Tử (nhà tư tưởng kiệt xuất tổng hợp Pháp gia) mang quan điểm tiến bộ phủ nhận mệnh trời tối cao, đề cao vai trò thực lực vật chất (dân số, của cải) và cho rằng con người phải thích ứng bằng pháp luật chứ không trông chờ thần linh.",
+    "option_keywords": {
+      "hàn phi tử": "Đúng: Đại biểu Pháp gia chủ trương trị nước bằng Pháp - Thế - Thuật và nhìn nhận lịch sử biến đổi theo điều kiện dân số, của cải.",
+      "lão tử": "Sai: Lão Tử chủ trương 'vô vi', thuận theo tự nhiên."
+    }
+  },
+  {
+    "match": "quy nạp khoa học",
+    "unit_id": "ch1_trung_co_can_dai",
+    "why_correct": "Phranxi Bêcơn (Francis Bacon, thế kỷ XVII) được C.Mác gọi là ông tổ của chủ nghĩa duy vật Anh và khoa học thực nghiệm hiện đại nhờ đề xuất phương pháp quy nạp khoa học mới (đi từ quan sát, thí nghiệm đến khái quát lý thuyết).",
+    "option_keywords": {
+      "bêcơn": "Đúng: Cha đẻ của phương pháp quy nạp thực nghiệm ('Tri thức là sức mạnh').",
+      "đêcáctơ": "Sai: R. Đêcáctơ nổi tiếng với phương pháp diễn dịch duy lý ('Tôi tư duy, vậy tôi tồn tại')."
+    }
+  },
+  {
+    "match": "tôi tư duy, vậy tôi tồn tại|gió xoáy",
+    "unit_id": "ch1_trung_co_can_dai",
+    "why_correct": "Rơnê Đêcáctơ (René Descartes, Pháp) vừa là tác giả luận điểm duy lý nổi tiếng 'Tôi tư duy, vậy tôi tồn tại' (Cogito, ergo sum), vừa xây dựng thuyết 'Gió xoáy' giải thích sự vận động hình thành các thiên thể.",
+    "option_keywords": {
+      "đêcáctơ": "Đúng: Nhà triết học, toán học lỗi lạc theo nhị nguyên luận (vật chất có thuộc tính quảng tính, tinh thần có thuộc tính tư duy).",
+      "bêcơn": "Sai: Ph. Bêcơn là nhà triết học duy nghiệm Anh."
+    }
+  },
+  {
+    "match": "mặt trời là trung tâm|đánh đổ thuyết trái đất là trung tâm",
+    "unit_id": "ch1_trung_co_can_dai",
+    "why_correct": "Nhà thiên văn học Ba Lan Nicôlai Côpécních (Copernicus) thế kỷ XVI đề xướng thuyết Nhật tâm (Mặt Trời làm trung tâm), lật đổ thuyết Địa tâm của Ptôlêmê tồn tại hơn 1.400 năm và mở đầu cho khoa học tự nhiên hiện đại.",
+    "option_keywords": {
+      "côpécních": "Đúng: Người khởi xướng cuộc cách mạng thiên văn học với thuyết Nhật tâm.",
+      "giordano brunô|brunô": "Sai: Brunô bảo vệ và phát triển học thuyết Côpécních đến tư tưởng vũ trụ vô tận."
+    }
+  },
+  {
+    "match": "bách khoa toàn thư pháp",
+    "unit_id": "ch1_trung_co_can_dai",
+    "why_correct": "Đơni Điđrô (Denis Diderot) là nhà triết học duy vật kiệt xuất thuộc phái Khai sáng Pháp thế kỷ XVIII, người chủ biên bộ 'Bách khoa toàn thư' tập hợp tri thức khoa học tiên tiến chống lại thần học và chế độ phong kiến.",
+    "option_keywords": {
+      "điđrô": "Đúng: Tổng biên tập và linh hồn của Bộ Bách khoa toàn thư Pháp thế kỷ XVIII."
+    }
+  },
+  {
+    "match": "hãy cho tôi vật chất, tôi sẽ chỉ cho các anh thấy",
+    "unit_id": "ch1_co_dien_duc",
+    "why_correct": "Đây là phát biểu nổi tiếng của Immanuen Cantơ (I. Kant) thời kỳ tiền phê phán (năm 1755), khi ông đưa ra giả thuyết tinh vân giải thích nguồn gốc tự nhiên của hệ Mặt Trời bằng lực hấp dẫn và đẩy của vật chất.",
+    "option_keywords": {
+      "cantơ|kant": "Đúng: Cantơ đã 'đục thủng một lỗ hổng đầu tiên' vào thế giới quan siêu hình bất biến bằng giả thuyết hình thành hệ Mặt Trời từ tinh vân vật chất."
+    }
+  },
+  {
+    "match": "bản tính con người là tình yêu|chúng ta sẽ không thể là con người nếu không biết yêu",
+    "unit_id": "ch1_co_dien_duc",
+    "why_correct": "Lútvích Phoiơbắc (Ludwig Feuerbach) đứng trên lập trường Chủ nghĩa duy vật nhân bản, xem nhẹ cơ sở kinh tế - thực tiễn xã hội nên đề cao tôn giáo mới của 'tình yêu' và cho rằng 'Bản tính con người là tình yêu'.",
+    "option_keywords": {
+      "phoiơbắc": "Đúng: Đại diện cuối cùng của Triết học cổ điển Đức trước C.Mác; duy vật về tự nhiên nhưng duy tâm về lịch sử vì giải thích xã hội bằng tình yêu.",
+      "hêghen": "Sai: Hêghen là nhà duy tâm khách quan, giải thích lịch sử bằng sự vận động của 'Ý niệm tuyệt đối'."
+    }
+  },
+  {
+    "match": "kết quả kế thừa trực tiếp:",
+    "unit_id": "ch1_co_dien_duc",
+    "why_correct": "Triết học Mác ra đời là sự kế thừa trực tiếp có phê phán hai đỉnh cao của Triết học cổ điển Đức: kế thừa 'hạt nhân hợp lý' (phép biện chứng) của Hêghen và chủ nghĩa duy vật của Phoiơbắc, đồng thời cải tạo trên cơ sở thực tiễn cách mạng.",
+    "option_keywords": {
+      "duy vật của phoiơbắc.*phép biện chứng của hêghen|duy vật của phơ-bách.*phép biện chứng của hê-ghen": "Đúng: Mác gạt bỏ vỏ duy tâm thần bí của Hêghen và gạt bỏ tính siêu hình của Phoiơbắc để hợp nhất thành Chủ nghĩa duy vật biện chứng.",
+      "duy vật của hê-ghen": "Sai: Đảo ngược vị trí! Hêghen theo chủ nghĩa DUY TÂM, còn Phoiơbắc mới theo chủ nghĩa DUY VẬT."
+    },
+    "exam_tip": "Nhớ đúng cặp ghép kinh điển: Duy vật (của Phoiơbắc) + Phép biện chứng (của Hêghen) → Chủ nghĩa duy vật biện chứng!"
+  },
+  {
+    "match": "thống nhất giữa thế giới động vật và thực vật|học thuyết tế bào",
+    "unit_id": "ch1_ra_doi_mac_lenin",
+    "why_correct": "Học thuyết tế bào (do Schleiden và Schwann xây dựng nửa đầu thế kỷ XIX) chứng minh mọi cơ thể động vật và thực vật đều có chung đơn vị cấu tạo là tế bào — xóa bỏ ranh giới siêu hình giữa hai giới và trở thành một trong 3 tiền đề khoa học tự nhiên của Triết học Mác.",
+    "option_keywords": {
+      "học thuyết tế bào": "Đúng: Vạch ra sự thống nhất về cấu trúc cơ thể sống giữa động vật và thực vật.",
+      "tiến hóa": "Sai: Thuyết tiến hóa của Đácuyn chứng minh sự phát triển từ loài này sang loài khác.",
+      "bảo toàn": "Sai: Định luật bảo toàn và chuyển hóa năng lượng chứng minh sự chuyển hóa giữa các hình thức vận động vật chất."
+    }
+  },
+  {
+    "match": "biểu hiện vĩ đại nhất của bước ngoặt cách mạng",
+    "unit_id": "ch1_ra_doi_mac_lenin",
+    "why_correct": "Bước ngoặt cách mạng vĩ đại nhất do C.Mác và Ph.Ăngghen thực hiện là việc sáng tạo ra Chủ nghĩa duy vật lịch sử — lần đầu tiên giải thích quy luật vận động xã hội trên lập trường duy vật triệt để, quét sạch chủ nghĩa duy tâm khỏi lĩnh vực lịch sử - xã hội.",
+    "option_keywords": {
+      "duy vật lịch sử": "Đúng: Đây là phát kiến vĩ đại nhất của C.Mác trong triết học, khắc phục hạn chế 'nửa vời' (duy vật tự nhiên nhưng duy tâm lịch sử) của toàn bộ triết học trước Mác."
+    }
+  },
+  {
+    "match": "chủ nghĩa mác-lênin gồm:",
+    "unit_id": "ch1_ra_doi_mac_lenin",
+    "why_correct": "Chủ nghĩa Mác - Lênin là một học thuyết thống nhất gồm 3 bộ phận lý luận cấu thành cơ bản: (1) Triết học Mác - Lênin, (2) Kinh tế chính trị Mác - Lênin, và (3) Chủ nghĩa xã hội khoa học.",
+    "option_keywords": {
+      "3 bộ phận": "Đúng: Triết học, Kinh tế chính trị và Chủ nghĩa xã hội khoa học tương ứng kế thừa 3 nguồn gốc lý luận Đức - Anh - Pháp."
+    }
+  },
+  {
+    "match": "cái bàn vật chất",
+    "unit_id": "ch2_dinh_nghia_vat_chat",
+    "why_correct": "Nói 'Cái bàn vật chất' là SAI (hoặc không chính xác về mặt triết học) vì đã đồng nhất phạm trù triết học 'vật chất' (khái niệm khái quát toàn bộ thực tại khách quan) với một vật thể cụ thể cảm tính ('cái bàn' là một dạng tồn tại cụ thể của vật chất, không thể gọi là bản thân phạm trù vật chất).",
+    "option_keywords": {
+      "sai": "Đúng: Vật chất với tư cách phạm trù triết học chỉ thực tại khách quan nói chung, không đồng nhất với vật thể cụ thể như cái bàn.",
+      "đúng": "Sai: Nhầm lẫn giữa cái chung khái quát (phạm trù vật chất) với một vật thể cụ thể riêng lẻ (cái bàn)."
+    },
+    "exam_tip": "Vật chất không phải là một vật thể cụ thể; cái bàn chỉ là 'một dạng tồn tại cụ thể của vật chất'."
+  },
+  {
+    "match": "tồn tại cảm tính và tồn tại không cảm tính",
+    "unit_id": "ch2_dinh_nghia_vat_chat",
+    "why_correct": "Theo định nghĩa của V.I.Lênin, vật chất là toàn bộ thực tại khách quan. Điều này bao gồm cả những dạng vật chất con người nhận biết trực tiếp qua giác quan (tồn tại cảm tính như đất, đá, cây cối) lẫn những dạng con người không cảm nhận trực tiếp được nhưng vẫn tồn tại khách quan và đo được qua khoa học (sóng điện từ, bức xạ, hạt hạ nguyên tử...).",
+    "option_keywords": {
+      "tồn tại cảm tính và tồn tại không cảm tính": "Đúng: Bao hàm đầy đủ mọi dạng thực tại khách quan, dù con người có nhìn/sờ trực tiếp được hay phải nhờ phương tiện khoa học."
+    }
+  },
+  {
+    "match": "định nghĩa vật chất bằng cách:",
+    "unit_id": "ch2_dinh_nghia_vat_chat",
+    "why_correct": "Vì 'vật chất' là phạm trù rộng nhất không có khái niệm nào rộng hơn để quy về, V.I.Lênin phải dùng phương pháp định nghĩa đặc biệt: đối lập trực tiếp phạm trù vật chất với phạm trù ý thức trên phương diện nhận thức luận (vật chất là cái có trước, quyết định và tồn tại không lệ thuộc vào ý thức).",
+    "option_keywords": {
+      "đối lập vật chất với ý thức": "Đúng: Đây là phương pháp định nghĩa đặc biệt của V.I.Lênin giúp định nghĩa vừa bao quát vừa giải quyết trọn vẹn vấn đề cơ bản của triết học."
+    }
+  },
+  {
+    "match": "khủng hoảng trong vật lý học cuối thế kỷ xix",
+    "unit_id": "ch2_dinh_nghia_vat_chat",
+    "why_correct": "Khi tia X, phóng xạ, điện tử (1895–1897) được phát hiện, nguyên tử bị chứng minh là không bất biến như quan niệm duy vật siêu hình trước đây → gây ra mâu thuẫn giữa quan niệm siêu hình về vật chất với các thành tựu khoa học tự nhiên mới (một số nhà vật lý tưởng nhầm 'vật chất tiêu tan').",
+    "option_keywords": {
+      "mâu thuẫn giữa quan niệm siêu hình về vật chất với những thành tựu mới": "Đúng: Thực chất khủng hoảng là sự sụp đổ của quan niệm siêu hình (đồng nhất vật chất với nguyên tử/khối lượng), đòi hỏi tư duy biện chứng về vật chất."
+    }
+  },
+  {
+    "match": "khi ta sống thì ý thức tồn tại, còn khi ta chết|vật chất hoá.*âm thanh, ngôn ngữ",
+    "unit_id": "ch2_ban_chat_ket_cau_y_thuc",
+    "why_correct": "Khi con người qua đời, bộ não ngừng hoạt động nên ý thức cá nhân sống mất đi; tuy nhiên tri thức, tư tưởng đã được gửi gắm và 'vật chất hóa' qua sách vở, chữ viết, âm thanh, hình ảnh, công trình văn hóa vẫn tiếp tục tồn tại khách quan cho thế hệ sau tiếp thu.",
+    "option_keywords": {
+      "vật chất hoá": "Đúng: Phản ánh bản chất xã hội và sự kế thừa lịch sử của ý thức qua các phương tiện vật chất (ngôn ngữ, văn bản, tác phẩm)."
+    }
+  },
+  {
+    "match": "chọn quan điểm đúng nhất trong các quan điểm sau đây:.*vận động, không gian, thời gian",
+    "unit_id": "ch2_van_dong_dung_im",
+    "why_correct": "Đáp án chuẩn trong tài liệu gốc của bạn đánh dấu C ('Vận động, không gian, thời gian là những phương thức tồn tại của vật chất'). Lưu ý mở rộng theo Giáo trình 2021: nói chặt chẽ nhất thì Vận động là PHƯƠNG THỨC tồn tại của vật chất, còn Không gian và Thời gian là HÌNH THỨC tồn tại của vật chất — đều gắn bó bất khả phân với vật chất.",
+    "option_keywords": {
+      "vận động, không gian, thời gian là những phương thức": "Đáp án theo tài liệu gốc: Vì tài liệu coi cả 3 thuộc tính cố hữu gắn liền sự tồn tại của vật chất."
+    },
+    "exam_tip": "Lưu ý đề thi Bộ GD&ĐT mới phân biệt tinh tế: Vận động = Phương thức tồn tại; Không gian & Thời gian = Hình thức tồn tại của vật chất."
+  },
+  {
+    "match": "phép biện chứng duy vật có nội dung hết sức phong phú, phản ánh một cách khái quát",
+    "unit_id": "ch2_nguyen_ly_mlhpb",
+    "why_correct": "Theo đáp án chuẩn được đánh dấu trong tài liệu nguồn ('Trắc nghiệm thêm.pdf' — Câu 94), phương án A ('2 nguyên lý cơ bản') được coi là phần khái quát bậc cao nhất. Tuy nhiên, theo Giáo trình Triết học Mác - Lênin (2021), toàn bộ hệ thống cấu trúc đầy đủ của Phép biện chứng duy vật bao gồm cả 2 nguyên lý, 3 quy luật cơ bản và 6 cặp phạm trù.",
+    "option_keywords": {
+      "3 quy luật cơ bản và 6 cặp phạm trù": "Trong Giáo trình 2021 đây là cấu trúc ĐẦY ĐỦ nhất của Phép biện chứng duy vật; tuy nhiên ở bộ đề gốc ('Trắc nghiệm thêm.pdf'), đáp án khóa đánh dấu A là 'khái quát nhất'.",
+      "3 quy luật cơ bản \\(": "Chưa phải đáp án gốc của bộ đề: thiếu 6 cặp phạm trù nếu xét cấu trúc đầy đủ, và rộng hơn phạm vi '2 nguyên lý khái quát nhất' mà đề gốc chọn.",
+      "nguyên lý về mối quan hệ phổ biến và nguyên lý về sự phát triển$": "Đáp án chuẩn theo bộ đề gốc: Nhấn mạnh 2 nguyên lý đóng vai trò nền tảng khái quát nhất bao trùm các quy luật và cặp phạm trù."
+    },
+    "exam_tip": "Lưu ý: Bộ đề gốc đánh dấu đáp án A (2 nguyên lý khái quát nhất); nếu thi theo đề cương trường hỏi 'nội dung đầy đủ' thì gồm 2 nguyên lý + 3 quy luật + 6 cặp phạm trù."
+  },
+  {
+    "match": "chính trị - xã hội.*vận động|chuyển động.*vật thể.*phân tử, điện tử",
+    "unit_id": "ch2_van_dong_dung_im",
+    "why_correct": "Trong 5 hình thức vận động của Ph.Ăngghen (Cơ học → Vật lý → Hóa học → Sinh học → Xã hội), sự chuyển động và tương tác của các phân tử, điện tử, hạt cơ bản, trường điện từ... thuộc hình thức Vận động vật lý.",
+    "option_keywords": {
+      "vật lý": "Đúng: Vận động của điện tử, phân tử, nhiệt, điện, hạt cơ bản thuộc Vận động vật lý.",
+      "cơ học": "Sai: Vận động cơ học là sự di chuyển vị trí của vật thể vĩ mô trong không gian.",
+      "hóa học": "Sai: Vận động hóa học là quá trình hóa hợp và phân giải các chất.",
+      "sinh học": "Sai: Vận động sinh học là quá trình trao đổi chất, biến dị, di truyền của cơ thể sống."
+    }
+  },
+  {
+    "match": "thứ tự.*thế giới quan|sắp xếp thế giới quan",
+    "unit_id": "ch1_doi_tuong_the_gioi_quan",
+    "why_correct": "Trong lịch sử phát triển nhận thức nhân loại, thế giới quan phát triển qua 3 hình thức cơ bản từ thấp đến cao: Thế giới quan huyền thoại (thần thoại cổ xưa) → Thế giới quan tôn giáo → Thế giới quan triết học (tư duy lý luận khoa học).",
+    "option_keywords": {
+      "huyền thoại.*tôn giáo.*triết học": "Đúng: Thể hiện bước tiến từ tư duy tưởng tượng cảm tính → niềm tin siêu nhiên → tư duy lý luận khái quát."
+    }
+  },
+  {
+    "match": "cơ sở trực tiếp cho sự hình thành thế giới quan",
+    "unit_id": "ch1_doi_tuong_the_gioi_quan",
+    "why_correct": "Trong cấu trúc của thế giới quan (gồm tri thức, niềm tin, lý tưởng), TRI THỨC là cơ sở trực tiếp cho sự hình thành thế giới quan (chỉ khi tri thức chuyển thành niềm tin và lý tưởng thì thế giới quan mới hình thành vững chắc).",
+    "option_keywords": {
+      "tri thức": "Đúng: Tri thức là nền tảng, cơ sở trực tiếp để hình thành thế giới quan đúng đắn."
+    }
+  },
+  {
+    "match": "nguồn gốc nhận thức của triết học là thế nào",
+    "unit_id": "ch1_nguon_goc_khai_niem",
+    "why_correct": "Triết học chỉ ra đời khi con người đã tích lũy được vốn tri thức phong phú nhất định về thế giới và quan trọng nhất là năng lực tư duy đạt tới trình độ trừu tượng hóa, khái quát hóa, hệ thống hóa các tri thức rời rạc thành lý luận chung."
+  },
+  {
+    "match": "nguồn gốc xã hội của triết học là thế nào",
+    "unit_id": "ch1_nguon_goc_khai_niem",
+    "why_correct": "Về mặt xã hội, triết học chỉ xuất hiện khi lực lượng sản xuất phát triển dẫn tới phân công lao động xã hội: tách lao động trí óc khỏi lao động chân tay, đồng thời xã hội chuyển từ công xã nguyên thủy sang chế độ chiếm hữu nô lệ — chế độ có giai cấp đầu tiên."
+  },
+  {
+    "match": "rút dây động rừng",
+    "unit_id": "ch2_nguyen_ly_mlhpb",
+    "why_correct": "Thành ngữ 'Rút dây động rừng' phản ánh sinh động Nguyên lý về mối liên hệ phổ biến: mọi sự vật, hiện tượng trong thế giới không tồn tại biệt lập mà liên hệ, tác động và kéo theo biến đổi lẫn nhau.",
+    "option_keywords": {
+      "mối liên hệ": "Đúng: Tác động vào một khâu (rút dây) sẽ làm rung chuyển hệ thống các yếu tố liên đới (động rừng)."
+    }
+  },
+  {
+    "match": "quá mù ra mưa",
+    "unit_id": "ch2_ql_luong_chat",
+    "why_correct": "Thành ngữ 'Quá mù ra mưa' phản ánh Quy luật Lượng – Chất: khi hơi nước (lượng) tích tụ dần đến giới hạn bão hòa (điểm nút) thì thực hiện bước nhảy chuyển hóa về chất thành mưa.",
+    "option_keywords": {
+      "lượng.*chất": "Đúng: Tích tụ hơi ẩm đến điểm nút sinh ra chuyển biến về chất (mưa)."
+    }
+  },
+  {
+    "match": "sinh viên a với lớp học",
+    "unit_id": "ch2_cai_rieng_cai_chung",
+    "why_correct": "Đây là câu bẫy rất hay sai! Sinh viên A là một thành viên cấu thành bên trong Lớp học, nên quan hệ giữa Sinh viên A và Lớp học là quan hệ giữa CÁI BỘ PHẬN và CÁI TOÀN THỂ (không phải Cái riêng - Cái chung, vì Lớp học là tập hợp toàn thể chứ không phải 'thuộc tính lặp lại trong mỗi sinh viên').",
+    "option_keywords": {
+      "bộ phận và cái toàn thể": "Đúng: Lớp học là chỉnh thể toàn thể được cấu thành từ nhiều bộ phận là từng sinh viên.",
+      "cái riêng và cái chung": "Sai (Bẫy phổ biến!): Quan hệ giữa 'Sinh viên A' và 'Sinh viên nói chung' mới là Cái riêng – Cái chung; còn giữa Sinh viên A và Lớp học là Bộ phận – Toàn thể!"
+    },
+    "exam_tip": "Phân biệt bẫy: Cá nhân A ↔ Sinh viên = Cái riêng ↔ Cái chung; Cá nhân A ↔ Tập thể lớp = Bộ phận ↔ Toàn thể."
+  },
+  {
+    "match": "ivan là một người",
+    "unit_id": "ch2_cai_rieng_cai_chung",
+    "why_correct": "Trong 'Bút ký triết học', V.I.Lênin lấy ví dụ 'Ivan là một người', 'Giutsoca là một con chó' để chứng minh ngay trong mệnh đề đơn giản nhất đã chứa đựng phép biện chứng của Cái riêng ('Ivan') và Cái chung ('người') — cái riêng nằm trong mối liên hệ với cái chung.",
+    "option_keywords": {
+      "cái riêng và cái chung": "Đúng: 'Ivan' là cái riêng mang cái chung là 'người'."
+    }
+  },
+  {
+    "match": "cái mới xuất hiện dưới dạng nào",
+    "unit_id": "ch2_cai_rieng_cai_chung",
+    "why_correct": "Khi mới nảy sinh, cái mới bao giờ cũng xuất hiện đơn lẻ, cá biệt dưới dạng CÁI ĐƠN NHẤT trước; sau đó nếu hợp quy luật, cái đơn nhất dần phổ biến và chuyển hóa thành cái chung.",
+    "option_keywords": {
+      "cái đơn nhất": "Đúng: Mọi cái mới hợp quy luật đều khởi đầu từ cái đơn nhất rồi phát triển thành cái chung.",
+      "cái chung": "Sai: Cái chung thường là cái đã phổ biến từ trước (có khi gắn với cái cũ cần thay thế)."
+    }
+  },
+  {
+    "match": "cái chung và cái tất nhiên|phạm trù cái chung rộng hơn phạm trù tất nhiên",
+    "unit_id": "ch2_tat_nhien_ngau_nhien",
+    "why_correct": "Phạm trù Cái chung RỘNG HƠN phạm trù Cái tất nhiên: mọi cái tất nhiên đều mang tính chung phổ biến, nhưng không phải cái chung nào cũng là tất nhiên (có những thuộc tính chung chỉ do ngẫu nhiên trùng hợp lặp lại).",
+    "option_keywords": {
+      "cái chung rộng hơn phạm trù tất nhiên": "Đúng: Tập hợp Cái tất nhiên là tập con nằm trong Cái chung (về phương diện phổ biến)."
+    }
+  },
+  {
+    "match": "thanh sắt đã nung đỏ",
+    "unit_id": "ch2_nguyen_nhan_ket_qua",
+    "why_correct": "Thanh sắt nóng (nguyên nhân) làm nước trong chậu nóng lên (kết quả); nhưng ngay sau đó nhiệt độ nước tăng lên lại làm giảm chênh lệch nhiệt và kìm hãm tốc độ tỏa nhiệt của sắt — minh họa rõ nguyên lý: Kết quả tác động trở lại nguyên nhân.",
+    "option_keywords": {
+      "kết quả ảnh hưởng trở lại đối với nguyên nhân": "Đúng: Mối liên hệ nhân - quả mang tính tác động qua lại hai chiều chứ không chỉ một chiều thụ động."
+    }
+  },
+  {
+    "match": "napôlêông|napoleong",
+    "unit_id": "ch2_tat_nhien_ngau_nhien",
+    "why_correct": "Ph.Ăngghen chỉ rõ: Nước Pháp hậu cách mạng TẤT NHIÊN đòi hỏi một nhà độc tài quân sự để ổn định trật tự tư sản; việc người đó tình cờ đúng là cá nhân Napôlêông là NGẪU NHIÊN. Điều này chứng minh cái tất nhiên luôn vạch đường đi cho mình thông qua vô số cái ngẫu nhiên.",
+    "option_keywords": {
+      "vạch đường đi cho mình thông qua vô số cái ngẫu nhiên": "Đúng: Ngẫu nhiên là hình thức biểu hiện và bổ sung cho cái tất nhiên lịch sử."
+    }
+  },
+  {
+    "match": "một nửa cái thước vào chậu nước",
+    "unit_id": "ch2_ban_chat_hien_tuong",
+    "why_correct": "Do hiện tượng khúc xạ ánh sáng, mắt ta nhìn chiếc thước bị gãy khúc trong nước dù bản chất nó vẫn thẳng — đây là ví dụ điển hình về 'giả tượng': hiện tượng phản ánh xuyên tạc, sai lệch bản chất (nhưng vẫn do bản chất + điều kiện ánh sáng tạo ra).",
+    "option_keywords": {
+      "hiện tượng phản ánh sai lệch bản chất": "Đúng: Còn gọi là giả tượng — biểu hiện sai lệch của bản chất trong một điều kiện nhất định."
+    }
+  },
+  {
+    "match": "trang trí bìa của một cuốn sách",
+    "unit_id": "ch2_noi_dung_hinh_thuc",
+    "why_correct": "Nội dung và hình thức mang tính tương đối tùy theo quan hệ xem xét: đối với cuốn sách triết học, trang trí bìa là HÌNH THỨC; nhưng xét riêng dưới góc độ nghề thiết kế mỹ thuật bìa sách thì bố cục trang trí đó lại là NỘI DUNG công việc của họa sĩ.",
+    "option_keywords": {
+      "tuỳ thuộc vào quan hệ xác định": "Đúng: Cặp Nội dung – Hình thức (giống Nguyên nhân – Kết quả) có thể chuyển hóa tùy vào hệ quy chiếu đặt ra."
+    }
+  },
+  {
+    "match": "bản chất và hiện tượng có thể chuyển hoá lẫn nhau",
+    "unit_id": "ch2_ban_chat_hien_tuong",
+    "why_correct": "KHÔNG! Khác với Nguyên nhân – Kết quả hay Nội dung – Hình thức, cặp phạm trù Bản chất và Hiện tượng KHÔNG thể chuyển hóa vị trí cho nhau dù đổi góc độ xem xét: bản chất luôn là cái bên trong, ổn định; hiện tượng luôn là biểu hiện ra bên ngoài.",
+    "option_keywords": {
+      "không": "Đúng: Bản chất chỉ có thể chuyển hóa thành bản chất khác sâu sắc hơn, chứ bản chất không bao giờ biến thành hiện tượng và ngược lại."
+    },
+    "exam_tip": "Cặp chuyển hóa được cho nhau: Cái đơn nhất ↔ Cái chung; Nguyên nhân ↔ Kết quả; Khả năng ↔ Hiện thực. Cặp KHÔNG hoán đổi vai trò: Bản chất vs Hiện tượng!"
+  },
+  {
+    "match": "truyện kiều.*lục bát",
+    "unit_id": "ch2_noi_dung_hinh_thuc",
+    "why_correct": "Thể thơ lục bát là phương thức kết cấu ngôn từ biểu đạt tư tưởng tác phẩm → thuộc phạm trù HÌNH THỨC của Truyện Kiều (còn số phận Thúy Kiều, tư tưởng nhân đạo mới là Nội dung)."
+  },
+  {
+    "match": "gieo một đồng tiền kim loại hoàn toàn đối xứng",
+    "unit_id": "ch2_kha_nang_hien_thuc",
+    "why_correct": "Với đồng xu đồng chất đối xứng hoàn toàn, xác suất xuất hiện mặt sấp hoặc ngửa (50/50) được quy định bởi chính cấu tạo vật lý bản chất bên trong của đồng xu → thuộc Khả năng tất nhiên.",
+    "option_keywords": {
+      "khả năng tất nhiên": "Đúng: Hình thành do quy luật, thuộc tính tất nhiên bên trong cấu trúc sự vật."
+    }
+  },
+  {
+    "match": "ví dụ nào dưới đây về chất là đúng",
+    "unit_id": "ch2_ql_luong_chat",
+    "why_correct": "Cả ba phương án A, B, C đều SAI vì: (A) xi măng, gạch, thép và (B) công nhân, máy móc chỉ là các YẾU TỐ cấu thành nên sự vật, không phải bản thân 'chất' của sự vật; (C) đánh giá tốt/xấu mang tính chủ quan, trong khi chất theo triết học là thuộc tính khách quan vốn có làm sự vật là chính nó.",
+    "option_keywords": {
+      "cả ba đều sai": "Đúng: A và B nhầm 'chất' với vật liệu/yếu tố cấu thành; C nhầm 'chất khách quan' với đánh giá giá trị chủ quan.",
+      "xi măng": "Sai: Xi măng, gạch, thép chỉ là các yếu tố vật chất tạo nên cái nhà, chưa phải chất (thuộc tính chỉnh thể quy định ngôi nhà là ngôi nhà).",
+      "công nhân, máy móc": "Sai: Đó là các bộ phận cấu thành xí nghiệp, chưa phải thuộc tính quy định chất chỉnh thể của xí nghiệp.",
+      "tốt, xấu": "Sai: Đánh giá tốt/xấu mang tính chủ quan theo mục đích con người, còn 'chất' trong triết học mang tính khách quan vốn có của sự vật."
+    }
+  },
+  {
+    "match": "sự phát triển là một.*giữa các mặt đối lập",
+    "unit_id": "ch2_ql_mau_thuan",
+    "why_correct": "Câu trích nổi tiếng của V.I.Lênin trong 'Bút ký triết học': 'Sự phát triển là một CUỘC ĐẤU TRANH giữa các mặt đối lập' — nhấn mạnh đấu tranh của các mặt đối lập là tuyệt đối, là động lực trực tiếp phá vỡ cái cũ tạo cái mới.",
+    "option_keywords": {
+      "cuộc đấu tranh": "Đúng: Đấu tranh giữa các mặt đối lập tạo ra xung lực giải quyết mâu thuẫn để phát triển."
+    }
+  },
+  {
+    "match": "khách quan/chủ quan.*chi phối trong toàn bộ giới tự nhiên",
+    "unit_id": "ch2_nguyen_ly_mlhpb",
+    "why_correct": "Ph.Ăngghen phân biệt hai khái niệm: Biện chứng KHÁCH QUAN là phép biện chứng vốn có của bản thân thế giới vật chất tự nhiên - xã hội; Biện chứng CHỦ QUAN (tư duy biện chứng) chỉ là sự phản ánh của biện chứng khách quan vào đầu óc con người.",
+    "option_keywords": {
+      "khách quan/chủ quan": "Đúng: Biện chứng khách quan quy định biện chứng chủ quan."
+    }
+  },
+  {
+    "match": "thuật ngụy biện",
+    "unit_id": "ch2_nguyen_ly_mlhpb",
+    "why_correct": "Thuật ngụy biện khác với Quan điểm toàn diện ở chỗ: người ngụy biện cũng kể ra nhiều mặt nhưng cố ý đánh tráo vai trò — đưa cái thứ yếu, không bản chất lên thành cái cơ bản, chủ yếu để dẫn đến kết luận sai lệch có chủ đích.",
+    "option_keywords": {
+      "đưa cái không cơ bản thành cái cơ bản": "Đúng: Đặc trưng nhận diện thuật ngụy biện (đánh tráo bản chất bằng hiện tượng vụn vặt)."
+    }
+  },
+  {
+    "match": "nếu tuyệt đối hóa lý luận, coi thường kinh nghiệm thực tiễn",
+    "unit_id": "ch2_ly_luan_nhan_thuc",
+    "why_correct": "Tuyệt đối hóa lý luận sách vở, tách rời và coi thường thực tiễn biến đổi sống động dẫn tới BỆNH GIÁO ĐIỀU (ngược lại với bệnh kinh nghiệm — tuyệt đối hóa kinh nghiệm vụn vặt, coi thường lý luận khoa học).",
+    "option_keywords": {
+      "bệnh giáo điều": "Đúng: Rập khuôn máy móc câu chữ lý luận, xa rời thực tiễn cụ thể.",
+      "bệnh kinh nghiệm": "Sai: Bệnh kinh nghiệm là coi thường lý luận, chỉ tin vào kinh nghiệm cảm tính hẹp hòi."
+    }
+  },
+  {
+    "match": "bệnh kinh nghiệm là biểu hiện|chủ nghĩa kinh nghiệm, chủ nghĩa giáo điều",
+    "unit_id": "ch2_ly_luan_nhan_thuc",
+    "why_correct": "Cả bệnh kinh nghiệm (tuyệt đối hóa kinh nghiệm, xem nhẹ lý luận) lẫn bệnh giáo điều (tuyệt đối hóa lý luận, xa rời thực tiễn) đều xuất phát từ việc vi phạm nguyên tắc thống nhất biện chứng giữa lý luận và thực tiễn.",
+    "option_keywords": {
+      "thống nhất giữa lý luận và thực tiễn|thống nhất giữa lý luận với thực tiễn": "Đúng: Lý luận và thực tiễn phải luôn gắn bó hữu cơ, kiểm chứng và bổ sung cho nhau."
+    }
+  },
+  {
+    "match": "hôm nay trời mưa nên đường ướt",
+    "unit_id": "ch2_ly_luan_nhan_thuc",
+    "why_correct": "Suy lý (Suy luận) là hình thức cao nhất của nhận thức lý tính: liên kết các phán đoán đã biết ('hôm nay trời mưa') với quy luật nhân quả để rút ra phán đoán kết luận mới ('nên đường ướt') — đặc trưng thường có quan hệ từ 'nên', 'vì vậy', 'suy ra'."
+  },
+  {
+    "match": "điện, đường, trường, trạm",
+    "unit_id": "ch3_csht_kttt",
+    "why_correct": "Đây là BẪY THI SỐ 1 MÔN TRIẾT HỌC! Trong đời sống, 'điện, đường, trường, trạm' hay được gọi là 'cơ sở hạ tầng kỹ thuật', nhưng trong Triết học Mác - Lênin, Cơ sở hạ tầng chỉ toàn bộ Quan hệ sản xuất (kinh tế). Còn điện, đường, máy móc, vật chất kỹ thuật thuộc về LỰC LƯỢNG SẢN XUẤT (tư liệu sản xuất / cơ sở vật chất - kỹ thuật).",
+    "option_keywords": {
+      "lực lượng sản xuất": "Đúng: Là các yếu tố vật chất - kỹ thuật phục vụ trực tiếp quá trình sản xuất và đời sống.",
+      "cơ sở hạ tầng": "Sai (Bẫy ngôn từ!): Cơ sở hạ tầng triết học = Toàn bộ các QUAN HỆ SẢN XUẤT, tuyệt đối KHÔNG phải đường sá, cầu cống, điện lực!",
+      "kiến trúc thượng tầng": "Sai: Kiến trúc thượng tầng là hệ thống quan điểm tư tưởng và thiết chế chính trị - pháp lý."
+    },
+    "exam_tip": "Gặp 'điện, đường, trường, trạm, cầu cống, sân bay' trong trắc nghiệm Triết học: hỏi thuộc gì → Lực lượng sản xuất; hỏi KHÔNG thuộc CSHT → chọn ngay chúng!"
+  },
+  {
+    "match": "không phải là bộ phận cấu thành cơ sở hạ tầng",
+    "unit_id": "ch3_csht_kttt",
+    "why_correct": "Trong Triết học Mác - Lênin, Cơ sở hạ tầng chỉ bao gồm các Quan hệ sản xuất (thống trị, tàn dư, mầm mống) hợp thành cơ cấu kinh tế. Đường sá, cầu cống, sân bay, bến cảng chỉ là hạ tầng vật chất - kỹ thuật (thuộc Lực lượng sản xuất), KHÔNG thuộc Cơ sở hạ tầng theo nghĩa triết học."
+  },
+  {
+    "match": "công nghiệp hóa, hiện đại hóa",
+    "unit_id": "ch3_llsx_qhsx",
+    "why_correct": "'Công nghiệp hóa, hiện đại hóa' cốt lõi là trang bị kỹ thuật công nghệ hiện đại, nâng cao trình độ người lao động và công cụ lao động → tác động trực tiếp vào LỰC LƯỢNG SẢN XUẤT.",
+    "option_keywords": {
+      "lực lượng sản xuất": "Đúng: Hiện đại hóa công cụ lao động và trình độ kỹ năng người lao động.",
+      "quan hệ sản xuất": "Sai: Kinh tế thị trường định hướng XHCN mới tác động chủ yếu vào Quan hệ sản xuất."
+    }
+  },
+  {
+    "match": "kinh tế thị trường định hướng xã hội chủ nghĩa",
+    "unit_id": "ch3_llsx_qhsx",
+    "why_correct": "Xây dựng nền kinh tế thị trường định hướng XHCN (đa dạng hóa hình thức sở hữu, cơ chế quản lý, phân phối theo lao động và hiệu quả...) nhằm thiết lập và hoàn thiện QUAN HỆ SẢN XUẤT phù hợp.",
+    "option_keywords": {
+      "quan hệ sản xuất": "Đúng: Điều chỉnh 3 mặt sở hữu, quản lý và phân phối của Quan hệ sản xuất."
+    }
+  },
+  {
+    "match": "nền kinh tế nhiều thành phần",
+    "unit_id": "ch3_llsx_qhsx",
+    "why_correct": "Do lực lượng sản xuất ở Việt Nam trong thời kỳ quá độ phát triển không đồng đều, đan xen nhiều trình độ (từ thủ công đến hiện đại), nên theo quy luật QHSX phù hợp LLSX, tất yếu phải xây dựng cơ cấu kinh tế nhiều thành phần với nhiều hình thức sở hữu."
+  },
+  {
+    "match": "nhà nước vô sản|nhà nước không nguyên nghĩa",
+    "unit_id": "ch3_nha_nuoc_cach_mang",
+    "why_correct": "V.I.Lênin gọi nhà nước chuyên chính vô sản là 'Nhà nước không nguyên nghĩa' (hay 'nửa nhà nước') vì nó không còn là bộ máy của thiểu số bóc lột dùng để trấn áp đa số nhân dân lao động như các nhà nước trước đó, mà thuộc về đại đa số nhân dân và tự tiêu vong khi hết giai cấp.",
+    "option_keywords": {
+      "nhà nước không nguyên nghĩa": "Đúng: Khái niệm kinh điển của V.I.Lênin chỉ tính chất đặc thù chưa từng có trong lịch sử của nhà nước XHCN."
+    }
+  },
+  {
+    "match": "hình thành khi xã hội đang trong hình thức nào|hình thức cộng đồng.*nhà nước được hình thành",
+    "unit_id": "ch3_dan_toc",
+    "why_correct": "Nhà nước ra đời khi chế độ công xã nguyên thủy tan rã (từ Thị tộc → Bộ lạc → bước sang hình thái Bộ tộc gắn với phân hóa giai cấp và tư hữu, trước khi hình thành Dân tộc hiện đại). Trong bộ đề chuẩn của bạn, đáp án gốc được xác định là 'Bộ tộc'."
+  },
+  {
+    "match": "thứ tự.*cộng đồng người|hình thức cộng đồng trong lịch sử",
+    "unit_id": "ch3_dan_toc",
+    "why_correct": "Lịch sử các hình thức cộng đồng người phát triển từ thấp đến cao theo trình tự cố định: Thị tộc (huyết thống hẹp) → Bộ lạc (liên minh nhiều thị tộc) → Bộ tộc (hình thành theo lãnh thổ thời chiếm hữu nô lệ/phong kiến) → Dân tộc (ổn định cao nhất)."
+  },
+  {
+    "match": "phong trào dân tộc trên thế giới có thể chia thành",
+    "unit_id": "ch3_dan_toc",
+    "why_correct": "Theo tiến trình lịch sử hiện đại, sự phát triển của phong trào dân tộc trên thế giới thường được chia thành 3 thời kỳ gắn với sự hình thành chủ nghĩa tư bản, thời kỳ đế quốc chủ nghĩa - giải phóng dân tộc thuộc địa và thời đại toàn cầu hóa ngày nay."
+  },
+  {
+    "match": "quan niệm sai về đặc trưng cơ bản của nhà nước",
+    "unit_id": "ch3_nha_nuoc_cach_mang",
+    "why_correct": "Theo Ph.Ăngghen ('Nguồn gốc của gia đình, của chế độ tư hữu và của nhà nước'), Nhà nước có đúng 3 đặc trưng phân biệt với tổ chức thị tộc: (1) Quản lý cư dân theo lãnh thổ, (2) Có hệ thống quyền lực công cộng chuyên nghiệp (quân đội, cảnh sát, nhà tù), (3) Có chế độ thu thuế khóa. 'Bảo vệ an ninh trật tự' là nhiệm vụ cụ thể chứ không phải 1 trong 3 đặc trưng bản chất học thuật mà Ph.Ăngghen nêu."
+  },
+  {
+    "match": "hình thức nhà nước.*phong kiến|kiểu nhà nước phong kiến",
+    "unit_id": "ch3_nha_nuoc_cach_mang",
+    "why_correct": "Kiểu nhà nước phong kiến tồn tại chủ yếu dưới 2 hình thức chính thể: Quân chủ phân quyền (quyền lực chia cho các lãnh chúa cát cứ, phổ biến ở Tây Âu trung cổ) và Quân chủ tập quyền (quyền lực tập trung tuyệt đối vào tay Vua, phổ biến ở phương Đông)."
+  },
+  {
+    "match": "không phải là kiểu nhà nước",
+    "unit_id": "ch3_nha_nuoc_cach_mang",
+    "why_correct": "Phân biệt 'Kiểu nhà nước' (căn cứ vào giai cấp cầm quyền & hình thái KT-XH: Chiếm hữu nô lệ, Phong kiến, Tư sản, XHCN/Vô sản) với 'Hình thức nhà nước' (cách tổ chức quyền lực: Quân chủ hay Cộng hòa). Vì vậy 'Nhà nước Cộng hòa' là một HÌNH THỨC nhà nước, không phải một KIỂU nhà nước!",
+    "exam_tip": "Kiểu nhà nước = Gắn với bản chất giai cấp (CHNL, PK, TS, XHCN). Hình thức nhà nước = Cách tổ chức (Quân chủ, Cộng hòa)."
+  },
+  {
+    "match": "thắng lợi của một trật tự xã hội mới",
+    "unit_id": "ch3_llsx_qhsx",
+    "why_correct": "V.I.Lênin khẳng định: 'Xét đến cùng, năng suất lao động là cái quan trọng nhất, chủ yếu nhất cho thắng lợi của chế độ xã hội mới' — vì chế độ tiến bộ hơn phải chứng minh khả năng tạo năng suất cao hơn chế độ cũ."
+  },
+  {
+    "match": "bệnh sùng bái cá nhân",
+    "unit_id": "ch3_con_nguoi_qcnd",
+    "why_correct": "Tuyệt đối hóa vai trò cá nhân lãnh tụ, coi lãnh tụ là siêu nhân quyết định lịch sử thay thế quần chúng nhân dân tất yếu dẫn tới 'Bệnh sùng bái cá nhân' (giáo điều, độc đoán, xem nhẹ sức mạnh nhân dân).",
+    "option_keywords": {
+      "sùng bái cá nhân": "Đúng: Sai lầm do thổi phồng vai trò vĩ nhân tách khỏi phong trào quần chúng nhân dân."
+    }
+  },
+  {
+    "match": "ý thức thẩm mỹ.*chưa phân chia thành giai cấp",
+    "unit_id": "ch3_ttxh_ytxh",
+    "why_correct": "Ý thức thẩm mỹ (cảm thụ cái đẹp qua hội họa hang động, ca múa, đồ trang sức, nghi lễ lao động) ra đời rất sớm ngay từ xã hội công xã nguyên thủy — trước khi xã hội có giai cấp và nhà nước (còn Ý thức chính trị, Ý thức pháp quyền chỉ ra đời khi xã hội có giai cấp và nhà nước).",
+    "exam_tip": "Chính trị & Pháp quyền = Chỉ xuất hiện khi CÓ GIAI CẤP & NHÀ NƯỚC. Thẩm mỹ & Đạo đức nguyên thủy = Có từ thời công xã nguyên thủy."
+  },
+  {
+    "match": "tâm lý tôn giáo",
+    "unit_id": "ch3_ttxh_ytxh",
+    "why_correct": "Toàn bộ những biểu tượng, tình cảm, tâm trạng, thói quen, niềm tin của quần chúng đối với tín ngưỡng tôn giáo ở cấp độ cảm xúc đời thường được gọi là TÂM LÝ TÔN GIÁO (khác với Hệ tư tưởng tôn giáo là hệ thống giáo lý, thần học do giới tăng lữ xây dựng)."
+  },
+  {
+    "match": "ý thức xã hội thông thường",
+    "unit_id": "ch3_ttxh_ytxh",
+    "why_correct": "Những tri thức, quan niệm nảy sinh trực tiếp từ kinh nghiệm sinh hoạt hằng ngày của nhân dân, chưa được hệ thống hóa và khái quát hóa thành học thuyết gọi là Ý THỨC XÃ HỘI THÔNG THƯỜNG (cấp độ thấp hơn so với Ý thức lý luận)."
+  },
+  {
+    "match": "tình thế cách mạng",
+    "unit_id": "ch3_nha_nuoc_cach_mang",
+    "why_correct": "Tình thế cách mạng (do V.I.Lênin tổng kết) là sự chín muồi của những điều kiện khách quan không phụ thuộc ý chí chủ quan: mâu thuẫn LLSX-QHSX gay gắt, giai cấp thống trị khủng hoảng không thể cai trị như cũ, quần chúng không muốn sống như cũ và đấu tranh sục sôi."
+  },
+  {
+    "match": "thủ lĩnh dũng cảm",
+    "unit_id": "ch3_nha_nuoc_cach_mang",
+    "why_correct": "Tình thế cách mạng là tổng hòa các điều kiện KHÁCH QUAN (khủng hoảng kinh tế - chính trị của giai cấp thống trị, nỗi khốn cùng của quần chúng tăng cao...). Việc có một thủ lĩnh dũng cảm thuộc về nhân tố CHỦ QUAN, không phải yếu tố cấu thành tình thế cách mạng khách quan."
+  },
+  {
+    "match": "tồn tại xã hội cũ mất đi.*tồn tại dai dẳng",
+    "unit_id": "ch3_ttxh_ytxh",
+    "why_correct": "Nhiều tập quán, thói quen, tư tưởng lạc hậu dù cơ sở kinh tế - xã hội sinh ra nó đã mất nhưng vẫn tồn tại dai dẳng do sức ỳ của truyền thống và bảo vệ lợi ích giai cấp cũ — đó là biểu hiện 'Ý thức xã hội thường lạc hậu hơn tồn tại xã hội'."
+  },
+  {
+    "match": "lịch sử sáng tạo ra con người trong chừng mực nào",
+    "unit_id": "ch3_con_nguoi_qcnd",
+    "why_correct": "Luận điểm biện chứng của C.Mác & Ph.Ăngghen (trong Hệ tư tưởng Đức): Con người vừa là sản phẩm của lịch sử (kế thừa điều kiện vật chất do thế hệ trước để lại), vừa là chủ thể tích cực sáng tạo ra lịch sử bằng hoạt động thực tiễn có mục đích."
+  },
+  {
+    "match": "con người bản chất là thiện, điều xấu do bị ảnh hưởng",
+    "unit_id": "ch3_con_nguoi_qcnd",
+    "why_correct": "Quan niệm cho con người vốn 'bản chất là thiện' trừu tượng cố hữu (giống Mạnh Tử / Phoiơbắc / Khai sáng) KHÔNG phải quan điểm của Triết học Mác - Lênin. C.Mác khẳng định bản chất con người không phải cái trừu tượng cố hữu bẩm sinh mà là 'tổng hòa các quan hệ xã hội' lịch sử cụ thể."
+  }
+]

@@ -14,6 +14,8 @@ export interface AuthUser {
   current_streak: number;
   longest_streak: number;
   total_study_seconds: number;
+  login_count?: number;
+  last_login_at?: string | null;
 }
 
 declare global {
@@ -49,7 +51,7 @@ function loadUser(userId: number): AuthUser | null {
   const db = getDb();
   const row = db
     .prepare(
-      `SELECT id, email, full_name, role, avatar_color, theme, daily_goal, xp, current_streak, longest_streak, total_study_seconds
+      `SELECT id, email, full_name, role, avatar_color, theme, daily_goal, xp, current_streak, longest_streak, total_study_seconds, login_count, last_login_at
        FROM users WHERE id = ?`
     )
     .get(userId) as AuthUser | undefined;

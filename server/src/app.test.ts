@@ -100,8 +100,47 @@ describe('Triết Học Master — Full-Stack API & Core Logic Verification', ()
     const relogin = await request(app).post('/api/auth/login').send({
       email: 'student.test@triethoc.vn',
       password: 'NewPassword456',
+      remember_account: true,
     });
     expect(relogin.status).toBe(200);
+    expect(relogin.body.remember_token).toBeTruthy();
+
+    // 1-click Quick Login using remembered device token (without password)
+    const quick = await request(app).post('/api/auth/quick-login').send({
+      email: 'student.test@triethoc.vn',
+      remember_token: relogin.body.remember_token,
+    });
+    expect(quick.status).toBe(200);
+    expect(quick.body.token).toBeTruthy();
+    expect(quick.body.user.login_count).toBeGreaterThanOrEqual(3);
+
+    // Personal Login History Memory
+    const histRes = await request(app)
+      .get('/api/auth/login-history')
+      .set('Authorization', `Bearer ${studentToken}`);
+    expect(histRes.status).toBe(200);
+    expect(histRes.body.my_history.length).toBeGreaterThanOrEqual(3);
+    expect(histRes.body.account_memory).toBeUndefined(); // Students don't see site-wide account memory
+
+    // Admin sees full site-wide Login Memory
+    const adminHist = await request(app)
+      .get('/api/auth/login-history')
+      .set('Authorization', `Bearer ${adminToken}`);
+    expect(adminHist.status).toBe(200);
+    expect(adminHist.body.account_memory.length).toBeGreaterThanOrEqual(2);
+    expect(adminHist.body.system_logins.length).toBeGreaterThanOrEqual(4);
+
+    // Forget remembered device revokes quick-login token
+    const forgetRes = await request(app).post('/api/auth/forget-device').send({
+      remember_token: relogin.body.remember_token,
+    });
+    expect(forgetRes.status).toBe(200);
+
+    const revokedQuick = await request(app).post('/api/auth/quick-login').send({
+      email: 'student.test@triethoc.vn',
+      remember_token: relogin.body.remember_token,
+    });
+    expect(revokedQuick.status).toBe(401);
 
     // RBAC: student cannot access admin users list
     const forbidden = await request(app)
@@ -302,6 +341,10 @@ D. Không liên quan đến cái cũ`;
     expect(wrongSub.body.is_correct).toBe(false);
     expect(wrongSub.body.correct_answer).toBe(targetQ.correct_answer);
     expect(wrongSub.body.is_weak).toBe(true);
+    expect(wrongSub.body.explanation_detail).toBeTruthy();
+    expect(wrongSub.body.explanation_detail.option_analyses.length).toBeGreaterThanOrEqual(2);
+    expect(wrongSub.body.explanation_detail.user_choice_analysis).toContain(wrongAns);
+    expect(wrongSub.body.explanation_detail.textbook_points.length).toBeGreaterThan(0);
 
     // Check Review Mistakes list contains it with wrong_count = 1
     const mistakes1 = await request(app)
@@ -528,6 +571,30 @@ D. Không liên quan đến cái cũ`;
       expect(guessed.cnt).toBe(0);
       prodDb.close();
     }
+  });
+
+  it('10. Explanation Engine accuracy: avoids Chapter-1 hijack on Chapter 2 & 3 questions and contrasts distractors', async () => {
+    const { generateDetailedExplanation } = await import('./services/explanationEngine.js');
+    const detailCh2 = generateDetailedExplanation({
+      content: '“Khoảng giới hạn mà ở đó sự thay đổi về lượng chưa làm thay đổi căn bản về chất của sự vật” được gọi là gì?',
+      options: [
+        { key: 'A', text: 'Bước nhảy' },
+        { key: 'B', text: 'Điểm nút' },
+        { key: 'C', text: 'Độ' },
+        { key: 'D', text: 'Lượng' },
+      ],
+      correctAnswer: 'C',
+      selectedAnswer: 'A',
+      isCorrect: false,
+      chapterTitle: 'Chương 2: Chủ nghĩa duy vật biện chứng',
+      topicName: 'Ba quy luật cơ bản của Phép biện chứng',
+    });
+
+    expect(detailCh2.concept_title).toContain('Lượng – Chất');
+    expect(detailCh2.option_analyses.length).toBe(4);
+    expect(detailCh2.option_analyses.find((o) => o.key === 'C')?.is_correct).toBe(true);
+    expect(detailCh2.option_analyses.find((o) => o.key === 'A')?.analysis).toContain('Bước nhảy');
+    expect(detailCh2.user_choice_analysis).toContain('Bước nhảy');
   });
 
   afterAll(() => {

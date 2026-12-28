@@ -1,6 +1,6 @@
 # Báo cáo Kiểm thử & Đảm bảo Chất lượng — Triết Học Master
 
-**Ngày kiểm thử**: 21/12/2026  
+**Ngày kiểm thử**: 28/12/2026  
 **Môi trường**: Windows 11, Node.js `v24.22.3` (SQLite tích hợp `node:sqlite`), Express 4, React 19 + Vite 6  
 **Địa chỉ vận hành trực tiếp**: `http://localhost:4000`
 
@@ -10,19 +10,20 @@
 
 Lệnh chạy: `npm --prefix server run test` (file [`server/src/app.test.ts`](../server/src/app.test.ts))
 
-**Tổng kết: 9/9 bài kiểm thử ĐẠT (100% PASS — 998ms)**
+**Tổng kết: 10/10 bài kiểm thử ĐẠT (100% PASS)**
 
 | # | Hạng mục kiểm thử | Nội dung đã xác minh | Trạng thái |
 |---|---|---|---|
 | 1 | `GET /api/health` | Máy chủ phản hồi trạng thái `ok`, đúng tên ứng dụng | **ĐẠT** |
-| 2 | Xác thực & Phân quyền (Auth + RBAC) | Đăng ký Sinh viên mới, từ chối trùng email (`409`), đăng nhập Admin & Sinh viên, cập nhật hồ sơ/chủ đề tối/mục tiêu, đổi mật khẩu, chặn Sinh viên truy cập API Quản trị (`403`) | **ĐẠT** |
-| 3 | Nhập ngân hàng câu hỏi đa định dạng | Nhập thành công **JSON, CSV, TXT, XLSX**, bảo toàn dấu tiếng Việt, tự động phát hiện 100% câu trùng lặp, tách biệt `official` vs `sample`, **không đoán đáp án bị thiếu** (`correct_answer = null`, `needs_verification = true`), chặn đáp án sai cú pháp (`400`) | **ĐẠT** |
-| 4 | Luyện tập & Ôn câu sai tự động | Chặn chấm tự động câu chưa xác minh (`400`), ghi nhận câu sai vào danh sách điểm yếu (`wrong_count = 1`), đúng 1 lần giữ lại (`consecutive_correct = 1`), **đúng 2 lần liên tiếp tự động loại khỏi danh sách câu sai** (`graduated_from_weak = true`), lưu câu hỏi yêu thích | **ĐẠT** |
-| 5 | Thi thử Mô phỏng | Tạo đề ngẫu nhiên, đồng hồ đếm ngược, xáo trộn phương án, đánh dấu câu xem lại (`flagged`), nộp bài tự động chấm điểm & phần trăm, lưu lịch sử thi và trả về lời giải chi tiết | **ĐẠT** |
-| 6 | Thẻ ghi nhớ (Flashcards SM-2) | Tạo thẻ ghi nhớ mới, thuật toán lặp lại ngắt quãng SM-2 cập nhật chính xác số lần ôn và chu kỳ ôn tiếp theo (`1 ngày → 3 ngày`) | **ĐẠT** |
-| 7 | Trợ lý AI Triết học (Fallback) | Hoạt động trơn tru khi không có `GEMINI_API_KEY` (`local_knowledge`), trích dẫn nguồn chính thức từ DB, gắn nhãn `is_ai_generated_questions = true` và cảnh báo không thay thế đáp án chính thức khi tạo câu hỏi bổ sung | **ĐẠT** |
-| 8 | Phân tích Học tập (Analytics) | Tổng hợp chính xác thống kê ngân hàng câu hỏi, số lượt luyện tập, điểm thi thử, chuỗi 14 ngày hoạt động, tiến độ 3 chương và khuyến nghị cá nhân hóa | **ĐẠT** |
-| 9 | Lưu trữ bền vững & Toàn vẹn DB thật | Kiểm chứng SQLite ghi xuống đĩa giữ nguyên dữ liệu sau khi đóng/mở lại kết nối; kiểm chứng DB sản phẩm chứa **1.308 câu chính thức (444 đã xác minh, 864 chờ xác minh), 6 câu mẫu tách biệt, và 0 câu chờ xác minh bị tự ý điền đáp án** | **ĐẠT** |
+| 2 | Xác thực, Phân quyền & Bộ nhớ Đăng nhập | Đăng ký, từ chối trùng email (`409`), đăng nhập Admin & Sinh viên, đổi mật khẩu, cấp phát & thu hồi token **đăng nhập nhanh 1 chạm** (`POST /api/auth/quick-login`, `/forget-device`), lưu nhật ký hệ thống (`GET /api/auth/login-history`), chặn Sinh viên (`403`) | **ĐẠT** |
+| 3 | Nhập ngân hàng câu hỏi đa định dạng | Nhập thành công **JSON, CSV, TXT, XLSX**, bảo toàn dấu tiếng Việt, tự động phát hiện 100% câu trùng lặp, tách biệt `official` vs `sample`, **không đoán đáp án bị thiếu** | **ĐẠT** |
+| 4 | Luyện tập, Giải thích 4 phương án & Ôn câu sai | Chặn chấm câu chưa xác minh (`400`), trả về `explanation_detail` kèm phân tích từng lựa chọn `option_analyses`, thu thập câu sai, tự động gỡ khỏi danh sách yếu sau **2 lần đúng liên tiếp** | **ĐẠT** |
+| 5 | Thi thử Mô phỏng | Tạo đề ngẫu nhiên, đồng hồ đếm ngược, xáo trộn phương án, đánh dấu xem lại, tự động chấm điểm & trả về lời giải chuẩn hóa theo thứ tự xáo trộn | **ĐẠT** |
+| 6 | Thẻ ghi nhớ (Flashcards SM-2) | Tạo thẻ ghi nhớ mới, thuật toán SM-2 cập nhật chu kỳ (`1 ngày → 3 ngày`) | **ĐẠT** |
+| 7 | Trợ lý AI Triết học (Fallback) | Hoạt động bình thường khi không có `GEMINI_API_KEY`, trích nguồn chính thức, gắn nhãn tách biệt câu hỏi AI | **ĐẠT** |
+| 8 | Phân tích Học tập (Analytics) | Tổng hợp chính xác thống kê ngân hàng câu hỏi, độ chính xác, biểu đồ 14 ngày, điểm mạnh/yếu & khuyến nghị | **ĐẠT** |
+| 9 | Lưu trữ bền vững & Toàn vẹn DB thật | Kiểm chứng SQLite ghi đĩa bền vững; kiểm chứng **1.308 câu chính thức (444 đã xác minh, 864 chờ xác minh), 6 câu mẫu, 0 câu chờ xác minh bị tự ý điền đáp án** | **ĐẠT** |
+| 10 | Bộ máy Giải thích chuẩn Giáo trình | Khẳng định phân loại chính xác Chương 2/3 (không bị trùng từ khóa sang Chương 1), phân tích đối chiếu chính xác các phương án nhiễu | **ĐẠT** |
 
 ---
 

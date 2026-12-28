@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Settings,
   User,
@@ -11,12 +11,25 @@ import {
   Users,
   CheckCircle2,
   Shield,
+  History,
+  Trash2,
+  Zap,
+  Monitor,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import { formatRelativeLoginTime } from '../lib/rememberedAccounts';
+
+const METHOD_LABELS: Record<string, string> = {
+  password: 'Mật khẩu',
+  register: 'Đăng ký mới',
+  quick_login: 'Đăng nhập nhanh 1 chạm',
+};
 
 export const SettingsPage: React.FC = () => {
-  const { user, theme, toggleTheme, refreshUser } = useAuth();
+  const { user, theme, toggleTheme, refreshUser, rememberedAccounts, quickLogin, forgetRememberedAccount } = useAuth();
+  const navigate = useNavigate();
+
   const [fullName, setFullName] = useState(user?.full_name || '');
   const [dailyGoal, setDailyGoal] = useState(user?.daily_goal || 20);
   const [profileMsg, setProfileMsg] = useState('');
@@ -29,14 +42,27 @@ export const SettingsPage: React.FC = () => {
   const [savedQs, setSavedQs] = useState<any[]>([]);
   const [aiStatus, setAiStatus] = useState<any>(null);
   const [allUsers, setAllUsers] = useState<any[]>([]);
+  const [loginMemory, setLoginMemory] = useState<{
+    my_history: any[];
+    saved_devices_count: number;
+    account_memory?: any[];
+    system_logins?: any[];
+  }>({ my_history: [], saved_devices_count: 0 });
+  const [switchingEmail, setSwitchingEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    setFullName(user?.full_name || '');
+    setDailyGoal(user?.daily_goal || 20);
+  }, [user?.id, user?.full_name, user?.daily_goal]);
 
   useEffect(() => {
     apiRequest('/questions?saved=true&limit=20').then((d) => setSavedQs(d.questions || [])).catch(() => {});
     apiRequest('/ai/status').then(setAiStatus).catch(() => {});
+    apiRequest('/auth/login-history').then(setLoginMemory).catch(() => {});
     if (user?.role === 'admin') {
       apiRequest('/auth/users').then((d) => setAllUsers(d.users || [])).catch(() => {});
     }
-  }, [user?.role]);
+  }, [user?.id, user?.role]);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,15 +106,33 @@ export const SettingsPage: React.FC = () => {
     }
   };
 
+  const handleSwitchAccount = async (email: string, rememberToken?: string | null) => {
+    if (!rememberToken) {
+      navigate('/auth');
+      return;
+    }
+    setSwitchingEmail(email);
+    try {
+      await quickLogin(email, rememberToken);
+      const mem = await apiRequest('/auth/login-history');
+      setLoginMemory(mem);
+    } catch (err: any) {
+      alert(err?.message || 'Không thể chuyển nhanh tài khoản. Vui lòng đăng nhập lại.');
+      navigate('/auth');
+    } finally {
+      setSwitchingEmail(null);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
           <Settings className="h-6 w-6 text-indigo-600" />
-          Cài đặt Tài khoản & Hệ thống
+          Cài đặt Tài khoản & Bộ nhớ Đăng nhập
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Tùy chỉnh giao diện, mục tiêu học tập hằng ngày, câu hỏi đã lưu và quản lý bảo mật.
+          Tùy chỉnh giao diện, mục tiêu học tập, câu hỏi đã lưu, bộ nhớ tài khoản đã đăng nhập và quản lý bảo mật.
         </p>
       </div>
 
@@ -223,6 +267,117 @@ export const SettingsPage: React.FC = () => {
         </div>
       </div>
 
+      {/* Browser Remembered Accounts + Personal Login History */}
+      <div className="grid lg:grid-cols-2 gap-6">
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Monitor className="h-4 w-4 text-indigo-600" />
+              Tài khoản đã ghi nhớ trên thiết bị ({rememberedAccounts.length})
+            </h2>
+            <span className="text-[11px] text-slate-400">Đăng nhập nhanh 1 chạm</span>
+          </div>
+
+          {rememberedAccounts.length === 0 ? (
+            <p className="text-xs text-slate-400">
+              Chưa có tài khoản nào được lưu trên trình duyệt này. Khi đăng nhập hãy giữ dấu tích "Lưu tài khoản".
+            </p>
+          ) : (
+            <div className="space-y-2.5">
+              {rememberedAccounts.map((acc) => {
+                const isCurrent = acc.email.toLowerCase() === user?.email?.toLowerCase();
+                return (
+                  <div
+                    key={acc.email}
+                    className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${
+                      isCurrent
+                        ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/60 dark:bg-indigo-950/30'
+                        : 'border-slate-100 dark:border-slate-800'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-xs text-slate-900 dark:text-white truncate">{acc.full_name}</span>
+                        {isCurrent && (
+                          <span className="rounded-full bg-indigo-600 text-white px-2 py-0.5 text-[10px] font-bold">
+                            Đang dùng
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[11px] text-slate-500 truncate">{acc.email}</div>
+                      <div className="text-[10px] text-slate-400 mt-0.5">
+                        {acc.xp} XP • Lần cuối: {formatRelativeLoginTime(acc.last_login_at)}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {!isCurrent && (
+                        <button
+                          type="button"
+                          disabled={switchingEmail === acc.email}
+                          onClick={() => handleSwitchAccount(acc.email, acc.remember_token)}
+                          className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer"
+                        >
+                          <Zap className="h-3 w-3" />
+                          {acc.remember_token ? 'Chuyển ngay' : 'Đăng nhập'}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => forgetRememberedAccount(acc.email)}
+                        className="rounded-lg border border-slate-200 dark:border-slate-700 hover:border-rose-400 p-1.5 text-slate-400 hover:text-rose-500 cursor-pointer"
+                        title="Xóa tài khoản khỏi bộ nhớ thiết bị"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Personal Server Login History */}
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <History className="h-4 w-4 text-emerald-600" />
+              Nhật ký đăng nhập tài khoản của bạn
+            </h2>
+            <span className="text-[11px] text-slate-400">
+              Tổng {user?.login_count || loginMemory.my_history.length} lượt • {loginMemory.saved_devices_count} thiết bị nhớ
+            </span>
+          </div>
+
+          {loginMemory.my_history.length === 0 ? (
+            <p className="text-xs text-slate-400">Chưa ghi nhận lịch sử đăng nhập mới.</p>
+          ) : (
+            <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+              {loginMemory.my_history.map((h) => (
+                <div
+                  key={h.id}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 dark:border-slate-800 px-3 py-2 text-xs"
+                >
+                  <div className="min-w-0">
+                    <div className="font-semibold text-slate-800 dark:text-slate-100 truncate">
+                      {h.device_label || 'Trình duyệt web'}
+                    </div>
+                    <div className="text-[11px] text-slate-400">
+                      {METHOD_LABELS[h.login_method] || h.login_method}
+                      {h.ip_address ? ` • IP: ${h.ip_address}` : ''}
+                    </div>
+                  </div>
+                  <div className="text-[11px] text-slate-500 shrink-0">
+                    {formatRelativeLoginTime(h.logged_in_at)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Saved Questions */}
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
         <div className="flex items-center justify-between">
@@ -254,59 +409,99 @@ export const SettingsPage: React.FC = () => {
         )}
       </div>
 
-      {/* Admin User Management */}
+      {/* Admin User Management & Server-wide Login Memory */}
       {user?.role === 'admin' && (
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Users className="h-4 w-4 text-indigo-600" />
-            Quản trị Người dùng ({allUsers.length})
-          </h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                  <th className="py-2 pr-4">Họ tên</th>
-                  <th className="py-2 pr-4">Email</th>
-                  <th className="py-2 pr-4">Vai trò</th>
-                  <th className="py-2 pr-4">XP / Chuỗi</th>
-                  <th className="py-2 text-right">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                {allUsers.map((u) => (
-                  <tr key={u.id}>
-                    <td className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">{u.full_name}</td>
-                    <td className="py-2.5 pr-4 text-slate-500">{u.email}</td>
-                    <td className="py-2.5 pr-4">
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                          u.role === 'admin'
-                            ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                        }`}
-                      >
-                        <Shield className="h-3 w-3" />
-                        {u.role === 'admin' ? 'Quản trị viên' : 'Sinh viên'}
-                      </span>
-                    </td>
-                    <td className="py-2.5 pr-4 text-slate-600 dark:text-slate-300">
-                      {u.xp} XP • {u.current_streak} ngày
-                    </td>
-                    <td className="py-2.5 text-right">
-                      {u.id !== user.id && (
-                        <button
-                          onClick={() => toggleUserRole(u)}
-                          className="rounded-lg border border-slate-200 dark:border-slate-700 hover:border-indigo-400 px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
-                        >
-                          Đổi sang {u.role === 'admin' ? 'Sinh viên' : 'Quản trị'}
-                        </button>
-                      )}
-                    </td>
+        <div className="space-y-6">
+          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Users className="h-4 w-4 text-indigo-600" />
+              Bộ nhớ Tất cả Tài khoản từng Đăng nhập ({(loginMemory.account_memory || allUsers).length})
+            </h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                    <th className="py-2 pr-4">Họ tên</th>
+                    <th className="py-2 pr-4">Email</th>
+                    <th className="py-2 pr-4">Vai trò</th>
+                    <th className="py-2 pr-4">Số lượt vào</th>
+                    <th className="py-2 pr-4">Đăng nhập gần nhất</th>
+                    <th className="py-2 pr-4">XP / Chuỗi</th>
+                    <th className="py-2 text-right">Thao tác</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  {(loginMemory.account_memory || allUsers).map((u) => (
+                    <tr key={u.id}>
+                      <td className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">{u.full_name}</td>
+                      <td className="py-2.5 pr-4 text-slate-500">{u.email}</td>
+                      <td className="py-2.5 pr-4">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                            u.role === 'admin'
+                              ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                          }`}
+                        >
+                          <Shield className="h-3 w-3" />
+                          {u.role === 'admin' ? 'Quản trị viên' : 'Sinh viên'}
+                        </span>
+                      </td>
+                      <td className="py-2.5 pr-4 text-slate-700 dark:text-slate-200 font-semibold">
+                        {u.login_count || 0} lần
+                      </td>
+                      <td className="py-2.5 pr-4 text-slate-500">
+                        <div>{u.last_login_at ? formatRelativeLoginTime(u.last_login_at) : 'Chưa đăng nhập'}</div>
+                        {u.last_device && <div className="text-[10px] text-slate-400">{u.last_device}</div>}
+                      </td>
+                      <td className="py-2.5 pr-4 text-slate-600 dark:text-slate-300">
+                        {u.xp} XP • {u.current_streak} ngày
+                      </td>
+                      <td className="py-2.5 text-right">
+                        {u.id !== user.id && (
+                          <button
+                            onClick={() => toggleUserRole(u)}
+                            className="rounded-lg border border-slate-200 dark:border-slate-700 hover:border-indigo-400 px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+                          >
+                            Đổi sang {u.role === 'admin' ? 'Sinh viên' : 'Quản trị'}
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
+
+          {loginMemory.system_logins && loginMemory.system_logins.length > 0 && (
+            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <History className="h-4 w-4 text-amber-500" />
+                Nhật ký Đăng nhập Toàn hệ thống gần đây ({loginMemory.system_logins.length})
+              </h2>
+              <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+                {loginMemory.system_logins.map((log) => (
+                  <div
+                    key={log.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 dark:border-slate-800 px-3 py-2 text-xs"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-bold text-slate-900 dark:text-white">{log.full_name}</span>
+                      <span className="text-slate-400">({log.email})</span>
+                      <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px]">
+                        {METHOD_LABELS[log.login_method] || log.login_method}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-slate-400">
+                      {log.device_label} {log.ip_address ? `• ${log.ip_address}` : ''} •{' '}
+                      {formatRelativeLoginTime(log.logged_in_at)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

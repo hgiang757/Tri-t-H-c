@@ -1,6 +1,12 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { apiRequest, getStoredToken, setStoredToken } from '../lib/api';
 import { clearAllUserPageCaches } from '../lib/pageCache';
+import {
+  getRememberedAccounts,
+  saveRememberedAccount,
+  removeRememberedAccount,
+  type RememberedAccount,
+} from '../lib/rememberedAccounts';
 
 export interface UserProfile {
   id: number;
@@ -14,6 +20,8 @@ export interface UserProfile {
   current_streak: number;
   longest_streak: number;
   total_study_seconds: number;
+  login_count?: number;
+  last_login_at?: string | null;
 }
 
 export interface UserBadge {
@@ -29,9 +37,12 @@ interface AuthContextValue {
   badges: UserBadge[];
   loading: boolean;
   theme: 'light' | 'dark';
+  rememberedAccounts: RememberedAccount[];
   toggleTheme: () => void;
-  login: (email: string, password: string) => Promise<void>;
-  register: (fullName: string, email: string, password: string) => Promise<void>;
+  login: (email: string, password: string, rememberAccount?: boolean) => Promise<void>;
+  register: (fullName: string, email: string, password: string, rememberAccount?: boolean) => Promise<void>;
+  quickLogin: (email: string, rememberToken: string) => Promise<void>;
+  forgetRememberedAccount: (email: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
 }
@@ -42,6 +53,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<UserProfile | null>(null);
   const [badges, setBadges] = useState<UserBadge[]>([]);
   const [loading, setLoading] = useState(true);
+  const [rememberedAccounts, setRememberedAccounts] = useState<RememberedAccount[]>(() => getRememberedAccounts());
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('pm_theme');
     return saved === 'dark' ? 'dark' : 'light';
@@ -66,6 +78,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(data.user);
       setBadges(data.badges || []);
       if (data.user.theme) setTheme(data.user.theme);
+      // Keep profile/XP synced in remembered list if already remembered
+      const currentList = getRememberedAccounts();
+      if (currentList.some((a) => a.email.toLowerCase() === data.user.email.toLowerCase())) {
+        setRememberedAccounts(saveRememberedAccount(data.user));
+      }
     } catch {
       setStoredToken(null);
       setUser(null);
@@ -88,25 +105,60 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
   }, []);
 
-  const login = async (email: string, password: string) => {
-    const data = await apiRequest<{ token: string; user: UserProfile }>('/auth/login', {
+  const login = async (email: string, password: string, rememberAccount = true) => {
+    const data = await apiRequest<{ token: string; user: UserProfile; remember_token?: string | null }>('/auth/login', {
       method: 'POST',
-      body: { email, password },
+      body: { email, password, remember_account: rememberAccount },
     });
     setStoredToken(data.token);
     setUser(data.user);
     if (data.user.theme) setTheme(data.user.theme);
+    // Always remember basic login card; store 1-click remember_token when rememberAccount is enabled
+    setRememberedAccounts(saveRememberedAccount(data.user, rememberAccount ? data.remember_token : null));
     await refreshUser();
   };
 
-  const register = async (fullName: string, email: string, password: string) => {
-    const data = await apiRequest<{ token: string; user: UserProfile }>('/auth/register', {
+  const register = async (fullName: string, email: string, password: string, rememberAccount = true) => {
+    const data = await apiRequest<{ token: string; user: UserProfile; remember_token?: string | null }>('/auth/register', {
       method: 'POST',
-      body: { full_name: fullName, email, password },
+      body: { full_name: fullName, email, password, remember_account: rememberAccount },
     });
     setStoredToken(data.token);
     setUser(data.user);
+    setRememberedAccounts(saveRememberedAccount(data.user, rememberAccount ? data.remember_token : null));
     await refreshUser();
+  };
+
+  const quickLogin = async (email: string, rememberToken: string) => {
+    try {
+      const data = await apiRequest<{ token: string; user: UserProfile }>('/auth/quick-login', {
+        method: 'POST',
+        body: { email, remember_token: rememberToken },
+      });
+      setStoredToken(data.token);
+      setUser(data.user);
+      if (data.user.theme) setTheme(data.user.theme);
+      setRememberedAccounts(saveRememberedAccount(data.user, rememberToken));
+      await refreshUser();
+    } catch (err) {
+      // Clear expired/revoked device token cleanly while keeping the account card for password re-entry
+      const prev = getRememberedAccounts().find((a) => a.email.toLowerCase() === email.toLowerCase());
+      if (prev) {
+        setRememberedAccounts(saveRememberedAccount(prev, null));
+      }
+      throw err;
+    }
+  };
+
+  const forgetRememberedAccount = async (email: string) => {
+    const { accounts, removedToken } = removeRememberedAccount(email);
+    setRememberedAccounts(accounts);
+    if (removedToken) {
+      apiRequest('/auth/forget-device', {
+        method: 'POST',
+        body: { remember_token: removedToken },
+      }).catch(() => {});
+    }
   };
 
   const logout = async () => {
@@ -123,7 +175,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, badges, loading, theme, toggleTheme, login, register, logout, refreshUser }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        badges,
+        loading,
+        theme,
+        rememberedAccounts,
+        toggleTheme,
+        login,
+        register,
+        quickLogin,
+        forgetRememberedAccount,
+        logout,
+        refreshUser,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
