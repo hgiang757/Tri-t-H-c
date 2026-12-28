@@ -28,13 +28,20 @@ interface ExplanationCardProps {
 }
 
 function renderBoldText(text: string): React.ReactNode[] {
-  const parts = (text || '').split(/(\*\*[^*]+\*\*)/g);
+  const parts = (text || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
         <strong key={idx} className="font-semibold text-slate-900 dark:text-white">
           {part.slice(2, -2)}
         </strong>
+      );
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return (
+        <em key={idx} className="italic text-slate-800 dark:text-slate-200">
+          {part.slice(1, -1)}
+        </em>
       );
     }
     return <React.Fragment key={idx}>{part}</React.Fragment>;
