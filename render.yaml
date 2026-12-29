@@ -26,10 +26,21 @@ services:
         value: ""
       - key: GEMINI_MODEL
         value: gemini-2.5-flash
-      # Tùy chọn Cloud Sync miễn phí trên Render Free (dán trực tiếp trong Render Environment Variables):
+      # =====================================================================
+      # BỘ NHỚ TÀI KHOẢN VĨNH VIỄN (PERMANENT CLOUD MEMORY) CHO RENDER FREE
+      # Chọn 1 trong 3 cách miễn phí bên dưới và dán vào Render Environment Variables:
+      # Cách 1 (Khuyên dùng - Upstash Redis REST miễn phí):
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      # Cách 2 (GitHub Secret Gist miễn phí):
       - key: CLOUD_SYNC_GIST_ID
         sync: false
       - key: CLOUD_SYNC_GITHUB_TOKEN
+        sync: false
+      # Cách 3 (GitHub Private Repo File miễn phí, ví dụ owner/vault-repo):
+      - key: CLOUD_SYNC_GITHUB_REPO
         sync: false
     # Lưu ý: Nếu nâng cấp gói Render Starter ($7/tháng), bỏ dấu # ở dưới để lưu vĩnh viễn DB khi redeploy:
     # disk:

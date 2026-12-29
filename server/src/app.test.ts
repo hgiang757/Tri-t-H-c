@@ -566,8 +566,8 @@ D. Không liên quan đến cái cũ`;
         )
         .get() as any;
       expect(stats.official_total).toBeGreaterThanOrEqual(1300);
-      expect(stats.official_verified).toBeGreaterThanOrEqual(1000);
-      expect(stats.official_unverified).toBe(stats.official_total - stats.official_verified);
+      expect(stats.official_verified).toBe(stats.official_total);
+      expect(stats.official_unverified).toBe(0);
       expect(stats.sample_total).toBeGreaterThanOrEqual(5);
 
       // Ensure ZERO unverified questions have a silently guessed correct_answer
@@ -834,6 +834,94 @@ D. Không liên quan đến cái cũ`;
     hydrateUsersFromVaultOnStartup();
     const shouldBeGone = db.prepare("SELECT id FROM users WHERE email = 'hocvien_moi'").get();
     expect(shouldBeGone).toBeUndefined();
+  });
+
+  it('14. Encrypted Vault Export/Import survives full Render container wipe & supports concurrent multi-user multi-device logins', async () => {
+    const db1 = resetDbForTest(':memory:');
+    seedTestCurriculum(db1);
+    resetVaultForTest();
+
+    // Seed manager account
+    const bcryptMod = await import('bcryptjs');
+    db1.prepare(
+      `INSERT INTO users (email, password_hash, full_name, role)
+       VALUES ('gianghaha123', ?, 'Quản lý Hệ thống', 'admin')`
+    ).run(bcryptMod.default.hashSync('gianghaha123', 10));
+
+    // Multiple different students register & log in simultaneously from different devices
+    const userAReg = await request(app)
+      .post('/api/auth/register')
+      .set('X-Device-Id', 'iphone-student-a')
+      .send({ email: 'student.a@triethoc.vn', password: 'PasswordA123', full_name: 'Sinh Viên A' });
+    expect(userAReg.status).toBe(201);
+
+    const userBReg = await request(app)
+      .post('/api/auth/register')
+      .set('X-Device-Id', 'laptop-student-b')
+      .send({ email: 'student.b@triethoc.vn', password: 'PasswordB123', full_name: 'Sinh Viên B' });
+    expect(userBReg.status).toBe(201);
+
+    // Both students can use their tokens concurrently from different devices
+    const [meA, meB] = await Promise.all([
+      request(app).get('/api/auth/me').set('Authorization', `Bearer ${userAReg.body.token}`).set('X-Device-Id', 'iphone-student-a'),
+      request(app).get('/api/auth/me').set('Authorization', `Bearer ${userBReg.body.token}`).set('X-Device-Id', 'laptop-student-b'),
+    ]);
+    expect(meA.status).toBe(200);
+    expect(meB.status).toBe(200);
+
+    // Manager exports AES-256-GCM encrypted vault backup
+    const mgrLogin = await request(app)
+      .post('/api/auth/login')
+      .set('X-Device-Id', 'mgr-browser-1')
+      .send({ email: 'gianghaha123', password: 'gianghaha123' });
+    expect(mgrLogin.status).toBe(200);
+
+    const exportRes = await request(app)
+      .get('/api/auth/admin/vault-export')
+      .set('Authorization', `Bearer ${mgrLogin.body.token}`)
+      .set('X-Device-Id', 'mgr-browser-1');
+    expect(exportRes.status).toBe(200);
+    expect(exportRes.body.format).toBe('pm-encrypted-vault-v1');
+    const encryptedBackup = exportRes.body;
+
+    // Simulate COMPLETE Render Free container wipe (brand new empty SQLite DB + brand new empty Vault path)
+    const db2 = resetDbForTest(':memory:');
+    seedTestCurriculum(db2);
+    resetVaultForTest();
+    db2.prepare(
+      `INSERT INTO users (email, password_hash, full_name, role)
+       VALUES ('gianghaha123', ?, 'Quản lý Hệ thống', 'admin')`
+    ).run(bcryptMod.default.hashSync('gianghaha123', 10));
+
+    const mgrLoginAfterWipe = await request(app)
+      .post('/api/auth/login')
+      .set('X-Device-Id', 'mgr-browser-2')
+      .send({ email: 'gianghaha123', password: 'gianghaha123' });
+    expect(mgrLoginAfterWipe.status).toBe(200);
+
+    // Restore encrypted backup
+    const importRes = await request(app)
+      .post('/api/auth/admin/vault-import')
+      .set('Authorization', `Bearer ${mgrLoginAfterWipe.body.token}`)
+      .set('X-Device-Id', 'mgr-browser-2')
+      .send(encryptedBackup);
+    expect(importRes.status).toBe(200);
+    expect(importRes.body.summary.imported_count).toBeGreaterThanOrEqual(3);
+
+    // Both students can immediately log in after container wipe!
+    const loginAAfterWipe = await request(app)
+      .post('/api/auth/login')
+      .set('X-Device-Id', 'android-student-a-new')
+      .send({ email: 'student.a@triethoc.vn', password: 'PasswordA123', force_takeover: true });
+    expect(loginAAfterWipe.status).toBe(200);
+    expect(loginAAfterWipe.body.user.full_name).toBe('Sinh Viên A');
+
+    const loginBAfterWipe = await request(app)
+      .post('/api/auth/login')
+      .set('X-Device-Id', 'ipad-student-b-new')
+      .send({ email: 'student.b@triethoc.vn', password: 'PasswordB123', force_takeover: true });
+    expect(loginBAfterWipe.status).toBe(200);
+    expect(loginBAfterWipe.body.user.full_name).toBe('Sinh Viên B');
   });
 
   afterAll(() => {

@@ -60,6 +60,7 @@ export interface VaultStatusSummary {
   hmac_valid: boolean;
   cloud_sync_enabled: boolean;
   cloud_provider: string | null;
+  is_ephemeral_render: boolean;
   last_cloud_sync_at: string | null;
   last_cloud_error: string | null;
   updated_at: string | null;
@@ -71,6 +72,8 @@ let lastCloudSyncAt: string | null = null;
 let lastCloudError: string | null = null;
 let cloudPushTimer: ReturnType<typeof setTimeout> | null = null;
 let cloudPushInFlight = false;
+let cloudPushQueued = false;
+let activeCloudPushPromise: Promise<boolean> | null = null;
 
 export function resetVaultForTest(customPath?: string | null): void {
   if (cloudPushTimer) {
@@ -78,6 +81,8 @@ export function resetVaultForTest(customPath?: string | null): void {
     cloudPushTimer = null;
   }
   cloudPushInFlight = false;
+  cloudPushQueued = false;
+  activeCloudPushPromise = null;
   lastHmacValid = true;
   lastCloudSyncAt = null;
   lastCloudError = null;
@@ -529,21 +534,53 @@ export function hydrateUsersFromVaultOnStartup(): void {
 }
 
 // =====================================================================
-// Optional Encrypted Cloud Sync (GitHub Gist / Remote JSON Cloud URL)
+// Permanent Encrypted Cloud Sync
+// Supports: Upstash Redis REST, GitHub Repo File, GitHub Secret Gist, Webhook
 // =====================================================================
 
-function getCloudProviderConfig(): {
-  provider: 'github_gist' | 'webhook' | null;
+interface CloudProviderConfig {
+  provider: 'upstash_redis' | 'github_repo' | 'github_gist' | 'webhook' | null;
+  upstashUrl?: string;
+  upstashToken?: string;
+  upstashKey?: string;
+  githubRepo?: string;
+  githubPath?: string;
+  githubBranch?: string;
   gistId?: string;
   githubToken?: string;
   webhookUrl?: string;
   webhookApiKey?: string;
-} {
-  const gistId = process.env.CLOUD_SYNC_GIST_ID?.trim();
+}
+
+function getCloudProviderConfig(): CloudProviderConfig {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim().replace(/\/+$/, '');
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (upstashUrl && upstashToken) {
+    return {
+      provider: 'upstash_redis',
+      upstashUrl,
+      upstashToken,
+      upstashKey: process.env.UPSTASH_REDIS_KEY?.trim() || 'triethocmaster:accounts_vault:v1',
+    };
+  }
+
+  const githubRepo = process.env.CLOUD_SYNC_GITHUB_REPO?.trim();
   const githubToken = process.env.CLOUD_SYNC_GITHUB_TOKEN?.trim();
+  if (githubRepo && githubToken) {
+    return {
+      provider: 'github_repo',
+      githubRepo,
+      githubToken,
+      githubPath: process.env.CLOUD_SYNC_GITHUB_PATH?.trim() || 'vault/master_accounts_vault.enc.json',
+      githubBranch: process.env.CLOUD_SYNC_GITHUB_BRANCH?.trim() || 'main',
+    };
+  }
+
+  const gistId = process.env.CLOUD_SYNC_GIST_ID?.trim();
   if (gistId && githubToken) {
     return { provider: 'github_gist', gistId, githubToken };
   }
+
   const webhookUrl = process.env.CLOUD_SYNC_WEBHOOK_URL?.trim();
   if (webhookUrl) {
     return { provider: 'webhook', webhookUrl, webhookApiKey: process.env.CLOUD_SYNC_API_KEY?.trim() };
@@ -591,13 +628,79 @@ export function decryptVaultFromCloud(envelope: EncryptedVaultEnvelope): MasterV
   }
 }
 
+export function exportEncryptedVaultBackup(): EncryptedVaultEnvelope {
+  const doc = syncAllAccountsWithVault();
+  return encryptVaultForCloud(doc);
+}
+
+export function importEncryptedVaultBackup(
+  envelope: EncryptedVaultEnvelope
+): { imported_count: number; total_accounts: number; vault_revision: number } {
+  const cloudDoc = decryptVaultFromCloud(envelope);
+  if (!cloudDoc) {
+    throw new Error('Tệp sao lưu Vault không hợp lệ hoặc khóa mã hóa (VAULT_SECRET/JWT_SECRET) không khớp.');
+  }
+
+  const vaultPath = getMasterVaultPath();
+  let finalDoc: MasterVaultDocument | null = null;
+  withVaultFileLock(vaultPath, () => {
+    const localDoc = readVaultDocumentUnlocked(vaultPath);
+    const map = new Map<string, VaultAccountRecord>();
+    if (localDoc && lastHmacValid) {
+      for (const a of localDoc.accounts) map.set(a.email.trim().toLowerCase(), a);
+    }
+    for (const ca of cloudDoc.accounts) {
+      const key = ca.email.trim().toLowerCase();
+      upsertVaultRecordIntoDb(ca);
+      const cur = map.get(key);
+      if (!cur || parseTimestampMs(ca.updated_at) >= parseTimestampMs(cur.updated_at)) {
+        map.set(key, ca);
+      }
+    }
+    finalDoc = writeVaultDocumentUnlocked(vaultPath, Array.from(map.values()), localDoc);
+  });
+
+  scheduleCloudPush();
+  return {
+    imported_count: cloudDoc.accounts.length,
+    total_accounts: finalDoc ? (finalDoc as MasterVaultDocument).accounts.length : cloudDoc.accounts.length,
+    vault_revision: finalDoc ? (finalDoc as MasterVaultDocument).vault_revision : 1,
+  };
+}
+
 export async function pullCloudVaultAndMerge(): Promise<boolean> {
   const cfg = getCloudProviderConfig();
   if (!cfg.provider) return false;
 
   try {
     let rawContent = '';
-    if (cfg.provider === 'github_gist') {
+    if (cfg.provider === 'upstash_redis' && cfg.upstashUrl && cfg.upstashToken && cfg.upstashKey) {
+      const resp = await fetch(`${cfg.upstashUrl}/get/${encodeURIComponent(cfg.upstashKey)}`, {
+        headers: { Authorization: `Bearer ${cfg.upstashToken}` },
+      });
+      if (!resp.ok) throw new Error(`Upstash Redis HTTP ${resp.status}`);
+      const data = (await resp.json()) as { result?: string | null };
+      rawContent = typeof data.result === 'string' ? data.result : '';
+    } else if (cfg.provider === 'github_repo' && cfg.githubRepo && cfg.githubToken && cfg.githubPath) {
+      const url = `https://api.github.com/repos/${cfg.githubRepo}/contents/${cfg.githubPath}?ref=${encodeURIComponent(
+        cfg.githubBranch || 'main'
+      )}`;
+      const resp = await fetch(url, {
+        headers: {
+          Authorization: `Bearer ${cfg.githubToken}`,
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'TrietHocMaster-CloudVault',
+        },
+      });
+      if (resp.status === 404) {
+        return false; // First run, file not created yet
+      }
+      if (!resp.ok) throw new Error(`GitHub Repo HTTP ${resp.status}`);
+      const data = (await resp.json()) as { content?: string; encoding?: string };
+      if (data.content && data.encoding === 'base64') {
+        rawContent = Buffer.from(data.content.replace(/\n/g, ''), 'base64').toString('utf8');
+      }
+    } else if (cfg.provider === 'github_gist') {
       const resp = await fetch(`https://api.github.com/gists/${cfg.gistId}`, {
         headers: {
           Authorization: `Bearer ${cfg.githubToken}`,
@@ -647,54 +750,128 @@ export async function pullCloudVaultAndMerge(): Promise<boolean> {
   }
 }
 
-export async function pushCloudVaultSnapshot(): Promise<boolean> {
+async function executeCloudPushOnce(): Promise<boolean> {
   const cfg = getCloudProviderConfig();
   if (!cfg.provider) return false;
-  if (cloudPushInFlight) return false;
-  cloudPushInFlight = true;
 
-  try {
-    const doc = syncAllAccountsWithVault();
-    const envelope = encryptVaultForCloud(doc);
-    const serialized = JSON.stringify(envelope, null, 2);
+  const doc = syncAllAccountsWithVault();
+  const envelope = encryptVaultForCloud(doc);
+  const serialized = JSON.stringify(envelope, null, 2);
 
-    if (cfg.provider === 'github_gist') {
-      const resp = await fetch(`https://api.github.com/gists/${cfg.gistId}`, {
-        method: 'PATCH',
-        headers: {
-          Authorization: `Bearer ${cfg.githubToken}`,
-          Accept: 'application/vnd.github+json',
-          'Content-Type': 'application/json',
-          'User-Agent': 'TrietHocMaster-CloudVault',
-        },
-        body: JSON.stringify({
-          files: {
-            'master_accounts_vault.enc.json': { content: serialized },
-          },
-        }),
-      });
-      if (!resp.ok) throw new Error(`GitHub Gist HTTP ${resp.status}`);
-    } else if (cfg.provider === 'webhook' && cfg.webhookUrl) {
-      const resp = await fetch(cfg.webhookUrl, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(cfg.webhookApiKey ? { Authorization: `Bearer ${cfg.webhookApiKey}` } : {}),
-        },
-        body: serialized,
-      });
-      if (!resp.ok) throw new Error(`Cloud Webhook HTTP ${resp.status}`);
+  if (cfg.provider === 'upstash_redis' && cfg.upstashUrl && cfg.upstashToken && cfg.upstashKey) {
+    const resp = await fetch(`${cfg.upstashUrl}/set/${encodeURIComponent(cfg.upstashKey)}`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${cfg.upstashToken}`,
+        'Content-Type': 'text/plain; charset=utf-8',
+      },
+      body: serialized,
+    });
+    if (!resp.ok) throw new Error(`Upstash Redis HTTP ${resp.status}`);
+  } else if (cfg.provider === 'github_repo' && cfg.githubRepo && cfg.githubToken && cfg.githubPath) {
+    const baseUrl = `https://api.github.com/repos/${cfg.githubRepo}/contents/${cfg.githubPath}`;
+    let existingSha: string | undefined;
+    const headResp = await fetch(`${baseUrl}?ref=${encodeURIComponent(cfg.githubBranch || 'main')}`, {
+      headers: {
+        Authorization: `Bearer ${cfg.githubToken}`,
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'TrietHocMaster-CloudVault',
+      },
+    });
+    if (headResp.ok) {
+      const existing = (await headResp.json()) as { sha?: string };
+      existingSha = existing.sha;
     }
 
-    lastCloudSyncAt = new Date().toISOString();
-    lastCloudError = null;
-    return true;
-  } catch (err: any) {
-    lastCloudError = err?.message || 'Lỗi đẩy bản sao lưu đám mây';
-    return false;
-  } finally {
-    cloudPushInFlight = false;
+    const putResp = await fetch(baseUrl, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${cfg.githubToken}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+        'User-Agent': 'TrietHocMaster-CloudVault',
+      },
+      body: JSON.stringify({
+        message: `chore(vault): sync encrypted account vault rev ${doc.vault_revision}`,
+        content: Buffer.from(serialized, 'utf8').toString('base64'),
+        branch: cfg.githubBranch || 'main',
+        ...(existingSha ? { sha: existingSha } : {}),
+      }),
+    });
+    if (!putResp.ok) throw new Error(`GitHub Repo PUT HTTP ${putResp.status}`);
+  } else if (cfg.provider === 'github_gist') {
+    const resp = await fetch(`https://api.github.com/gists/${cfg.gistId}`, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${cfg.githubToken}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+        'User-Agent': 'TrietHocMaster-CloudVault',
+      },
+      body: JSON.stringify({
+        files: {
+          'master_accounts_vault.enc.json': { content: serialized },
+        },
+      }),
+    });
+    if (!resp.ok) throw new Error(`GitHub Gist HTTP ${resp.status}`);
+  } else if (cfg.provider === 'webhook' && cfg.webhookUrl) {
+    const resp = await fetch(cfg.webhookUrl, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(cfg.webhookApiKey ? { Authorization: `Bearer ${cfg.webhookApiKey}` } : {}),
+      },
+      body: serialized,
+    });
+    if (!resp.ok) throw new Error(`Cloud Webhook HTTP ${resp.status}`);
   }
+
+  lastCloudSyncAt = new Date().toISOString();
+  lastCloudError = null;
+  return true;
+}
+
+export async function pushCloudVaultSnapshot(): Promise<boolean> {
+  if (!isCloudSyncConfigured()) return false;
+  if (cloudPushInFlight) {
+    cloudPushQueued = true;
+    return activeCloudPushPromise ?? false;
+  }
+
+  cloudPushInFlight = true;
+  activeCloudPushPromise = (async () => {
+    let lastOk = false;
+    try {
+      do {
+        cloudPushQueued = false;
+        lastOk = await executeCloudPushOnce();
+      } while (cloudPushQueued);
+      return lastOk;
+    } catch (err: any) {
+      lastCloudError = err?.message || 'Lỗi đẩy bản sao lưu đám mây';
+      return false;
+    } finally {
+      cloudPushInFlight = false;
+      activeCloudPushPromise = null;
+    }
+  })();
+
+  return activeCloudPushPromise;
+}
+
+/**
+ * Immediately flushes any pending debounced cloud push and awaits completion.
+ * Used after critical account mutations (register, password change, admin create/delete)
+ * so Render container restarts never drop newly created accounts.
+ */
+export async function flushCloudVaultPush(): Promise<boolean> {
+  if (!isCloudSyncConfigured()) return false;
+  if (cloudPushTimer) {
+    clearTimeout(cloudPushTimer);
+    cloudPushTimer = null;
+  }
+  return pushCloudVaultSnapshot();
 }
 
 function scheduleCloudPush(): void {
@@ -703,7 +880,7 @@ function scheduleCloudPush(): void {
   cloudPushTimer = setTimeout(() => {
     cloudPushTimer = null;
     pushCloudVaultSnapshot().catch(() => {});
-  }, 500);
+  }, 400);
 }
 
 export function getVaultStatus(): VaultStatusSummary {
@@ -727,6 +904,10 @@ export function getVaultStatus(): VaultStatusSummary {
   }
 
   const cfg = getCloudProviderConfig();
+  const isEphemeralRender = Boolean(
+    process.env.RENDER && cfg.provider === null && process.env.RENDER_PERSISTENT_DISK !== 'true'
+  );
+
   return {
     vault_active: true,
     vault_path: vaultPath,
@@ -735,6 +916,7 @@ export function getVaultStatus(): VaultStatusSummary {
     hmac_valid: hmacValid,
     cloud_sync_enabled: cfg.provider !== null,
     cloud_provider: cfg.provider,
+    is_ephemeral_render: isEphemeralRender,
     last_cloud_sync_at: lastCloudSyncAt,
     last_cloud_error: lastCloudError,
     updated_at: updatedAt,

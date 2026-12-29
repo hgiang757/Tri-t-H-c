@@ -17,7 +17,10 @@ import {
 } from '../middleware/auth.js';
 import {
   ensureAccountLoadedFromVaultOrCloud,
+  exportEncryptedVaultBackup,
+  flushCloudVaultPush,
   getVaultStatus,
+  importEncryptedVaultBackup,
   isCloudSyncConfigured,
   pullCloudVaultAndMerge,
   pushCloudVaultSnapshot,
@@ -220,6 +223,7 @@ router.get('/vault-status', (_req, res) => {
     hmac_valid: status.hmac_valid,
     cloud_sync_enabled: status.cloud_sync_enabled,
     cloud_provider: status.cloud_provider,
+    is_ephemeral_render: status.is_ephemeral_render,
     updated_at: status.updated_at,
     single_device_lock_default: true,
   });
@@ -269,6 +273,7 @@ router.post('/register', async (req, res, next) => {
     logSecurityEvent(req, initialUser, 'DEVICE_SESSION_STARTED', `Tạo tài khoản mới và lưu vào Master Vault (${deviceLabel})`);
 
     syncUserToVault(userId);
+    await flushCloudVaultPush().catch(() => false);
     const user = db.prepare(`SELECT ${USER_PUBLIC_COLUMNS} FROM users WHERE id = ?`).get(userId) as any;
 
     const token = signToken(user.id, user.role, { sid: initialSid, ver: 1, did: reqDeviceId });
@@ -665,26 +670,31 @@ router.patch('/profile', requireAuth, (req, res) => {
   res.json({ user: updated });
 });
 
-router.post('/change-password', requireAuth, (req, res) => {
-  const schema = z.object({
-    current_password: z.string().min(1),
-    new_password: z.string().min(6, 'Mật khẩu mới phải có ít nhất 6 ký tự.'),
-  });
-  const parsed = schema.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Dữ liệu không hợp lệ.' });
-    return;
+router.post('/change-password', requireAuth, async (req, res, next) => {
+  try {
+    const schema = z.object({
+      current_password: z.string().min(1),
+      new_password: z.string().min(6, 'Mật khẩu mới phải có ít nhất 6 ký tự.'),
+    });
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message || 'Dữ liệu không hợp lệ.' });
+      return;
+    }
+    const db = getDb();
+    const row = db.prepare('SELECT password_hash FROM users WHERE id = ?').get(req.user!.id) as { password_hash: string };
+    if (!bcrypt.compareSync(parsed.data.current_password, row.password_hash)) {
+      res.status(400).json({ error: 'Mật khẩu hiện tại không đúng.' });
+      return;
+    }
+    const newHash = bcrypt.hashSync(parsed.data.new_password, 10);
+    db.prepare("UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?").run(newHash, req.user!.id);
+    syncUserToVault(req.user!.id);
+    await flushCloudVaultPush().catch(() => false);
+    res.json({ message: 'Đã đổi mật khẩu và đồng bộ vào bộ nhớ máy chủ chính thành công.' });
+  } catch (err) {
+    next(err);
   }
-  const db = getDb();
-  const row = db.prepare('SELECT password_hash FROM users WHERE id = ?').get(req.user!.id) as { password_hash: string };
-  if (!bcrypt.compareSync(parsed.data.current_password, row.password_hash)) {
-    res.status(400).json({ error: 'Mật khẩu hiện tại không đúng.' });
-    return;
-  }
-  const newHash = bcrypt.hashSync(parsed.data.new_password, 10);
-  db.prepare("UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?").run(newHash, req.user!.id);
-  syncUserToVault(req.user!.id);
-  res.json({ message: 'Đã đổi mật khẩu và đồng bộ vào bộ nhớ máy chủ chính thành công.' });
 });
 
 // Admin: Manage Users & Master Cloud Vault
@@ -756,6 +766,7 @@ router.post('/users', requireAuth, requireAdmin, async (req, res, next) => {
       `Quản lý ${req.user!.email} tạo tài khoản ${identifier} (${parsed.data.role})`
     );
     syncUserToVault(newUserId);
+    await flushCloudVaultPush().catch(() => false);
 
     const created = db
       .prepare(
@@ -775,135 +786,150 @@ router.post('/users', requireAuth, requireAdmin, async (req, res, next) => {
   }
 });
 
-router.patch('/users/:id', requireAuth, requireAdmin, (req, res) => {
-  const targetId = Number(req.params.id);
-  const schema = z.object({
-    full_name: z.string().trim().min(2).max(100).optional(),
-    role: z.enum(['student', 'admin']).optional(),
-    daily_goal: z.number().int().min(5).max(200).optional(),
-    strict_device_lock: z.boolean().optional(),
-  });
-  const parsed = schema.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Dữ liệu cập nhật không hợp lệ.' });
-    return;
-  }
-
-  const db = getDb();
-  const target = db.prepare('SELECT id, email, role FROM users WHERE id = ?').get(targetId) as
-    | { id: number; email: string; role: string }
-    | undefined;
-  if (!target) {
-    res.status(404).json({ error: 'Không tìm thấy tài khoản.' });
-    return;
-  }
-  if (targetId === req.user!.id && parsed.data.role && parsed.data.role !== 'admin') {
-    res.status(400).json({ error: 'Không thể tự hạ quyền quản trị của chính bạn.' });
-    return;
-  }
-
-  db.prepare(
-    `UPDATE users
-     SET full_name = COALESCE(?, full_name),
-         role = COALESCE(?, role),
-         daily_goal = COALESCE(?, daily_goal),
-         strict_device_lock = COALESCE(?, strict_device_lock),
-         updated_at = datetime('now')
-     WHERE id = ?`
-  ).run(
-    parsed.data.full_name ?? null,
-    parsed.data.role ?? null,
-    parsed.data.daily_goal ?? null,
-    parsed.data.strict_device_lock === undefined ? null : parsed.data.strict_device_lock ? 1 : 0,
-    targetId
-  );
-
-  logSecurityEvent(req, target, 'ADMIN_UPDATE_USER', `Quản lý ${req.user!.email} cập nhật thông tin tài khoản`);
-  syncUserToVault(targetId);
-
-  const updated = db
-    .prepare(
-      `SELECT id, email, full_name, role, avatar_color, daily_goal, xp, current_streak, longest_streak,
-              total_study_seconds, login_count, last_login_at, active_device_label, session_locked_at,
-              session_last_seen_at, strict_device_lock, session_version, created_at, updated_at
-       FROM users WHERE id = ?`
-    )
-    .get(targetId);
-  res.json({ user: updated, message: `Đã cập nhật tài khoản ${target.email}.` });
-});
-
-router.post('/users/:id/reset-password', requireAuth, requireAdmin, (req, res) => {
-  const targetId = Number(req.params.id);
-  const schema = z.object({
-    new_password: z.string().min(6, 'Mật khẩu mới phải có ít nhất 6 ký tự.'),
-    revoke_sessions: z.boolean().optional().default(true),
-  });
-  const parsed = schema.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Mật khẩu mới không hợp lệ.' });
-    return;
-  }
-
-  const db = getDb();
-  const target = db.prepare('SELECT id, email FROM users WHERE id = ?').get(targetId) as
-    | { id: number; email: string }
-    | undefined;
-  if (!target) {
-    res.status(404).json({ error: 'Không tìm thấy tài khoản.' });
-    return;
-  }
-
-  const hash = bcrypt.hashSync(parsed.data.new_password, 10);
-  if (parsed.data.revoke_sessions) {
-    db.prepare(
-      `UPDATE users
-       SET password_hash = ?,
-           active_session_id = NULL,
-           active_device_id = NULL,
-           active_device_label = NULL,
-           session_locked_at = NULL,
-           session_version = COALESCE(session_version, 1) + 1,
-           updated_at = datetime('now')
-       WHERE id = ?`
-    ).run(hash, targetId);
-    db.prepare('DELETE FROM remembered_devices WHERE user_id = ?').run(targetId);
-  } else {
-    db.prepare("UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?").run(hash, targetId);
-  }
-
-  logSecurityEvent(req, target, 'ADMIN_RESET_PASSWORD', `Quản lý ${req.user!.email} đặt lại mật khẩu`);
-  syncUserToVault(targetId);
-  res.json({ message: `Đã đặt lại mật khẩu cho "${target.email}" và đồng bộ Vault thành công.` });
-});
-
-router.delete('/users/:id', requireAuth, requireAdmin, (req, res) => {
-  const targetId = Number(req.params.id);
-  if (targetId === req.user!.id) {
-    res.status(400).json({ error: 'Không thể tự xóa tài khoản quản lý đang đăng nhập.' });
-    return;
-  }
-
-  const db = getDb();
-  const target = db.prepare('SELECT id, email, role FROM users WHERE id = ?').get(targetId) as
-    | { id: number; email: string; role: string }
-    | undefined;
-  if (!target) {
-    res.status(404).json({ error: 'Không tìm thấy tài khoản để xóa.' });
-    return;
-  }
-
-  if (target.role === 'admin') {
-    const adminCount = (db.prepare("SELECT COUNT(*) as cnt FROM users WHERE role = 'admin'").get() as { cnt: number }).cnt;
-    if (adminCount <= 1) {
-      res.status(400).json({ error: 'Không thể xóa tài khoản quản trị viên duy nhất còn lại.' });
+router.patch('/users/:id', requireAuth, requireAdmin, async (req, res, next) => {
+  try {
+    const targetId = Number(req.params.id);
+    const schema = z.object({
+      full_name: z.string().trim().min(2).max(100).optional(),
+      role: z.enum(['student', 'admin']).optional(),
+      daily_goal: z.number().int().min(5).max(200).optional(),
+      strict_device_lock: z.boolean().optional(),
+    });
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message || 'Dữ liệu cập nhật không hợp lệ.' });
       return;
     }
-  }
 
-  db.prepare('DELETE FROM users WHERE id = ?').run(targetId);
-  logSecurityEvent(req, req.user!, 'ADMIN_DELETE_USER', `Quản lý ${req.user!.email} xóa tài khoản ${target.email}`);
-  removeUserFromVault(target.email);
-  res.json({ message: `Đã xóa vĩnh viễn tài khoản "${target.email}" khỏi máy chủ và Master Vault.` });
+    const db = getDb();
+    const target = db.prepare('SELECT id, email, role FROM users WHERE id = ?').get(targetId) as
+      | { id: number; email: string; role: string }
+      | undefined;
+    if (!target) {
+      res.status(404).json({ error: 'Không tìm thấy tài khoản.' });
+      return;
+    }
+    if (targetId === req.user!.id && parsed.data.role && parsed.data.role !== 'admin') {
+      res.status(400).json({ error: 'Không thể tự hạ quyền quản trị của chính bạn.' });
+      return;
+    }
+
+    db.prepare(
+      `UPDATE users
+       SET full_name = COALESCE(?, full_name),
+           role = COALESCE(?, role),
+           daily_goal = COALESCE(?, daily_goal),
+           strict_device_lock = COALESCE(?, strict_device_lock),
+           updated_at = datetime('now')
+       WHERE id = ?`
+    ).run(
+      parsed.data.full_name ?? null,
+      parsed.data.role ?? null,
+      parsed.data.daily_goal ?? null,
+      parsed.data.strict_device_lock === undefined ? null : parsed.data.strict_device_lock ? 1 : 0,
+      targetId
+    );
+
+    logSecurityEvent(req, target, 'ADMIN_UPDATE_USER', `Quản lý ${req.user!.email} cập nhật thông tin tài khoản`);
+    syncUserToVault(targetId);
+    await flushCloudVaultPush().catch(() => false);
+
+    const updated = db
+      .prepare(
+        `SELECT id, email, full_name, role, avatar_color, daily_goal, xp, current_streak, longest_streak,
+                total_study_seconds, login_count, last_login_at, active_device_label, session_locked_at,
+                session_last_seen_at, strict_device_lock, session_version, created_at, updated_at
+         FROM users WHERE id = ?`
+      )
+      .get(targetId);
+    res.json({ user: updated, message: `Đã cập nhật tài khoản ${target.email}.` });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/users/:id/reset-password', requireAuth, requireAdmin, async (req, res, next) => {
+  try {
+    const targetId = Number(req.params.id);
+    const schema = z.object({
+      new_password: z.string().min(6, 'Mật khẩu mới phải có ít nhất 6 ký tự.'),
+      revoke_sessions: z.boolean().optional().default(true),
+    });
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message || 'Mật khẩu mới không hợp lệ.' });
+      return;
+    }
+
+    const db = getDb();
+    const target = db.prepare('SELECT id, email FROM users WHERE id = ?').get(targetId) as
+      | { id: number; email: string }
+      | undefined;
+    if (!target) {
+      res.status(404).json({ error: 'Không tìm thấy tài khoản.' });
+      return;
+    }
+
+    const hash = bcrypt.hashSync(parsed.data.new_password, 10);
+    if (parsed.data.revoke_sessions) {
+      db.prepare(
+        `UPDATE users
+         SET password_hash = ?,
+             active_session_id = NULL,
+             active_device_id = NULL,
+             active_device_label = NULL,
+             session_locked_at = NULL,
+             session_version = COALESCE(session_version, 1) + 1,
+             updated_at = datetime('now')
+         WHERE id = ?`
+      ).run(hash, targetId);
+      db.prepare('DELETE FROM remembered_devices WHERE user_id = ?').run(targetId);
+    } else {
+      db.prepare("UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?").run(hash, targetId);
+    }
+
+    logSecurityEvent(req, target, 'ADMIN_RESET_PASSWORD', `Quản lý ${req.user!.email} đặt lại mật khẩu`);
+    syncUserToVault(targetId);
+    await flushCloudVaultPush().catch(() => false);
+    res.json({ message: `Đã đặt lại mật khẩu cho "${target.email}" và đồng bộ Vault thành công.` });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete('/users/:id', requireAuth, requireAdmin, async (req, res, next) => {
+  try {
+    const targetId = Number(req.params.id);
+    if (targetId === req.user!.id) {
+      res.status(400).json({ error: 'Không thể tự xóa tài khoản quản lý đang đăng nhập.' });
+      return;
+    }
+
+    const db = getDb();
+    const target = db.prepare('SELECT id, email, role FROM users WHERE id = ?').get(targetId) as
+      | { id: number; email: string; role: string }
+      | undefined;
+    if (!target) {
+      res.status(404).json({ error: 'Không tìm thấy tài khoản để xóa.' });
+      return;
+    }
+
+    if (target.role === 'admin') {
+      const adminCount = (db.prepare("SELECT COUNT(*) as cnt FROM users WHERE role = 'admin'").get() as { cnt: number }).cnt;
+      if (adminCount <= 1) {
+        res.status(400).json({ error: 'Không thể xóa tài khoản quản trị viên duy nhất còn lại.' });
+        return;
+      }
+    }
+
+    db.prepare('DELETE FROM users WHERE id = ?').run(targetId);
+    logSecurityEvent(req, req.user!, 'ADMIN_DELETE_USER', `Quản lý ${req.user!.email} xóa tài khoản ${target.email}`);
+    removeUserFromVault(target.email);
+    await flushCloudVaultPush().catch(() => false);
+    res.json({ message: `Đã xóa vĩnh viễn tài khoản "${target.email}" khỏi máy chủ và Master Vault.` });
+  } catch (err) {
+    next(err);
+  }
 });
 
 router.patch('/users/:id/role', requireAuth, requireAdmin, (req, res) => {
@@ -998,6 +1024,34 @@ router.post('/admin/vault-sync', requireAuth, requireAdmin, async (req, res, nex
     });
   } catch (err) {
     next(err);
+  }
+});
+
+router.get('/admin/vault-export', requireAuth, requireAdmin, (req, res) => {
+  const envelope = exportEncryptedVaultBackup();
+  logSecurityEvent(req, req.user!, 'ADMIN_VAULT_EXPORT', `Quản lý ${req.user!.email} xuất bản sao lưu Vault mã hóa AES-256`);
+  res.setHeader('Content-Disposition', 'attachment; filename="triet-hoc-master-vault-backup.json"');
+  res.json(envelope);
+});
+
+router.post('/admin/vault-import', requireAuth, requireAdmin, async (req, res, next) => {
+  try {
+    const envelope = req.body;
+    const summary = importEncryptedVaultBackup(envelope);
+    await flushCloudVaultPush().catch(() => false);
+    logSecurityEvent(
+      req,
+      req.user!,
+      'ADMIN_VAULT_IMPORT',
+      `Khôi phục ${summary.imported_count} tài khoản từ tệp sao lưu Vault (tổng ${summary.total_accounts})`
+    );
+    res.json({
+      message: `Đã khôi phục thành công ${summary.imported_count} tài khoản vào máy chủ (tổng hiện có ${summary.total_accounts} tài khoản).`,
+      summary,
+      status: getVaultStatus(),
+    });
+  } catch (err: any) {
+    res.status(400).json({ error: err?.message || 'Không thể khôi phục tệp sao lưu Vault.' });
   }
 });
 

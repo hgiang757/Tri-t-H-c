@@ -23,6 +23,8 @@ import {
   Lock,
   Loader2,
   Unlock,
+  Download,
+  Upload,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
@@ -64,6 +66,8 @@ const SECURITY_EVENT_LABELS: Record<string, string> = {
   ADMIN_RESET_PASSWORD: 'Quản lý đặt lại mật khẩu',
   ADMIN_DELETE_USER: 'Quản lý xóa tài khoản',
   ADMIN_VAULT_SYNC: 'Đồng bộ Master Vault',
+  ADMIN_VAULT_EXPORT: 'Xuất sao lưu Vault mã hóa',
+  ADMIN_VAULT_IMPORT: 'Khôi phục Vault mã hóa',
 };
 
 const METHOD_LABELS: Record<string, string> = {
@@ -176,6 +180,44 @@ export const UserManagementPortalPage: React.FC = () => {
       await loadConsoleData();
     } catch (err: any) {
       setBanner({ type: 'err', text: err?.message || 'Đồng bộ Vault thất bại.' });
+    } finally {
+      setSyncingVault(false);
+    }
+  };
+
+  const handleExportVault = async () => {
+    setBanner(null);
+    try {
+      const envelope = await apiRequest('/auth/admin/vault-export');
+      const blob = new Blob([JSON.stringify(envelope, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `triet-hoc-master-vault-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setBanner({ type: 'ok', text: 'Đã tải xuống bản sao lưu Master Vault mã hóa AES-256 (.json).' });
+    } catch (err: any) {
+      setBanner({ type: 'err', text: err?.message || 'Không thể xuất tệp sao lưu Vault.' });
+    }
+  };
+
+  const handleImportVaultFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setSyncingVault(true);
+    setBanner(null);
+    try {
+      const text = await file.text();
+      const envelope = JSON.parse(text);
+      const res = await apiRequest('/auth/admin/vault-import', { method: 'POST', body: envelope });
+      setBanner({ type: 'ok', text: res.message });
+      await loadConsoleData();
+    } catch (err: any) {
+      setBanner({ type: 'err', text: err?.message || 'Khôi phục tệp sao lưu Vault thất bại.' });
     } finally {
       setSyncingVault(false);
     }
@@ -520,22 +562,74 @@ export const UserManagementPortalPage: React.FC = () => {
 
               <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between">
                 <div>
-                  <div className="text-xs text-slate-500">Đồng bộ hệ thống</div>
+                  <div className="text-xs text-slate-500">Đồng bộ & Sao lưu</div>
                   <div className="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-1">
                     {securityEvents.length} sự kiện bảo mật gần đây
                   </div>
                 </div>
-                <button
-                  type="button"
-                  disabled={syncingVault}
-                  onClick={handleSyncVault}
-                  className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 text-xs font-bold cursor-pointer disabled:opacity-60"
-                >
-                  <RefreshCw className={`h-3.5 w-3.5 ${syncingVault ? 'animate-spin' : ''}`} />
-                  {syncingVault ? 'Đang đồng bộ...' : 'Đồng bộ Vault'}
-                </button>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    disabled={syncingVault}
+                    onClick={handleSyncVault}
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1.5 text-xs font-bold cursor-pointer disabled:opacity-60"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 ${syncingVault ? 'animate-spin' : ''}`} />
+                    Đồng bộ
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportVault}
+                    title="Xuất bản sao lưu mã hóa AES-256"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 px-2.5 py-1.5 text-xs font-semibold cursor-pointer"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                  </button>
+                  <label
+                    title="Khôi phục từ tệp sao lưu Vault (.json)"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-400 px-2.5 py-1.5 text-xs font-semibold cursor-pointer"
+                  >
+                    <Upload className="h-3.5 w-3.5" />
+                    <input type="file" accept=".json,application/json" onChange={handleImportVaultFile} className="hidden" />
+                  </label>
+                </div>
               </div>
             </div>
+
+            {/* Permanent Cloud Account Memory Status Banner */}
+            {vaultStatus && (
+              <div
+                className={`rounded-2xl border p-4 text-xs flex flex-wrap items-center justify-between gap-3 ${
+                  vaultStatus.cloud_sync_enabled
+                    ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200'
+                    : 'border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200'
+                }`}
+              >
+                <div className="flex items-start gap-2.5 min-w-[260px] flex-1">
+                  <Cloud className="h-4 w-4 shrink-0 mt-0.5" />
+                  <div className="leading-relaxed">
+                    {vaultStatus.cloud_sync_enabled ? (
+                      <>
+                        <strong>Bộ nhớ Tài khoản Đám mây Vĩnh viễn đang BẬT ({vaultStatus.cloud_provider}).</strong> Toàn bộ tài khoản được mã hóa AES-256-GCM và tự động khôi phục mỗi khi Render rebuild hoặc khởi động lại.
+                        {vaultStatus.last_cloud_sync_at && (
+                          <span className="ml-1 opacity-80">
+                            (Lần đồng bộ gần nhất: {formatRelativeLoginTime(vaultStatus.last_cloud_sync_at)})
+                          </span>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <strong>Lưu ý Render Free (Chưa gắn Cloud Memory):</strong> Để tài khoản không bao giờ bị mất sau khi Render tự rebuild/sleep, hãy dán 2 biến môi trường{' '}
+                        <code className="font-mono font-bold">UPSTASH_REDIS_REST_URL</code> +{' '}
+                        <code className="font-mono font-bold">UPSTASH_REDIS_REST_TOKEN</code> (hoặc{' '}
+                        <code className="font-mono font-bold">CLOUD_SYNC_GIST_ID</code> +{' '}
+                        <code className="font-mono font-bold">CLOUD_SYNC_GITHUB_TOKEN</code>) trong Render Environment Variables. Bạn cũng có thể bấm nút tải xuống/khôi phục Vault mã hóa ngay bên trên.
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Toolbar: Search, Filter & Add Account */}
             <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4">
